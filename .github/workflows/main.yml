@@ -18,22 +18,25 @@ jobs:
       - name: Install Buildozer and Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo-dev cmake libffi-dev libssl-dev lld
+          sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo-dev cmake libffi-dev libssl-dev lld wget
           pip install --upgrade pip setuptools wheel
-          pip install buildozer cython==0.29.36 virtualenv
+          pip install buildozer cython==0.29.36 virtualenv pillow
 
-      - name: Install Stable Build Tools 34 and Build APK
+      - name: Setup NDK r25b and Build APK
         env:
           FORCE_UNSAFE_CONFIGURE: 1
         run: |
           python3 -c "open('main.py','w',encoding='utf-8').write(open('main.py','r',encoding='utf-8-sig').read())"
+          python3 -c "from PIL import Image; img = Image.open('icon.png').convert('RGBA').resize((512,512)); img.save('icon.png')"
           SDK_ROOT="/usr/local/lib/android/sdk"
           SDKMGR="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
           yes | sudo $SDKMGR --sdk_root=$SDK_ROOT "build-tools;34.0.0" "platforms;android-34"
           if [ ! -e "$SDK_ROOT/tools" ]; then
             sudo ln -s "$SDK_ROOT/cmdline-tools/latest" "$SDK_ROOT/tools"
           fi
-          NDK_DIR=$(ls -d $SDK_ROOT/ndk/* | sort -V | head -n 1)
+          wget -q https://google.com -O /tmp/ndk25b.zip
+          unzip -q /tmp/ndk25b.zip -d /tmp/ndk_ext
+          NDK_25_PATH="/tmp/ndk_ext/android-ndk-r25b"
           cat << EOF > buildozer.spec
           [app]
           title = Tumbul Stok
@@ -50,7 +53,7 @@ jobs:
           android.minapi = 21
           android.build_tools = 34.0.0
           android.sdk_path = $SDK_ROOT
-          android.ndk_path = $NDK_DIR
+          android.ndk_path = $NDK_25_PATH
           android.accept_sdk_license = True
           android.skip_update = True
           android.archs = arm64-v8a
