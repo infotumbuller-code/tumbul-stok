@@ -7,16 +7,34 @@ on:
 jobs:
   build:
     runs-on: ubuntu-22.04
-    container:
-      image: kivy/buildozer:latest
-      options: --user root
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build APK with Official Kivy Container
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install Buildozer and Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo-dev cmake libffi-dev libssl-dev lld
+          pip install --upgrade pip setuptools wheel
+          pip install buildozer cython==0.29.36 virtualenv
+
+      - name: Install Stable Build Tools 34 and Build APK
+        env:
+          FORCE_UNSAFE_CONFIGURE: 1
         run: |
           python3 -c "open('main.py','w',encoding='utf-8').write(open('main.py','r',encoding='utf-8-sig').read())"
-          cat << 'EOF' > buildozer.spec
+          SDK_ROOT="/usr/local/lib/android/sdk"
+          SDKMGR="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          yes | sudo $SDKMGR --sdk_root=$SDK_ROOT "build-tools;34.0.0" "platforms;android-34"
+          if [ ! -e "$SDK_ROOT/tools" ]; then
+            sudo ln -s "$SDK_ROOT/cmdline-tools/latest" "$SDK_ROOT/tools"
+          fi
+          NDK_DIR=$(ls -d $SDK_ROOT/ndk/* | sort -V | head -n 1)
+          cat << EOF > buildozer.spec
           [app]
           title = Tumbul Stok
           package.name = tumbulstok
@@ -28,17 +46,20 @@ jobs:
           orientation = portrait
           fullscreen = 0
           android.permissions = INTERNET,ACCESS_NETWORK_STATE
-          android.api = 33
+          android.api = 34
           android.minapi = 21
-          android.ndk = 25b
+          android.build_tools = 34.0.0
+          android.sdk_path = $SDK_ROOT
+          android.ndk_path = $NDK_DIR
           android.accept_sdk_license = True
+          android.skip_update = True
           android.archs = arm64-v8a
           android.allow_backup = True
           icon.filename = %(source.dir)s/icon.png
 
           [buildozer]
           log_level = 2
-          warn_on_root = 0
+          warn_on_root = 1
           EOF
           sed -i 's/^[[:space:]]*//' buildozer.spec
           yes | buildozer -v android debug
