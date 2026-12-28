@@ -22,12 +22,14 @@ jobs:
           pip install --upgrade pip setuptools wheel
           pip install buildozer cython==0.29.36 virtualenv
 
-      - name: Generate Clean Config and Build APK
+      - name: Configure Preinstalled Android SDK and Build APK
         env:
           FORCE_UNSAFE_CONFIGURE: 1
         run: |
           python3 -c "open('main.py','w',encoding='utf-8').write(open('main.py','r',encoding='utf-8-sig').read())"
-          cat << 'EOF' > buildozer.spec
+          NDK_DIR=$(ls -d /usr/local/lib/android/sdk/ndk/* | sort -V | head -n 1)
+          echo "Kullanilan SDK: /usr/local/lib/android/sdk | NDK: $NDK_DIR"
+          cat << EOF > buildozer.spec
           [app]
           title = Tumbul Stok
           package.name = tumbulstok
@@ -39,11 +41,12 @@ jobs:
           orientation = portrait
           fullscreen = 0
           android.permissions = INTERNET,ACCESS_NETWORK_STATE
-          android.api = 33
+          android.api = 34
           android.minapi = 21
-          android.build_tools = 34.0.0
-          android.ndk = 25b
+          android.sdk_path = /usr/local/lib/android/sdk
+          android.ndk_path = $NDK_DIR
           android.accept_sdk_license = True
+          android.skip_update = True
           android.archs = arm64-v8a, armeabi-v7a
           android.allow_backup = True
           icon.filename = %(source.dir)s/icon.png
