@@ -13,7 +13,6 @@
   .baslik { font-size: 16px; font-weight: 800; color: #38bdf8; }
   #durum { font-size: 11px; font-weight: 700; background: #0f172a; padding: 4px 10px; border-radius: 99px; border: 1px solid #334155; }
 
-  /* Büyük Canlı Stok (Son Kaydedilen) Butonu */
   .canli-stok-btn {
     width: 100%;
     padding: 13px 14px;
@@ -77,7 +76,6 @@
   .kutu input.var { border-color: #10b981; color: #34d399; }
   .kutu input.fire-var { border-color: #ef4444; color: #fca5a5; }
 
-  /* Son Kaydedilen Canlı Stok Paneli */
   .son-kayit-ozet { background: #064e3b; border: 1px solid #10b981; border-radius: 10px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
   .son-kayit-ozet-bilgi { display: flex; flex-direction: column; gap: 3px; }
   .son-kayit-baslik { font-size: 14px; font-weight: 800; color: #ecfdf5; }
@@ -130,8 +128,8 @@
   .pdf-kat-row.fire-kat td { background: #fee2e2; color: #991b1b; }
   .pdf-ozet { margin-top: 12px; padding-top: 8px; border-top: 2px solid #0f172a; display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; color: #0f172a; }
   .modal-alt { background: #1e293b; padding: 10px 12px; border-top: 1px solid #334155; display: flex; gap: 6px; }
-  .paylas-btn { flex: 2; background: #10b981; color: #022c22; border: none; padding: 12px 8px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
-  .wp-btn { flex: 1.4; background: #22c55e; color: #052e16; border: none; padding: 12px 8px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .paylas-btn { flex: 2; background: #22c55e; color: #052e16; border: none; padding: 12px 8px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .yazdir-btn { flex: 1.5; background: #0284c7; color: #ffffff; border: none; padding: 12px 8px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
   .sifirla-btn { flex: 1; background: #334155; color: #f8fafc; border: none; padding: 12px 6px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
 
   @media print {
@@ -191,8 +189,8 @@
     <div id="pdfKagit"></div>
   </div>
   <div class="modal-alt">
-    <button class="paylas-btn" id="paylasBtn" onclick="pdfPaylas()">📤 PDF İndir / Paylaş</button>
-    <button class="wp-btn" onclick="metinPaylas()">💬 Metin Gönder</button>
+    <button class="paylas-btn" id="paylasBtn" onclick="resimPaylas()">📤 Resim Olarak Paylaş</button>
+    <button class="yazdir-btn" onclick="pdfYazdir()">🖨️ Yazdır / PDF</button>
     <button class="sifirla-btn" id="sifirlaBtn" onclick="listeyiSifirla()">🗑️ Sıfırla</button>
   </div>
 </div>
@@ -614,38 +612,38 @@ function pdfModalKapat() {
   document.getElementById("pdfModal").style.display = "none";
 }
 
-async function pdfPaylas() {
+async function resimPaylas() {
   const btn = document.getElementById("paylasBtn");
   const eskiYazi = btn.innerText;
-  btn.innerText = "⏳ Hazırlanıyor...";
+  btn.innerText = "⏳ Resim Hazırlanıyor...";
   btn.disabled = true;
 
   try {
-    if (typeof html2pdf !== "undefined") {
-      const element = document.getElementById("pdfKagit");
-      const temizTarih = sonTarihLabel.replace(/[^0-9a-zA-Z._-]/g, "_");
-      const dosyaAdi = `${sonDosyaOnEk}_${temizTarih}.pdf`;
-      const opt = {
-        margin: 8,
-        filename: dosyaAdi,
-        image: { type: "jpeg", quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true },
-        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
-      };
+    const element = document.getElementById("pdfKagit");
+    const temizTarih = sonTarihLabel.replace(/[^0-9a-zA-Z._-]/g, "_");
+    const dosyaAdi = `${sonDosyaOnEk}_${temizTarih}.png`;
 
-      const pdfBlob = await html2pdf().set(opt).from(element).outputPdf("blob");
-      const pdfFile = new File([pdfBlob], dosyaAdi, { type: "application/pdf" });
+    if (typeof html2canvas !== "undefined") {
+      const canvas = await html2canvas(element, {
+        scale: 2,
+        backgroundColor: "#ffffff",
+        useCORS: true
+      });
 
-      if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+      const resimDosyasi = new File([blob], dosyaAdi, { type: "image/png" });
+
+      if (navigator.canShare && navigator.canShare({ files: [resimDosyasi] })) {
         await navigator.share({
-          files: [pdfFile],
+          files: [resimDosyasi],
           title: `${sonDosyaOnEk} (${sonTarihLabel})`,
           text: `${sonTarihLabel} tarihli liste`
         });
         return;
       }
 
-      const url = URL.createObjectURL(pdfBlob);
+      // Dosya paylaşımı cihazda kısıtlıysa resmi indir ve metin paylaşımını teklif et
+      const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
       a.download = dosyaAdi;
@@ -653,13 +651,13 @@ async function pdfPaylas() {
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      toastGoster("📥 PDF İndirilenlere Kaydedildi");
-    } else {
-      window.print();
+      toastGoster("🖼️ Resim Galeriye/İndirilenlere Kaydedildi");
+    } else if (navigator.share) {
+      await navigator.share({ title: `${sonDosyaOnEk} (${sonTarihLabel})`, text: sonPaylasimMetni });
     }
   } catch (err) {
     if (err && err.name !== "AbortError") {
-      window.print();
+      window.open(`https://wa.me{encodeURIComponent(sonPaylasimMetni)}`, "_blank");
     }
   } finally {
     btn.innerText = eskiYazi;
@@ -667,17 +665,8 @@ async function pdfPaylas() {
   }
 }
 
-async function metinPaylas() {
-  try {
-    if (navigator.share) {
-      await navigator.share({
-        title: `${sonDosyaOnEk} (${sonTarihLabel})`,
-        text: sonPaylasimMetni
-      });
-    } else {
-      window.open(`https://wa.me{encodeURIComponent(sonPaylasimMetni)}`, "_blank");
-    }
-  } catch (e) {}
+function pdfYazdir() {
+  window.print();
 }
 
 async function listeyiSifirla() {
