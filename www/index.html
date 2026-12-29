@@ -7,20 +7,18 @@
 <script src="https://cloudflare.com"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { background: #0f172a; color: #f8fafc; padding-bottom: 40px; }
+  body { background: #0f172a; color: #f8fafc; padding-bottom: 75px; }
   .ust { position: sticky; top: 0; z-index: 50; background: #1e293b; padding: 12px 14px; border-bottom: 1px solid #334155; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
   .ust-satir { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 6px; }
   .baslik { font-size: 16px; font-weight: 800; color: #38bdf8; }
-  .ust-sag { display: flex; align-items: center; gap: 5px; }
-  #durum { font-size: 11px; font-weight: 700; background: #0f172a; padding: 4px 8px; border-radius: 99px; border: 1px solid #334155; }
-  .pdf-btn { background: #e11d48; color: #fff; border: none; padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
+  #durum { font-size: 11px; font-weight: 700; background: #0f172a; padding: 4px 10px; border-radius: 99px; border: 1px solid #334155; }
   .filtre-satir { display: flex; gap: 8px; margin-bottom: 10px; }
   #ara { flex: 1; padding: 9px 12px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 14px; outline: none; }
   #ara:focus { border-color: #38bdf8; }
   .kisi-input { width: 95px; padding: 9px 8px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fbbf24; font-size: 13px; font-weight: 700; text-align: center; outline: none; }
   .kat-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
   .kat-bar::-webkit-scrollbar { display: none; }
-  .kat-btn { background: #334155; color: #cbd5e1; border: none; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+  .kat-btn { background: #334155; color: #cbd5e1; border: none; padding: 7px 13px; border-radius: 8px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; }
   .kat-btn.aktif { background: #0284c7; color: #fff; }
   .kat-btn.arsiv-tab { background: #4c1d95; color: #e9d5ff; }
   .kat-btn.arsiv-tab.aktif { background: #7c3aed; color: #fff; }
@@ -39,12 +37,18 @@
   .kutu input { width: 100%; padding: 8px 4px; border-radius: 7px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 15px; font-weight: 700; text-align: center; outline: none; }
   .kutu input:focus { border-color: #38bdf8; background: #020617; }
   .kutu input.var { border-color: #10b981; color: #34d399; }
+
+  /* Sabit Alt Buton Çubuğu */
+  .alt-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #1e293b; border-top: 1px solid #334155; padding: 10px 12px; display: flex; gap: 10px; z-index: 60; box-shadow: 0 -4px 12px rgba(0,0,0,0.4); }
+  .btn-kaydet { flex: 1; background: #059669; color: #fff; border: none; padding: 12px; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer; }
+  .btn-pdf { flex: 1; background: #e11d48; color: #fff; border: none; padding: 12px; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer; }
+
   .arsiv-sec { width: 100%; padding: 10px; border-radius: 8px; background: #1e293b; color: #fff; border: 1px solid #7c3aed; font-size: 14px; font-weight: 700; margin-bottom: 12px; }
   .arsiv-satir { display: flex; justify-content: space-between; background: #1e293b; padding: 10px 12px; border-radius: 8px; margin-bottom: 6px; border-left: 3px solid #7c3aed; font-size: 13px; }
-  #toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #10b981; color: #022c22; font-weight: 800; font-size: 13px; padding: 8px 18px; border-radius: 99px; display: none; z-index: 99; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
+  #toast { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: #10b981; color: #022c22; font-weight: 800; font-size: 13px; padding: 8px 18px; border-radius: 99px; display: none; z-index: 99; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
 
   /* PDF Önizleme Modalı */
-  #pdfModal { display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.92); z-index: 100; flex-direction: column; }
+  #pdfModal { display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.94); z-index: 100; flex-direction: column; }
   .modal-ust { background: #1e293b; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
   .modal-baslik { font-size: 15px; font-weight: 800; color: #f8fafc; }
   .kapat-btn { background: #475569; color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; }
@@ -69,10 +73,7 @@
 <div class="ust">
   <div class="ust-satir">
     <div class="baslik">📦 TUMBUL STOK</div>
-    <div class="ust-sag">
-      <button class="pdf-btn" onclick="pdfOnizleAc()">📄 PDF Gönder</button>
-      <div id="durum">🟡 Bağlanıyor...</div>
-    </div>
+    <div id="durum">🟡 Bağlanıyor...</div>
   </div>
   <div class="filtre-satir">
     <input type="text" id="ara" placeholder="Ürün ara..." oninput="ciz()">
@@ -90,12 +91,17 @@
   <select id="arsivTarihSec" class="arsiv-sec" onchange="arsivDetayCiz()"></select>
   <div id="arsivIcerik"></div>
 </div>
+
+<div class="alt-bar">
+  <button class="btn-kaydet" onclick="tumunuKaydetVeArsivle()">💾 Kaydet & Arşivle</button>
+  <button class="btn-pdf" onclick="pdfOnizleAc()">📄 PDF Gönder</button>
+</div>
+
 <div id="toast">✓ Kaydedildi</div>
 
-<!-- PDF Önizleme ve Paylaşım Penceresi -->
 <div id="pdfModal">
   <div class="modal-ust">
-    <div class="modal-baslik">📄 Stok Listesi Önizleme</div>
+    <div class="modal-baslik">📄 Liste Önizleme</div>
     <button class="kapat-btn" onclick="pdfModalKapat()">✕ Kapat</button>
   </div>
   <div class="modal-govde">
@@ -123,8 +129,11 @@ function norm(s) {
 
 function katBarGuncelle() {
   const bar = document.getElementById("katBar");
-  const katSet = new Set(["MEYVE", "KURU ÜRÜNLER", "SEBZE", "MANTAR"]);
+  const katSet = new Set();
   urunler.forEach(u => { const k = norm(u.kategori); if (k) katSet.add(k); });
+  if (katSet.size === 0) {
+    ["MEYVELER", "KURU ÜRÜNLER", "SEBZELER", "MANTARLAR"].forEach(k => katSet.add(k));
+  }
   let html = `<button class="kat-btn ${aktifKat === 'TUMU' ? 'aktif' : ''}" onclick="katSec('TUMU')">TÜMÜ</button>`;
   katSet.forEach(k => {
     html += `<button class="kat-btn ${aktifKat === k ? 'aktif' : ''}" onclick="katSec('${k}')">${k}</button>`;
@@ -196,7 +205,7 @@ function toastGoster(msj) {
   const t = document.getElementById("toast");
   t.innerText = msj;
   t.style.display = "block";
-  setTimeout(() => t.style.display = "none", 1400);
+  setTimeout(() => t.style.display = "none", 1600);
 }
 
 async function kaydet(id) {
@@ -220,7 +229,36 @@ async function kaydet(id) {
   }
 }
 
+async function tumunuKaydetVeArsivle() {
+  if (document.activeElement) document.activeElement.blur();
+  await new Promise(r => setTimeout(r, 250));
+  const dolular = urunler.filter(u => Number(u.kasa) > 0 || Number(u.kg) > 0 || Number(u.adet) > 0);
+  if (dolular.length === 0) { alert("Kaydedilecek dolu ürün bulunamadı!"); return; }
+
+  const simdi = new Date();
+  const gun = String(simdi.getDate()).padStart(2, "0");
+  const ay = String(simdi.getMonth() + 1).padStart(2, "0");
+  const yil = simdi.getFullYear();
+  const tarihKey = `${yil}-${ay}-${gun}`;
+  const tarihLabel = `${gun}.${ay}.${yil}`;
+  const saat = simdi.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+  const kisi = document.getElementById("kisi").value.trim() || "Depo";
+
+  try {
+    await fetch(`${FB_URL}/stok_arsiv/${tarihKey}.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ tarih: tarihLabel, saat, arsivleyen: kisi, kalemler: dolular })
+    });
+    toastGoster(`✓ Kaydedildi & ${tarihLabel} Arşivlendi`);
+  } catch (e) {
+    alert("Kayıt sırasında bağlantı hatası oluştu!");
+  }
+}
+
 async function pdfOnizleAc() {
+  if (document.activeElement) document.activeElement.blur();
+  await new Promise(r => setTimeout(r, 250));
   const dolular = urunler.filter(u => Number(u.kasa) > 0 || Number(u.kg) > 0 || Number(u.adet) > 0);
   if (dolular.length === 0) { alert("Listede henüz miktar girilmiş ürün yok!"); return; }
 
@@ -233,7 +271,6 @@ async function pdfOnizleAc() {
   const saat = simdi.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
   const kisi = document.getElementById("kisi").value.trim() || "Depo";
 
-  // Otomatik olarak arşive de kaydet
   fetch(`${FB_URL}/stok_arsiv/${tarihKey}.json`, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
@@ -288,7 +325,6 @@ async function pdfOnizleAc() {
   `;
 
   document.getElementById("pdfModal").style.display = "flex";
-  toastGoster(`✓ ${sonTarihLabel} Arşive Kaydedildi`);
 }
 
 function pdfModalKapat() {
@@ -367,7 +403,7 @@ async function arsivCek() {
     const sel = document.getElementById("arsivTarihSec");
     if (anahtarlar.length === 0) {
       sel.innerHTML = '<option>Henüz arşiv kaydı yok</option>';
-      icerik.innerHTML = '<p style="text-align:center;color:#94a3b8;margin-top:20px;">Sağ üstteki "📄 PDF Gönder" butonuna bastığınızda listeniz otomatik olarak tarih tarih buraya arşivlenir.</p>';
+      icerik.innerHTML = '<p style="text-align:center;color:#94a3b8;margin-top:20px;">Alttaki "💾 Kaydet & Arşivle" butonuna bastığınızda listeniz tarih tarih burada saklanır.</p>';
       return;
     }
     sel.innerHTML = anahtarlar.map(k => `<option value="${k}">📅 ${arsivData[k].tarih || k} (${arsivData[k].saat || ""} - ${arsivData[k].arsivleyen || ""})</option>`).join("");
@@ -397,7 +433,8 @@ async function cek(zorla = false) {
     const veri = await r.json();
     if (veri && veri.error) { document.getElementById("durum").innerText = "🔴 İzin Hatası"; return; }
     if (!veri) { document.getElementById("durum").innerText = "🟡 PC Bekleniyor"; return; }
-    const yeni = Object.values(veri).filter(x => x && x.id).sort((a, b) => (norm(a.kategori) + String(a.sira).padStart(4, "0")).localeCompare(norm(b.kategori) + String(b.sira).padStart(4, "0")));
+    const liste = Array.isArray(veri) ? veri : Object.values(veri);
+    const yeni = liste.filter(x => x && x.id).sort((a, b) => (norm(a.kategori) + String(a.sira).padStart(4, "0")).localeCompare(norm(b.kategori) + String(b.sira).padStart(4, "0")));
     document.getElementById("durum").innerText = "🟢 Canlı";
     if (!odakId && (zorla || JSON.stringify(yeni) !== JSON.stringify(urunler))) {
       urunler = yeni;
