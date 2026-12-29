@@ -38,13 +38,22 @@
   .kutu input:focus { border-color: #38bdf8; background: #020617; }
   .kutu input.var { border-color: #10b981; color: #34d399; }
 
+  /* Açılır-Kapanır Akordeon Arşiv Kartları */
+  .arsiv-kart { background: #1e293b; border: 1px solid #4c1d95; border-radius: 10px; margin-bottom: 10px; overflow: hidden; }
+  .arsiv-baslik { padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; background: #1e1b4b; user-select: none; }
+  .arsiv-baslik-sol { display: flex; flex-direction: column; gap: 2px; }
+  .arsiv-tarih-txt { font-size: 14px; font-weight: 800; color: #f8fafc; }
+  .arsiv-alt-txt { font-size: 11px; color: #c4b5fd; }
+  .arsiv-ok { font-size: 14px; font-weight: 800; color: #a78bfa; transition: transform 0.2s; }
+  .arsiv-govde { display: none; padding: 10px 12px; border-top: 1px solid #312e81; background: #0f172a; }
+  .arsiv-govde.acik { display: block; }
+  .arsiv-ic-pdf { width: 100%; background: #e11d48; color: #fff; border: none; padding: 10px; border-radius: 8px; font-size: 13px; font-weight: 800; margin-bottom: 10px; cursor: pointer; }
+  .arsiv-satir { display: flex; justify-content: space-between; background: #1e293b; padding: 8px 10px; border-radius: 7px; margin-bottom: 5px; border-left: 3px solid #7c3aed; font-size: 12px; }
+
   .alt-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #1e293b; border-top: 1px solid #334155; padding: 10px 12px; display: flex; gap: 10px; z-index: 60; box-shadow: 0 -4px 12px rgba(0,0,0,0.4); }
   .btn-kaydet { flex: 1; background: #059669; color: #fff; border: none; padding: 12px; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer; }
   .btn-pdf { flex: 1; background: #e11d48; color: #fff; border: none; padding: 12px; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer; }
 
-  .arsiv-sec { width: 100%; padding: 10px; border-radius: 8px; background: #1e293b; color: #fff; border: 1px solid #7c3aed; font-size: 14px; font-weight: 700; margin-bottom: 10px; }
-  .arsiv-pdf-btn { width: 100%; background: #e11d48; color: #fff; border: none; padding: 11px; border-radius: 8px; font-size: 13px; font-weight: 800; margin-bottom: 12px; cursor: pointer; }
-  .arsiv-satir { display: flex; justify-content: space-between; background: #1e293b; padding: 10px 12px; border-radius: 8px; margin-bottom: 6px; border-left: 3px solid #7c3aed; font-size: 13px; }
   #toast { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: #10b981; color: #022c22; font-weight: 800; font-size: 13px; padding: 8px 18px; border-radius: 99px; display: none; z-index: 99; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
 
   #pdfModal { display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.94); z-index: 100; flex-direction: column; }
@@ -86,15 +95,11 @@
 </div>
 
 <div id="liste"></div>
-<div id="arsivPanel" style="display:none;">
-  <select id="arsivTarihSec" class="arsiv-sec" onchange="arsivDetayCiz()"></select>
-  <button class="arsiv-pdf-btn" onclick="pdfOnizleAc()">📄 Seçili Arşivi PDF Önizle & Paylaş</button>
-  <div id="arsivIcerik"></div>
-</div>
+<div id="arsivPanel" style="display:none;"></div>
 
 <div class="alt-bar">
   <button class="btn-kaydet" onclick="tumunuKaydetVeArsivle()">💾 Kaydet & Arşivle</button>
-  <button class="btn-pdf" onclick="pdfOnizleAc()">📄 PDF Gönder</button>
+  <button class="btn-pdf" onclick="pdfOnizleAc(null)">📄 PDF Gönder</button>
 </div>
 
 <div id="toast">✓ Kaydedildi</div>
@@ -117,6 +122,7 @@
 const FB_URL = "https://stok-takip-8bb3f-default-rtdb.firebaseio.com";
 let urunler = [];
 let arsivData = {};
+let acikArsivKey = null;
 let aktifKat = "TUMU";
 let odakId = null;
 let sonTarihLabel = "";
@@ -256,7 +262,7 @@ async function tumunuKaydetVeArsivle() {
   }
 }
 
-async function pdfOnizleAc() {
+async function pdfOnizleAc(arsivKey = null) {
   if (document.activeElement) document.activeElement.blur();
   await new Promise(r => setTimeout(r, 200));
 
@@ -264,16 +270,21 @@ async function pdfOnizleAc() {
   let saat = "";
   let kisi = "";
   let baslikAlt = "Günlük Depo & Sayım Raporu";
+  const hedefKey = arsivKey || (aktifKat === "ARSIV" ? acikArsivKey : null);
 
-  if (aktifKat === "ARSIV") {
-    const key = document.getElementById("arsivTarihSec").value;
-    const kayit = arsivData[key];
-    if (!kayit || !kayit.kalemler || kayit.kalemler.length === 0) {
-      alert("Seçili arşiv tarihinde gönderilecek ürün bulunamadı!");
+  if (hedefKey) {
+    const kayit = arsivData[hedefKey];
+    if (!kayit || !kayit.kalemler) {
+      alert("Lütfen önce listeden açmak istediğiniz tarihin üzerine dokunun!");
       return;
     }
-    dolular = Array.isArray(kayit.kalemler) ? kayit.kalemler : Object.values(kayit.kalemler);
-    sonTarihLabel = kayit.tarih || key;
+    const hamListe = Array.isArray(kayit.kalemler) ? kayit.kalemler : Object.values(kayit.kalemler);
+    dolular = hamListe.filter(u => u && (Number(u.kasa) > 0 || Number(u.kg) > 0 || Number(u.adet) > 0));
+    if (dolular.length === 0) {
+      alert("Bu arşiv kaydında ürün bulunamadı!");
+      return;
+    }
+    sonTarihLabel = kayit.tarih || hedefKey;
     saat = kayit.saat || "";
     kisi = kayit.arsivleyen || "Depo";
     baslikAlt = "Arşiv Stok & Sayım Raporu";
@@ -306,7 +317,6 @@ async function pdfOnizleAc() {
   let satirlarHtml = "";
 
   dolular.forEach(u => {
-    if (!u) return;
     const k = norm(u.kategori);
     if (k && k !== sonKat) {
       sonKat = k;
@@ -419,37 +429,58 @@ async function listeyiSifirla() {
 }
 
 async function arsivCek() {
-  const icerik = document.getElementById("arsivIcerik");
-  icerik.innerHTML = '<p style="text-align:center;color:#94a3b8;">Arşiv yükleniyor...</p>';
+  const panel = document.getElementById("arsivPanel");
+  panel.innerHTML = '<p style="text-align:center;color:#94a3b8;margin-top:20px;">Arşiv yükleniyor...</p>';
   try {
     const r = await fetch(`${FB_URL}/stok_arsiv.json`);
     arsivData = (await r.json()) || {};
-    const anahtarlar = Object.keys(arsivData).sort().reverse();
-    const sel = document.getElementById("arsivTarihSec");
-    if (anahtarlar.length === 0) {
-      sel.innerHTML = '<option>Henüz arşiv kaydı yok</option>';
-      icerik.innerHTML = '<p style="text-align:center;color:#94a3b8;margin-top:20px;">Alttaki "💾 Kaydet & Arşivle" butonuna bastığınızda listeniz tarih tarih burada saklanır.</p>';
-      return;
-    }
-    sel.innerHTML = anahtarlar.map(k => `<option value="${k}">📅 ${arsivData[k].tarih || k} (${arsivData[k].saat || ""} - ${arsivData[k].arsivleyen || ""})</option>`).join("");
-    arsivDetayCiz();
+    arsivListeCiz();
   } catch (e) {
-    icerik.innerHTML = '<p style="text-align:center;color:#f87171;">Arşiv okunamadı.</p>';
+    panel.innerHTML = '<p style="text-align:center;color:#f87171;">Arşiv okunamadı.</p>';
   }
 }
 
-function arsivDetayCiz() {
-  const key = document.getElementById("arsivTarihSec").value;
-  const kayit = arsivData[key];
-  const icerik = document.getElementById("arsivIcerik");
-  if (!kayit || !kayit.kalemler) { icerik.innerHTML = ""; return; }
-  const liste = Array.isArray(kayit.kalemler) ? kayit.kalemler : Object.values(kayit.kalemler);
-  icerik.innerHTML = liste.filter(u => u).map(u => {
-    const miktarlar = [];
-    if (Number(u.kasa) > 0) miktarlar.push(`${u.kasa} Kasa`);
-    if (Number(u.kg) > 0) miktarlar.push(`${u.kg} Kg`);
-    if (Number(u.adet) > 0) miktarlar.push(`${u.adet} Adet`);
-    return `<div class="arsiv-satir"><span><b>${u.ad}</b> <small style="color:#94a3b8">(${norm(u.kategori)})</small></span><span style="color:#34d399;font-weight:700;">${miktarlar.join(" | ")}</span></div>`;
+function arsivAcKapat(key) {
+  acikArsivKey = (acikArsivKey === key) ? null : key;
+  arsivListeCiz();
+}
+
+function arsivListeCiz() {
+  const panel = document.getElementById("arsivPanel");
+  const anahtarlar = Object.keys(arsivData).sort().reverse();
+  if (anahtarlar.length === 0) {
+    panel.innerHTML = '<p style="text-align:center;color:#94a3b8;margin-top:25px;">Henüz arşiv kaydı yok. Alttaki "💾 Kaydet & Arşivle" butonuna bastığınızda tarih tarih burada listelenir.</p>';
+    return;
+  }
+
+  panel.innerHTML = anahtarlar.map(k => {
+    const kayit = arsivData[k];
+    const hamListe = kayit.kalemler ? (Array.isArray(kayit.kalemler) ? kayit.kalemler : Object.values(kayit.kalemler)) : [];
+    const liste = hamListe.filter(u => u && (Number(u.kasa) > 0 || Number(u.kg) > 0 || Number(u.adet) > 0));
+    const acikMi = (acikArsivKey === k);
+
+    const satirlar = liste.map(u => {
+      const miktarlar = [];
+      if (Number(u.kasa) > 0) miktarlar.push(`${u.kasa} Kasa`);
+      if (Number(u.kg) > 0) miktarlar.push(`${u.kg} Kg`);
+      if (Number(u.adet) > 0) miktarlar.push(`${u.adet} Adet`);
+      return `<div class="arsiv-satir"><span><b>${u.ad}</b> <small style="color:#94a3b8">(${norm(u.kategori)})</small></span><span style="color:#34d399;font-weight:700;">${miktarlar.join(" | ")}</span></div>`;
+    }).join("");
+
+    return `
+      <div class="arsiv-kart">
+        <div class="arsiv-baslik" onclick="arsivAcKapat('${k}')">
+          <div class="arsiv-baslik-sol">
+            <span class="arsiv-tarih-txt">📅 ${kayit.tarih || k}</span>
+            <span class="arsiv-alt-txt">${kayit.saat || ""} • ${kayit.arsivleyen || "Depo"} • ${liste.length} Kalem</span>
+          </div>
+          <span class="arsiv-ok">${acikMi ? "▲ Kapat" : "▼ Aç"}</span>
+        </div>
+        <div class="arsiv-govde ${acikMi ? "acik" : ""}">
+          <button class="arsiv-ic-pdf" onclick="pdfOnizleAc('${k}')">📄 Bu Tarihi PDF Önizle & Paylaş</button>
+          ${satirlar || '<p style="color:#94a3b8;font-size:12px;">Kayıt detayı boş.</p>'}
+        </div>
+      </div>`;
   }).join("");
 }
 
