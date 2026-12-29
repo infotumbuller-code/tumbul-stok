@@ -38,16 +38,15 @@
   .kutu input:focus { border-color: #38bdf8; background: #020617; }
   .kutu input.var { border-color: #10b981; color: #34d399; }
 
-  /* Sabit Alt Buton Çubuğu */
   .alt-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #1e293b; border-top: 1px solid #334155; padding: 10px 12px; display: flex; gap: 10px; z-index: 60; box-shadow: 0 -4px 12px rgba(0,0,0,0.4); }
   .btn-kaydet { flex: 1; background: #059669; color: #fff; border: none; padding: 12px; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer; }
   .btn-pdf { flex: 1; background: #e11d48; color: #fff; border: none; padding: 12px; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer; }
 
-  .arsiv-sec { width: 100%; padding: 10px; border-radius: 8px; background: #1e293b; color: #fff; border: 1px solid #7c3aed; font-size: 14px; font-weight: 700; margin-bottom: 12px; }
+  .arsiv-sec { width: 100%; padding: 10px; border-radius: 8px; background: #1e293b; color: #fff; border: 1px solid #7c3aed; font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+  .arsiv-pdf-btn { width: 100%; background: #e11d48; color: #fff; border: none; padding: 11px; border-radius: 8px; font-size: 13px; font-weight: 800; margin-bottom: 12px; cursor: pointer; }
   .arsiv-satir { display: flex; justify-content: space-between; background: #1e293b; padding: 10px 12px; border-radius: 8px; margin-bottom: 6px; border-left: 3px solid #7c3aed; font-size: 13px; }
   #toast { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: #10b981; color: #022c22; font-weight: 800; font-size: 13px; padding: 8px 18px; border-radius: 99px; display: none; z-index: 99; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
 
-  /* PDF Önizleme Modalı */
   #pdfModal { display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.94); z-index: 100; flex-direction: column; }
   .modal-ust { background: #1e293b; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
   .modal-baslik { font-size: 15px; font-weight: 800; color: #f8fafc; }
@@ -89,6 +88,7 @@
 <div id="liste"></div>
 <div id="arsivPanel" style="display:none;">
   <select id="arsivTarihSec" class="arsiv-sec" onchange="arsivDetayCiz()"></select>
+  <button class="arsiv-pdf-btn" onclick="pdfOnizleAc()">📄 Seçili Arşivi PDF Önizle & Paylaş</button>
   <div id="arsivIcerik"></div>
 </div>
 
@@ -109,7 +109,7 @@
   </div>
   <div class="modal-alt">
     <button class="paylas-btn" id="paylasBtn" onclick="pdfPaylas()">📤 PDF Olarak Paylaş</button>
-    <button class="sifirla-btn" onclick="listeyiSifirla()">🗑️ Sıfırla</button>
+    <button class="sifirla-btn" id="sifirlaBtn" onclick="listeyiSifirla()">🗑️ Sıfırla</button>
   </div>
 </div>
 
@@ -258,32 +258,57 @@ async function tumunuKaydetVeArsivle() {
 
 async function pdfOnizleAc() {
   if (document.activeElement) document.activeElement.blur();
-  await new Promise(r => setTimeout(r, 250));
-  const dolular = urunler.filter(u => Number(u.kasa) > 0 || Number(u.kg) > 0 || Number(u.adet) > 0);
-  if (dolular.length === 0) { alert("Listede henüz miktar girilmiş ürün yok!"); return; }
+  await new Promise(r => setTimeout(r, 200));
 
-  const simdi = new Date();
-  const gun = String(simdi.getDate()).padStart(2, "0");
-  const ay = String(simdi.getMonth() + 1).padStart(2, "0");
-  const yil = simdi.getFullYear();
-  const tarihKey = `${yil}-${ay}-${gun}`;
-  sonTarihLabel = `${gun}.${ay}.${yil}`;
-  const saat = simdi.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
-  const kisi = document.getElementById("kisi").value.trim() || "Depo";
+  let dolular = [];
+  let saat = "";
+  let kisi = "";
+  let baslikAlt = "Günlük Depo & Sayım Raporu";
 
-  fetch(`${FB_URL}/stok_arsiv/${tarihKey}.json`, {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ tarih: sonTarihLabel, saat, arsivleyen: kisi, kalemler: dolular })
-  }).catch(() => {});
+  if (aktifKat === "ARSIV") {
+    const key = document.getElementById("arsivTarihSec").value;
+    const kayit = arsivData[key];
+    if (!kayit || !kayit.kalemler || kayit.kalemler.length === 0) {
+      alert("Seçili arşiv tarihinde gönderilecek ürün bulunamadı!");
+      return;
+    }
+    dolular = Array.isArray(kayit.kalemler) ? kayit.kalemler : Object.values(kayit.kalemler);
+    sonTarihLabel = kayit.tarih || key;
+    saat = kayit.saat || "";
+    kisi = kayit.arsivleyen || "Depo";
+    baslikAlt = "Arşiv Stok & Sayım Raporu";
+    document.getElementById("sifirlaBtn").style.display = "none";
+  } else {
+    dolular = urunler.filter(u => Number(u.kasa) > 0 || Number(u.kg) > 0 || Number(u.adet) > 0);
+    if (dolular.length === 0) {
+      alert("Listede henüz miktar girilmiş ürün yok!");
+      return;
+    }
+    const simdi = new Date();
+    const gun = String(simdi.getDate()).padStart(2, "0");
+    const ay = String(simdi.getMonth() + 1).padStart(2, "0");
+    const yil = simdi.getFullYear();
+    const tarihKey = `${yil}-${ay}-${gun}`;
+    sonTarihLabel = `${gun}.${ay}.${yil}`;
+    saat = simdi.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+    kisi = document.getElementById("kisi").value.trim() || "Depo";
+    document.getElementById("sifirlaBtn").style.display = "inline-block";
+
+    fetch(`${FB_URL}/stok_arsiv/${tarihKey}.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ tarih: sonTarihLabel, saat, arsivleyen: kisi, kalemler: dolular })
+    }).catch(() => {});
+  }
 
   let topKasa = 0, topKg = 0, topAdet = 0;
   let sonKat = "";
   let satirlarHtml = "";
 
   dolular.forEach(u => {
+    if (!u) return;
     const k = norm(u.kategori);
-    if (k !== sonKat) {
+    if (k && k !== sonKat) {
       sonKat = k;
       satirlarHtml += `<tr class="pdf-kat-row"><td colspan="4">${sonKat}</td></tr>`;
     }
@@ -304,7 +329,7 @@ async function pdfOnizleAc() {
 
   document.getElementById("pdfKagit").innerHTML = `
     <div class="kagit-baslik">
-      <div><h2>TUMBUL STOK LİSTESİ</h2><small style="color:#64748b;">Günlük Depo & Sayım Raporu</small></div>
+      <div><h2>TUMBUL STOK LİSTESİ</h2><small style="color:#64748b;">${baslikAlt}</small></div>
       <div class="kagit-bilgi"><b>Tarih:</b> ${sonTarihLabel} ${saat}<br><b>Hazırlayan:</b> ${kisi}</div>
     </div>
     <table class="pdf-tablo">
@@ -355,7 +380,7 @@ async function pdfPaylas() {
       await navigator.share({
         files: [pdfFile],
         title: `Tumbul Stok Listesi (${sonTarihLabel})`,
-        text: `${sonTarihLabel} tarihli güncel stok listesi ektedir.`
+        text: `${sonTarihLabel} tarihli stok listesi ektedir.`
       });
     } else {
       await html2pdf().set(opt).from(element).save();
@@ -418,7 +443,8 @@ function arsivDetayCiz() {
   const kayit = arsivData[key];
   const icerik = document.getElementById("arsivIcerik");
   if (!kayit || !kayit.kalemler) { icerik.innerHTML = ""; return; }
-  icerik.innerHTML = kayit.kalemler.map(u => {
+  const liste = Array.isArray(kayit.kalemler) ? kayit.kalemler : Object.values(kayit.kalemler);
+  icerik.innerHTML = liste.filter(u => u).map(u => {
     const miktarlar = [];
     if (Number(u.kasa) > 0) miktarlar.push(`${u.kasa} Kasa`);
     if (Number(u.kg) > 0) miktarlar.push(`${u.kg} Kg`);
