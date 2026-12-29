@@ -11,44 +11,15 @@
   body { background: #0f172a; color: #f8fafc; padding-bottom: 75px; }
   .ust { position: sticky; top: 0; z-index: 50; background: #1e293b; padding: 10px 14px; border-bottom: 1px solid #334155; box-shadow: 0 4px 12px rgba(0,0,0,0.35); }
   .ust-satir { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; }
-  .baslik { font-size: 16px; font-weight: 800; color: #38bdf8; }
-  #durum { font-size: 11px; font-weight: 700; background: #0f172a; padding: 4px 10px; border-radius: 99px; border: 1px solid #334155; }
-
-  .canli-stok-btn {
-    width: 100%;
-    padding: 13px 14px;
-    margin-bottom: 9px;
-    border-radius: 11px;
-    border: 2px solid #10b981;
-    background: linear-gradient(135deg, #065f46 0%, #047857 100%);
-    color: #ffffff;
-    font-size: 14px;
-    font-weight: 900;
-    letter-spacing: 0.3px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    cursor: pointer;
-    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
-  }
-  .canli-stok-btn.aktif {
-    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
-    border-color: #7dd3fc;
-    box-shadow: 0 4px 16px rgba(56, 189, 248, 0.45);
-  }
-  .canli-rozet {
-    background: rgba(15, 23, 42, 0.8);
-    color: #6ee7b7;
-    padding: 4px 10px;
-    border-radius: 99px;
-    font-size: 11px;
-    font-weight: 800;
-  }
-  .canli-stok-btn.aktif .canli-rozet { color: #bae6fd; }
-
+  .baslik { font-size: 15px; font-weight: 800; color: #38bdf8; }
+  .ust-sag { display: flex; align-items: center; gap: 6px; }
+  .ekle-ust-btn { background: #16a34a; color: #fff; border: none; padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
+  #durum { font-size: 11px; font-weight: 700; background: #0f172a; padding: 4px 9px; border-radius: 99px; border: 1px solid #334155; }
+  .canli-stok-btn { width: 100%; padding: 12px 14px; margin-bottom: 9px; border-radius: 11px; border: 2px solid #10b981; background: linear-gradient(135deg, #065f46 0%, #047857 100%); color: #fff; font-size: 13px; font-weight: 900; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+  .canli-stok-btn.aktif { background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); border-color: #7dd3fc; }
+  .canli-rozet { background: rgba(15, 23, 42, 0.8); color: #6ee7b7; padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 800; }
   .filtre-satir { display: flex; gap: 8px; margin-bottom: 9px; }
   #ara { flex: 1; padding: 9px 12px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 14px; outline: none; }
-  #ara:focus { border-color: #38bdf8; }
   .kisi-input { width: 95px; padding: 9px 8px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fbbf24; font-size: 13px; font-weight: 700; text-align: center; outline: none; }
   .kat-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; scrollbar-width: none; }
   .kat-bar::-webkit-scrollbar { display: none; }
@@ -61,33 +32,31 @@
   .alt-bilgi { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 12px; color: #94a3b8; }
   .dolu-label { display: flex; align-items: center; gap: 6px; cursor: pointer; color: #e2e8f0; font-weight: 600; }
   #liste, #arsivPanel, #sonKayitPanel { padding: 10px 12px; }
-  .alt-baslik { font-size: 12px; font-weight: 800; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.5px; margin: 14px 0 6px 2px; }
+  .alt-baslik { font-size: 12px; font-weight: 800; color: #38bdf8; text-transform: uppercase; margin: 14px 0 6px 2px; }
   .alt-baslik.fire-baslik { color: #f87171; }
   .kart { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
   .kart.dolu { border-color: #0284c7; background: #17253b; }
   .kart.fire-dolu { border-color: #dc2626; background: #2a1215; }
-  .urun-ust { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
-  .urun-ad { font-size: 14px; font-weight: 700; color: #f1f5f9; }
+  .urun-ust { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; }
+  .urun-ad { font-size: 14px; font-weight: 700; color: #f1f5f9; flex: 1; }
+  .urun-ust-sag { display: flex; align-items: center; gap: 6px; }
   .urun-meta { font-size: 11px; color: #34d399; font-weight: 700; white-space: nowrap; }
+  .sil-mini-btn { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); border-radius: 6px; padding: 3px 7px; font-size: 12px; cursor: pointer; }
   .kutular { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .kutu { display: flex; flex-direction: column; }
   .kutu label { font-size: 10px; font-weight: 700; color: #94a3b8; margin-bottom: 3px; text-align: center; }
   .kutu input { width: 100%; padding: 8px 4px; border-radius: 7px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 15px; font-weight: 700; text-align: center; outline: none; }
-  .kutu input:focus { border-color: #38bdf8; background: #020617; }
   .kutu input.var { border-color: #10b981; color: #34d399; }
   .kutu input.fire-var { border-color: #ef4444; color: #fca5a5; }
-
   .son-kayit-ozet { background: #064e3b; border: 1px solid #10b981; border-radius: 10px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
   .son-kayit-ozet-bilgi { display: flex; flex-direction: column; gap: 3px; }
   .son-kayit-baslik { font-size: 14px; font-weight: 800; color: #ecfdf5; }
   .son-kayit-alt { font-size: 11px; color: #a7f3d0; }
   .son-kayit-pdf-btn { background: #e11d48; color: #fff; border: none; padding: 9px 12px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
-
   .arsiv-alt-sekmeler { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
   .arsiv-sub-btn { padding: 11px 8px; border-radius: 9px; border: 1px solid #475569; background: #1e293b; color: #cbd5e1; font-size: 13px; font-weight: 800; cursor: pointer; text-align: center; }
   .arsiv-sub-btn.aktif-stok { background: #0284c7; border-color: #38bdf8; color: #fff; }
   .arsiv-sub-btn.aktif-fire { background: #dc2626; border-color: #f87171; color: #fff; }
-
   .arsiv-kart { background: #1e293b; border: 1px solid #0284c7; border-radius: 10px; margin-bottom: 10px; overflow: hidden; }
   .arsiv-kart.fire-arsiv { border-color: #991b1b; }
   .arsiv-baslik { padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; background: #17253b; user-select: none; }
@@ -97,20 +66,33 @@
   .arsiv-alt-txt { font-size: 11px; color: #93c5fd; }
   .arsiv-kart.fire-arsiv .arsiv-alt-txt { color: #fecaca; }
   .arsiv-ok { font-size: 13px; font-weight: 800; color: #38bdf8; }
-  .arsiv-kart.fire-arsiv .arsiv-ok { color: #fca5a5; }
   .arsiv-govde { display: none; padding: 10px 12px; border-top: 1px solid #334155; background: #0f172a; }
   .arsiv-govde.acik { display: block; }
-  .arsiv-ic-pdf { width: 100%; background: #e11d48; color: #fff; border: none; padding: 10px; border-radius: 8px; font-size: 13px; font-weight: 800; margin-bottom: 10px; cursor: pointer; }
+  .arsiv-ust-butonlar { display: flex; gap: 8px; margin-bottom: 10px; }
+  .arsiv-ic-pdf { flex: 1.4; background: #e11d48; color: #fff; border: none; padding: 10px 8px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .arsiv-duzenle-btn { flex: 1; background: #d97706; color: #fff; border: none; padding: 10px 8px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .arsiv-kaydet-btn { flex: 1.4; background: #059669; color: #fff; border: none; padding: 10px 8px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .arsiv-iptal-btn { flex: 1; background: #475569; color: #fff; border: none; padding: 10px 8px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .arsiv-ekle-bar { display: flex; gap: 6px; margin-bottom: 10px; }
+  .arsiv-ekle-sec { flex: 1; padding: 9px; border-radius: 8px; background: #1e293b; color: #fff; border: 1px solid #475569; font-size: 12px; font-weight: 700; }
+  .arsiv-ekle-btn { background: #0284c7; color: #fff; border: none; padding: 9px 12px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
   .arsiv-satir { display: flex; justify-content: space-between; background: #1e293b; padding: 9px 11px; border-radius: 8px; margin-bottom: 6px; border-left: 3px solid #10b981; font-size: 13px; }
   .arsiv-kart.fire-arsiv .arsiv-satir { border-left-color: #ef4444; }
-
-  .alt-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #1e293b; border-top: 1px solid #334155; padding: 10px 12px; display: flex; gap: 10px; z-index: 60; box-shadow: 0 -4px 12px rgba(0,0,0,0.4); }
+  .arsiv-edit-kart { background: #1e293b; border: 1px solid #d97706; border-radius: 8px; padding: 8px 10px; margin-bottom: 7px; }
+  .arsiv-edit-ad { font-size: 13px; font-weight: 800; color: #fde047; margin-bottom: 6px; display: flex; justify-content: space-between; }
+  .alt-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #1e293b; border-top: 1px solid #334155; padding: 10px 12px; display: flex; gap: 10px; z-index: 60; }
   .btn-kaydet { flex: 1; background: #059669; color: #fff; border: none; padding: 12px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
   .btn-kaydet.fire-btn { background: #b91c1c; }
   .btn-pdf { flex: 1; background: #e11d48; color: #fff; border: none; padding: 12px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
-
-  #toast { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: #10b981; color: #022c22; font-weight: 800; font-size: 13px; padding: 8px 18px; border-radius: 99px; display: none; z-index: 99; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
-
+  #toast { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: #10b981; color: #022c22; font-weight: 800; font-size: 13px; padding: 8px 18px; border-radius: 99px; display: none; z-index: 99; }
+  #urunEkleModal { display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.9); z-index: 110; align-items: center; justify-content: center; padding: 16px; }
+  .ekle-kutu { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 18px; width: 100%; max-width: 400px; }
+  .ekle-kutu h3 { font-size: 16px; color: #38bdf8; margin-bottom: 12px; }
+  .ekle-label { display: block; font-size: 12px; font-weight: 700; color: #cbd5e1; margin: 10px 0 4px 0; }
+  .ekle-input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 14px; font-weight: 700; outline: none; }
+  .ekle-butonlar { display: flex; gap: 8px; margin-top: 16px; }
+  .ekle-onay { flex: 1; background: #16a34a; color: #fff; border: none; padding: 11px; border-radius: 8px; font-size: 14px; font-weight: 800; cursor: pointer; }
+  .ekle-iptal { background: #475569; color: #fff; border: none; padding: 11px 14px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; }
   #pdfModal { display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.94); z-index: 100; flex-direction: column; }
   .modal-ust { background: #1e293b; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
   .modal-baslik { font-size: 15px; font-weight: 800; color: #f8fafc; }
@@ -135,18 +117,18 @@
 </style>
 </head>
 <body>
-
 <div class="ust">
   <div class="ust-satir">
     <div class="baslik" id="ustBaslik">📦 TUMBUL STOK</div>
-    <div id="durum">🟡 Bağlanıyor...</div>
+    <div class="ust-sag">
+      <button class="ekle-ust-btn" onclick="urunEkleModalAc()">➕ Ürün Ekle</button>
+      <div id="durum">🟡 Bağlanıyor...</div>
+    </div>
   </div>
-
   <button class="canli-stok-btn" id="btnCanliStok" onclick="canliStokAc()">
     <span>⚡ CANLI STOK (SON KAYDEDİLEN)</span>
     <span class="canli-rozet" id="canliRozet">Yükleniyor...</span>
   </button>
-
   <div class="filtre-satir">
     <input type="text" id="ara" placeholder="Ürün ara..." oninput="ekraniGuncelle()">
     <input type="text" id="kisi" class="kisi-input" placeholder="Adınız" onchange="localStorage.setItem('tumbul_kisi', this.value)">
@@ -157,7 +139,6 @@
     <label class="dolu-label"><input type="checkbox" id="sadeceDolu" onchange="ciz()"> Sadece Dolu</label>
   </div>
 </div>
-
 <div id="liste"></div>
 <div id="sonKayitPanel" style="display:none;"></div>
 <div id="arsivPanel" style="display:none;">
@@ -167,215 +148,145 @@
   </div>
   <div id="arsivListeKutusu"></div>
 </div>
-
 <div class="alt-bar">
   <button class="btn-kaydet" id="btnKaydet" onclick="tumunuKaydetVeArsivle()">💾 Kaydet & Arşivle</button>
   <button class="btn-pdf" id="btnPdf" onclick="pdfOnizleAc(null)">📄 PDF Gönder</button>
 </div>
-
 <div id="toast">✓ Kaydedildi</div>
-
+<div id="urunEkleModal">
+  <div class="ekle-kutu">
+    <h3>➕ Yeni Ürün Ekle</h3>
+    <label class="ekle-label">Kategori</label>
+    <select id="yeniUrunKat" class="ekle-input"></select>
+    <label class="ekle-label">Alt Başlık (Opsiyonel)</label>
+    <input type="text" id="yeniUrunAlt" class="ekle-input" placeholder="Örn: SEBZELER">
+    <label class="ekle-label">Ürün Adı</label>
+    <input type="text" id="yeniUrunAd" class="ekle-input" placeholder="Örn: AVOKADO İTHAL">
+    <div class="ekle-butonlar">
+      <button class="ekle-onay" onclick="yeniUrunKaydet()">✅ Ekle</button>
+      <button class="ekle-iptal" onclick="urunEkleModalKapat()">İptal</button>
+    </div>
+  </div>
+</div>
 <div id="pdfModal">
   <div class="modal-ust">
     <div class="modal-baslik" id="modalBaslik">📄 Liste Önizleme</div>
     <button class="kapat-btn" onclick="pdfModalKapat()">✕ Kapat</button>
   </div>
-  <div class="modal-govde">
-    <div id="pdfKagit"></div>
-  </div>
+  <div class="modal-govde"><div id="pdfKagit"></div></div>
   <div class="modal-alt">
     <button class="paylas-btn" id="paylasBtn" onclick="resimPaylas()">📤 Resim Olarak Paylaş</button>
     <button class="yazdir-btn" id="yazdirBtn" onclick="pdfYazdir()">🖨️ Yazdır / PDF</button>
     <button class="sifirla-btn" id="sifirlaBtn" onclick="listeyiSifirla()">🗑️ Sıfırla</button>
   </div>
 </div>
-
 <script>
-const FB_URL = "https://stok-takip-8bb3f-default-rtdb.firebaseio.com";
-let urunler = [];
-let fireMap = {};
-let arsivData = {};
-let sonKaydedilenKey = null;
-let arsivAltTab = "STOK";
-let acikArsivKey = null;
-let aktifKat = "TUMU";
-let canliMod = false;
-let odakId = null;
-let sonTarihLabel = "";
-let sonDosyaOnEk = "Tumbul_Stok";
-let sonPaylasimMetni = "";
-
+const FB_URL = "https://firebaseio.com";
+let urunler = [], fireMap = {}, arsivData = {}, sonKaydedilenKey = null, arsivAltTab = "STOK", acikArsivKey = null, duzenlenenArsivKey = null, arsivEditTaslak = [], aktifKat = "TUMU", canliMod = false, odakId = null, sonTarihLabel = "", sonDosyaOnEk = "Tumbul_Stok", sonPaylasimMetni = "";
 document.getElementById("kisi").value = localStorage.getItem("tumbul_kisi") || "Depo";
+function norm(s) { return String(s || "").trim().toLocaleUpperCase("tr-TR"); }
+function fmt(v) { return (!v || Number(v) === 0) ? "" : String(Number(v)); }
+function ekraniGuncelle() { if (canliMod) sonKaydedilenCiz(); else if (aktifKat === "ARSIV") arsivListeCiz(); else ciz(); }
+function toastGoster(msj) { const t = document.getElementById("toast"); t.innerText = msj; t.style.display = "block"; setTimeout(() => t.style.display = "none", 1800); }
 
-function norm(s) {
-  return String(s || "").trim().toLocaleUpperCase("tr-TR");
+function urunEkleModalAc() {
+  const katSel = document.getElementById("yeniUrunKat");
+  const set = new Set(["SEBZELER", "MARULLAR", "MEYVELER", "KURU ÜRÜNLER"]);
+  urunler.forEach(u => { const k = norm(u.kategori); if (k) set.add(k); });
+  katSel.innerHTML = Array.from(set).map(k => '<option value="' + k + '">' + k + '</option>').join("");
+  if (aktifKat !== "TUMU" && aktifKat !== "FIRE" && aktifKat !== "ARSIV") katSel.value = aktifKat;
+  document.getElementById("yeniUrunAlt").value = "";
+  document.getElementById("yeniUrunAd").value = "";
+  document.getElementById("urunEkleModal").style.display = "flex";
+}
+function urunEkleModalKapat() { document.getElementById("urunEkleModal").style.display = "none"; }
+
+async function yeniUrunKaydet() {
+  const kat = norm(document.getElementById("yeniUrunKat").value) || "SEBZELER";
+  const alt = norm(document.getElementById("yeniUrunAlt").value) || kat;
+  const ad = norm(document.getElementById("yeniUrunAd").value);
+  if (!ad) return alert("Lütfen ürün adını yazın!");
+  if (urunler.some(u => norm(u.ad) === ad)) return alert("Bu ürün listede zaten mevcut!");
+  let maxId = 0, maxSira = 0;
+  urunler.forEach(u => { if (Number(u.id) > maxId) maxId = Number(u.id); if (norm(u.kategori) === kat && Number(u.sira) > maxSira) maxSira = Number(u.sira); });
+  const yeniId = maxId + 1;
+  await fetch(FB_URL + "/stok_urunler/" + yeniId + ".json", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: yeniId, kategori: kat, alt_baslik: alt, sira: maxSira + 1, ad: ad, kasa: 0, kg: 0, adet: 0, guncelleyen: "", guncelleme_zamani: "" }) });
+  urunEkleModalKapat(); toastGoster("✓ " + ad + " Eklendi"); cek(true);
 }
 
-function ekraniGuncelle() {
-  if (canliMod) {
-    sonKaydedilenCiz();
-  } else if (aktifKat === "ARSIV") {
-    arsivListeCiz();
-  } else {
-    ciz();
-  }
+async function urunSil(id, ad) {
+  if (!confirm('"' + ad + '" ürünü listeden kalıcı olarak silinsin mi?')) return;
+  await Promise.all([fetch(FB_URL + "/stok_urunler/" + id + ".json", { method: "DELETE" }), fetch(FB_URL + "/stok_fire/" + id + ".json", { method: "DELETE" })]);
+  toastGoster("🗑️ " + ad + " Silindi"); cek(true);
 }
 
 function sonKaydedilenAnahtariBul() {
-  const anahtarlar = Object.keys(arsivData || {}).sort().reverse();
-  const stokAnahtarlari = anahtarlar.filter(k => {
-    const kayit = arsivData[k];
-    if (!kayit) return false;
-    return !(kayit.tip === "FIRE" || String(k).includes("FIRE"));
-  });
-  sonKaydedilenKey = stokAnahtarlari.length > 0 ? stokAnahtarlari[0] : null;
+  const keys = Object.keys(arsivData || {}).sort().reverse().filter(k => arsivData[k] && !(arsivData[k].tip === "FIRE" || String(k).includes("FIRE")));
+  sonKaydedilenKey = keys.length > 0 ? keys[0] : null;
   const rozet = document.getElementById("canliRozet");
-  if (sonKaydedilenKey && arsivData[sonKaydedilenKey]) {
-    const k = arsivData[sonKaydedilenKey];
-    rozet.innerText = `${k.tarih || sonKaydedilenKey} ${k.saat || ""}`.trim();
-  } else {
-    rozet.innerText = "Henüz Kayıt Yok";
-  }
+  rozet.innerText = (sonKaydedilenKey && arsivData[sonKaydedilenKey]) ? ((arsivData[sonKaydedilenKey].tarih || sonKaydedilenKey) + " " + (arsivData[sonKaydedilenKey].saat || "")).trim() : "Henüz Kayıt Yok";
 }
 
 async function canliStokAc() {
   canliMod = !canliMod;
   const btn = document.getElementById("btnCanliStok");
-
   if (canliMod) {
-    btn.classList.add("aktif");
-    katBarGuncelle();
-    document.getElementById("ustBaslik").innerText = "⚡ CANLI STOK (SON KAYDEDİLEN)";
-    document.getElementById("ustBaslik").style.color = "#34d399";
-    document.getElementById("liste").style.display = "none";
-    document.getElementById("altBilgi").style.display = "none";
-    document.getElementById("arsivPanel").style.display = "none";
-    document.getElementById("sonKayitPanel").style.display = "block";
-    document.getElementById("sonKayitPanel").innerHTML = '<p style="text-align:center;color:#94a3b8;margin-top:20px;">Son kaydedilen stok yükleniyor...</p>';
-    await arsivVerisiGuncelle();
-    sonKaydedilenCiz();
+    btn.classList.add("aktif"); katBarGuncelle();
+    document.getElementById("ustBaslik").innerText = "⚡ CANLI STOK (SON KAYDEDİLEN)"; document.getElementById("ustBaslik").style.color = "#34d399";
+    document.getElementById("liste").style.display = "none"; document.getElementById("altBilgi").style.display = "none"; document.getElementById("arsivPanel").style.display = "none"; document.getElementById("sonKayitPanel").style.display = "block";
+    await arsivVerisiGuncelle(); sonKaydedilenCiz();
   } else {
-    btn.classList.remove("aktif");
-    katSec(aktifKat === "ARSIV" ? "TUMU" : aktifKat);
+    btn.classList.remove("aktif"); katSec(aktifKat === "ARSIV" ? "TUMU" : aktifKat);
   }
 }
 
 function sonKaydedilenCiz() {
   const panel = document.getElementById("sonKayitPanel");
   const q = norm(document.getElementById("ara").value);
-
-  if (!sonKaydedilenKey || !arsivData[sonKaydedilenKey]) {
-    panel.innerHTML = '<p style="text-align:center;color:#94a3b8;margin-top:30px;">Henüz "💾 Kaydet & Arşivle" ile kaydedilmiş bir stok listesi bulunamadı.</p>';
-    return;
-  }
-
+  if (!sonKaydedilenKey || !arsivData[sonKaydedilenKey]) { panel.innerHTML = '<p style="text-align:center;color:#94a3b8;margin-top:30px;">Henüz kaydedilmiş stok listesi yok.</p>'; return; }
   const kayit = arsivData[sonKaydedilenKey];
-  const hamListe = kayit.kalemler ? (Array.isArray(kayit.kalemler) ? kayit.kalemler : Object.values(kayit.kalemler)) : [];
-  const liste = hamListe.filter(u => {
-    if (!u) return false;
-    const dolu = Number(u.kasa) > 0 || Number(u.kg) > 0 || Number(u.adet) > 0;
-    if (!dolu) return false;
-    if (q && !norm(u.ad).includes(q)) return false;
-    return true;
-  });
-
+  const ham = kayit.kalemler ? (Array.isArray(kayit.kalemler) ? kayit.kalemler : Object.values(kayit.kalemler)) : [];
+  const liste = ham.filter(u => u && (Number(u.kasa) > 0 || Number(u.kg) > 0 || Number(u.adet) > 0) && (!q || norm(u.ad).includes(q)));
   const satirlar = liste.map(u => {
-    const miktarlar = [];
-    if (Number(u.kasa) > 0) miktarlar.push(`${u.kasa} Kasa`);
-    if (Number(u.kg) > 0) miktarlar.push(`${u.kg} Kg`);
-    if (Number(u.adet) > 0) miktarlar.push(`${u.adet} Adet`);
-    return `<div class="arsiv-satir"><span><b>${u.ad}</b> <small style="color:#94a3b8">(${norm(u.kategori)})</small></span><span style="color:#34d399;font-weight:800;">${miktarlar.join(" | ")}</span></div>`;
+    const m = []; if (Number(u.kasa) > 0) m.push(u.kasa + " Kasa"); if (Number(u.kg) > 0) m.push(u.kg + " Kg"); if (Number(u.adet) > 0) m.push(u.adet + " Adet");
+    return '<div class="arsiv-satir"><span><b>' + u.ad + '</b> <small style="color:#94a3b8">(' + norm(u.kategori) + ')</small></span><span style="color:#34d399;font-weight:800;">' + m.join(" | ") + '</span></div>';
   }).join("");
-
-  panel.innerHTML = `
-    <div class="son-kayit-ozet">
-      <div class="son-kayit-ozet-bilgi">
-        <span class="son-kayit-baslik">📅 ${kayit.tarih || sonKaydedilenKey} (${kayit.saat || ""})</span>
-        <span class="son-kayit-alt">Kaydeden: ${kayit.arsivleyen || "Depo"} • ${liste.length} Kalem Ürün</span>
-      </div>
-      <button class="son-kayit-pdf-btn" onclick="pdfOnizleAc('${sonKaydedilenKey}')">📄 PDF Gönder</button>
-    </div>
-    ${satirlar || '<p style="text-align:center;color:#94a3b8;margin-top:20px;">Aramaya uygun ürün bulunamadı.</p>'}
-  `;
+  panel.innerHTML = '<div class="son-kayit-ozet"><div class="son-kayit-ozet-bilgi"><span class="son-kayit-baslik">📅 ' + (kayit.tarih || sonKaydedilenKey) + ' (' + (kayit.saat || "") + ')</span><span class="son-kayit-alt">Kaydeden: ' + (kayit.arsivleyen || "Depo") + ' • ' + liste.length + ' Kalem</span></div><button class="son-kayit-pdf-btn" onclick="pdfOnizleAc(\'' + sonKaydedilenKey + '\')">📄 PDF Gönder</button></div>' + satirlar;
 }
 
 function katBarGuncelle() {
   const bar = document.getElementById("katBar");
-  const katSet = new Set();
-  urunler.forEach(u => { const k = norm(u.kategori); if (k) katSet.add(k); });
-  if (katSet.size === 0) {
-    ["MEYVELER", "KURU ÜRÜNLER", "SEBZELER", "MANTARLAR"].forEach(k => katSet.add(k));
-  }
-  let html = `<button class="kat-btn ${(!canliMod && aktifKat === 'TUMU') ? 'aktif' : ''}" onclick="katSec('TUMU')">TÜMÜ</button>`;
-  katSet.forEach(k => {
-    html += `<button class="kat-btn ${(!canliMod && aktifKat === k) ? 'aktif' : ''}" onclick="katSec('${k}')">${k}</button>`;
-  });
-  html += `<button class="kat-btn fire-tab ${(!canliMod && aktifKat === 'FIRE') ? 'aktif' : ''}" onclick="katSec('FIRE')">🔥 GÜNLÜK FİRE</button>`;
-  html += `<button class="kat-btn arsiv-tab ${(!canliMod && aktifKat === 'ARSIV') ? 'aktif' : ''}" onclick="katSec('ARSIV')">📜 ARŞİV</button>`;
-  bar.innerHTML = html;
+  const set = new Set(); urunler.forEach(u => { const k = norm(u.kategori); if (k) set.add(k); });
+  if (set.size === 0) ["MEYVELER", "KURU ÜRÜNLER", "SEBZELER", "MANTARLAR"].forEach(k => set.add(k));
+  let h = '<button class="kat-btn ' + ((!canliMod && aktifKat === 'TUMU') ? 'aktif' : '') + '" onclick="katSec(\'TUMU\')">TÜMÜ</button>';
+  set.forEach(k => { h += '<button class="kat-btn ' + ((!canliMod && aktifKat === k) ? 'aktif' : '') + '" onclick="katSec(\'' + k + '\')">' + k + '</button>'; });
+  h += '<button class="kat-btn fire-tab ' + ((!canliMod && aktifKat === 'FIRE') ? 'aktif' : '') + '" onclick="katSec(\'FIRE\')">🔥 GÜNLÜK FİRE</button>';
+  h += '<button class="kat-btn arsiv-tab ' + ((!canliMod && aktifKat === 'ARSIV') ? 'aktif' : '') + '" onclick="katSec(\'ARSIV\')">📜 ARŞİV</button>';
+  bar.innerHTML = h;
 }
 
 function katSec(kat) {
-  canliMod = false;
-  document.getElementById("btnCanliStok").classList.remove("aktif");
-  document.getElementById("sonKayitPanel").style.display = "none";
-  aktifKat = kat;
-  katBarGuncelle();
-
-  const btnKaydet = document.getElementById("btnKaydet");
-  const btnPdf = document.getElementById("btnPdf");
-  const ustBaslik = document.getElementById("ustBaslik");
-
-  if (kat === "FIRE") {
-    ustBaslik.innerText = "🔥 GÜNLÜK FİRE GİRİŞİ";
-    ustBaslik.style.color = "#f87171";
-    btnKaydet.innerText = "💾 Fire Kaydet & Arşivle";
-    btnKaydet.classList.add("fire-btn");
-    btnPdf.innerText = "📄 Fire PDF Gönder";
-  } else {
-    ustBaslik.innerText = "📦 TUMBUL STOK";
-    ustBaslik.style.color = "#38bdf8";
-    btnKaydet.innerText = "💾 Kaydet & Arşivle";
-    btnKaydet.classList.remove("fire-btn");
-    btnPdf.innerText = "📄 PDF Gönder";
-  }
-
-  if (kat === "ARSIV") {
-    document.getElementById("liste").style.display = "none";
-    document.getElementById("altBilgi").style.display = "none";
-    document.getElementById("arsivPanel").style.display = "block";
-    arsivCek();
-  } else {
-    document.getElementById("liste").style.display = "block";
-    document.getElementById("altBilgi").style.display = "flex";
-    document.getElementById("arsivPanel").style.display = "none";
-    ciz();
-  }
+  canliMod = false; duzenlenenArsivKey = null;
+  document.getElementById("btnCanliStok").classList.remove("aktif"); document.getElementById("sonKayitPanel").style.display = "none";
+  aktifKat = kat; katBarGuncelle();
+  const bk = document.getElementById("btnKaydet"), bp = document.getElementById("btnPdf"), ub = document.getElementById("ustBaslik");
+  if (kat === "FIRE") { ub.innerText = "🔥 GÜNLÜK FİRE GİRİŞİ"; ub.style.color = "#f87171"; bk.innerText = "💾 Fire Kaydet & Arşivle"; bk.classList.add("fire-btn"); bp.innerText = "📄 Fire PDF Gönder"; }
+  else { ub.innerText = "📦 TUMBUL STOK"; ub.style.color = "#38bdf8"; bk.innerText = "💾 Kaydet & Arşivle"; bk.classList.remove("fire-btn"); bp.innerText = "📄 PDF Gönder"; }
+  if (kat === "ARSIV") { document.getElementById("liste").style.display = "none"; document.getElementById("altBilgi").style.display = "none"; document.getElementById("arsivPanel").style.display = "block"; arsivCek(); }
+  else { document.getElementById("liste").style.display = "block"; document.getElementById("altBilgi").style.display = "flex"; document.getElementById("arsivPanel").style.display = "none"; ciz(); }
 }
 
 function arsivAltSec(tip) {
-  arsivAltTab = tip;
-  acikArsivKey = null;
+  arsivAltTab = tip; acikArsivKey = null; duzenlenenArsivKey = null;
   document.getElementById("btnArsivStok").className = "arsiv-sub-btn" + (tip === "STOK" ? " aktif-stok" : "");
   document.getElementById("btnArsivFire").className = "arsiv-sub-btn" + (tip === "FIRE" ? " aktif-fire" : "");
   arsivListeCiz();
 }
 
-function fmt(v) {
-  if (!v || Number(v) === 0) return "";
-  return String(Number(v));
-}
-
 function ciz() {
   if (canliMod || aktifKat === "ARSIV") return;
-  const fireModu = (aktifKat === "FIRE");
-  const q = norm(document.getElementById("ara").value);
-  const sadeceDolu = document.getElementById("sadeceDolu").checked;
-  const kont = document.getElementById("liste");
-  let html = "";
-  let sonAlt = "";
-  let doluSay = 0;
-
+  const fireModu = (aktifKat === "FIRE"), q = norm(document.getElementById("ara").value), sadeceDolu = document.getElementById("sadeceDolu").checked, kont = document.getElementById("liste");
+  let html = "", sonAlt = "", doluSay = 0;
   urunler.forEach(u => {
     const kaynak = fireModu ? (fireMap[u.id] || { kasa: 0, kg: 0, adet: 0, guncelleyen: "", guncelleme_zamani: "" }) : u;
     const dolu = (Number(kaynak.kasa) > 0 || Number(kaynak.kg) > 0 || Number(kaynak.adet) > 0);
@@ -383,488 +294,194 @@ function ciz() {
     if (!fireModu && aktifKat !== "TUMU" && norm(u.kategori) !== aktifKat) return;
     if (q && !norm(u.ad).includes(q)) return;
     if (sadeceDolu && !dolu) return;
-
-    const baslikGrup = fireModu ? `${norm(u.kategori)} - ${u.alt_baslik || ""}` : (u.alt_baslik || "");
-    if (baslikGrup && baslikGrup !== sonAlt) {
-      sonAlt = baslikGrup;
-      html += `<div class="alt-baslik ${fireModu ? "fire-baslik" : ""}">${sonAlt}</div>`;
-    }
-    const meta = kaynak.guncelleme_zamani ? `${kaynak.guncelleyen || ""} • ${kaynak.guncelleme_zamani}` : "";
-    const kartSinif = dolu ? (fireModu ? "kart fire-dolu" : "kart dolu") : "kart";
-    const varSinif = fireModu ? "fire-var" : "var";
-
-    html += `
-      <div class="${kartSinif}">
-        <div class="urun-ust">
-          <span class="urun-ad">${u.ad}</span>
-          <span class="urun-meta">${meta}</span>
-        </div>
-        <div class="kutular">
-          <div class="kutu"><label>KASA</label><input type="number" step="any" inputmode="decimal" id="i_${u.id}_kasa" class="${Number(kaynak.kasa) > 0 ? varSinif : ""}" value="${fmt(kaynak.kasa)}" onfocus="odakId=this.id" onblur="odakId=null" onchange="kaydet('${u.id}')"></div>
-          <div class="kutu"><label>KG</label><input type="number" step="any" inputmode="decimal" id="i_${u.id}_kg" class="${Number(kaynak.kg) > 0 ? varSinif : ""}" value="${fmt(kaynak.kg)}" onfocus="odakId=this.id" onblur="odakId=null" onchange="kaydet('${u.id}')"></div>
-          <div class="kutu"><label>ADET</label><input type="number" step="any" inputmode="decimal" id="i_${u.id}_adet" class="${Number(kaynak.adet) > 0 ? varSinif : ""}" value="${fmt(kaynak.adet)}" onfocus="odakId=this.id" onblur="odakId=null" onchange="kaydet('${u.id}')"></div>
-        </div>
-      </div>`;
+    const grp = fireModu ? (norm(u.kategori) + " - " + (u.alt_baslik || "")) : (u.alt_baslik || "");
+    if (grp && grp !== sonAlt) { sonAlt = grp; html += '<div class="alt-baslik ' + (fireModu ? "fire-baslik" : "") + '">' + sonAlt + '</div>'; }
+    const meta = kaynak.guncelleme_zamani ? ((kaynak.guncelleyen || "") + " • " + kaynak.guncelleme_zamani) : "";
+    const ks = dolu ? (fireModu ? "kart fire-dolu" : "kart dolu") : "kart", vs = fireModu ? "fire-var" : "var";
+    const gad = String(u.ad).replace(/'/g, "\\'");
+    html += '<div class="' + ks + '"><div class="urun-ust"><span class="urun-ad">' + u.ad + '</span><div class="urun-ust-sag"><span class="urun-meta">' + meta + '</span><button class="sil-mini-btn" onclick="urunSil(' + u.id + ', \'' + gad + '\')">🗑️</button></div></div><div class="kutular"><div class="kutu"><label>KASA</label><input type="number" step="any" inputmode="decimal" id="i_' + u.id + '_kasa" class="' + (Number(kaynak.kasa) > 0 ? vs : "") + '" value="' + fmt(kaynak.kasa) + '" onfocus="odakId=this.id" onblur="odakId=null" onchange="kaydet(\'' + u.id + '\')"></div><div class="kutu"><label>KG</label><input type="number" step="any" inputmode="decimal" id="i_' + u.id + '_kg" class="' + (Number(kaynak.kg) > 0 ? vs : "") + '" value="' + fmt(kaynak.kg) + '" onfocus="odakId=this.id" onblur="odakId=null" onchange="kaydet(\'' + u.id + '\')"></div><div class="kutu"><label>ADET</label><input type="number" step="any" inputmode="decimal" id="i_' + u.id + '_adet" class="' + (Number(kaynak.adet) > 0 ? vs : "") + '" value="' + fmt(kaynak.adet) + '" onfocus="odakId=this.id" onblur="odakId=null" onchange="kaydet(\'' + u.id + '\')"></div></div></div>';
   });
-  document.getElementById("sayac").innerText = fireModu ? `${doluSay} Fire Kalemi` : `${doluSay} Dolu Kalem`;
+  document.getElementById("sayac").innerText = fireModu ? (doluSay + " Fire Kalemi") : (doluSay + " Dolu Kalem");
   kont.innerHTML = html || '<p style="text-align:center;color:#94a3b8;margin-top:30px;">Kayıt bulunamadı.</p>';
-}
-
-function toastGoster(msj) {
-  const t = document.getElementById("toast");
-  t.innerText = msj;
-  t.style.display = "block";
-  setTimeout(() => t.style.display = "none", 1800);
 }
 
 async function kaydet(id) {
   const fireModu = (aktifKat === "FIRE");
-  const kasa = Number(document.getElementById(`i_${id}_kasa`).value) || 0;
-  const kg = Number(document.getElementById(`i_${id}_kg`).value) || 0;
-  const adet = Number(document.getElementById(`i_${id}_adet`).value) || 0;
-  const kisi = document.getElementById("kisi").value.trim() || "Depo";
-  const simdi = new Date();
-  const zaman = simdi.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
-  const yol = fireModu ? `${FB_URL}/stok_fire/${id}.json` : `${FB_URL}/stok_urunler/${id}.json`;
-
-  try {
-    await fetch(yol, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id: Number(id), kasa, kg, adet, guncelleyen: kisi, guncelleme_zamani: zaman })
-    });
-    toastGoster(fireModu ? "🔥 Fire Kaydedildi" : "✓ Kaydedildi");
-    cek(true);
-  } catch (e) {
-    document.getElementById("durum").innerText = "🔴 Hata";
-  }
+  const kasa = Number(document.getElementById("i_" + id + "_kasa").value) || 0, kg = Number(document.getElementById("i_" + id + "_kg").value) || 0, adet = Number(document.getElementById("i_" + id + "_adet").value) || 0;
+  const kisi = document.getElementById("kisi").value.trim() || "Depo", zaman = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+  const yol = fireModu ? (FB_URL + "/stok_fire/" + id + ".json") : (FB_URL + "/stok_urunler/" + id + ".json");
+  await fetch(yol, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: Number(id), kasa, kg, adet, guncelleyen: kisi, guncelleme_zamani: zaman }) });
+  toastGoster(fireModu ? "🔥 Fire Kaydedildi" : "✓ Kaydedildi"); cek(true);
 }
 
 function doluFireListesiGetir() {
-  return urunler.map(u => {
-    const f = fireMap[u.id];
-    if (!f) return null;
-    if (Number(f.kasa) > 0 || Number(f.kg) > 0 || Number(f.adet) > 0) {
-      return { id: u.id, kategori: u.kategori, alt_baslik: u.alt_baslik, ad: u.ad, kasa: Number(f.kasa) || 0, kg: Number(f.kg) || 0, adet: Number(f.adet) || 0 };
-    }
-    return null;
-  }).filter(x => x !== null);
+  return urunler.map(u => { const f = fireMap[u.id]; return (f && (Number(f.kasa) > 0 || Number(f.kg) > 0 || Number(f.adet) > 0)) ? { id: u.id, kategori: u.kategori, alt_baslik: u.alt_baslik, ad: u.ad, kasa: Number(f.kasa) || 0, kg: Number(f.kg) || 0, adet: Number(f.adet) || 0 } : null; }).filter(x => x !== null);
 }
 
 async function tumunuKaydetVeArsivle() {
   if (document.activeElement) document.activeElement.blur();
   await new Promise(r => setTimeout(r, 250));
-  const fireModu = (aktifKat === "FIRE");
-  const dolular = fireModu ? doluFireListesiGetir() : urunler.filter(u => Number(u.kasa) > 0 || Number(u.kg) > 0 || Number(u.adet) > 0);
-  if (dolular.length === 0) {
-    alert(fireModu ? "Kaydedilecek fire ürünü bulunamadı!" : "Kaydedilecek dolu ürün bulunamadı!");
-    return;
-  }
-
-  const simdi = new Date();
-  const gun = String(simdi.getDate()).padStart(2, "0");
-  const ay = String(simdi.getMonth() + 1).padStart(2, "0");
-  const yil = simdi.getFullYear();
-  const tarihKey = fireModu ? `${yil}-${ay}-${gun}_FIRE` : `${yil}-${ay}-${gun}`;
-  const tarihLabel = fireModu ? `${gun}.${ay}.${yil} - FİRE` : `${gun}.${ay}.${yil}`;
-  const saat = simdi.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
-  const kisi = document.getElementById("kisi").value.trim() || "Depo";
-
-  try {
-    await fetch(`${FB_URL}/stok_arsiv/${tarihKey}.json`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ tip: fireModu ? "FIRE" : "STOK", tarih: tarihLabel, saat, arsivleyen: kisi, kalemler: dolular })
-    });
-    await arsivVerisiGuncelle();
-    toastGoster(`✓ ${tarihLabel} Arşivlendi`);
-  } catch (e) {
-    alert("Kayıt sırasında bağlantı hatası oluştu!");
-  }
+  const fireModu = (aktifKat === "FIRE"), dolular = fireModu ? doluFireListesiGetir() : urunler.filter(u => Number(u.kasa) > 0 || Number(u.kg) > 0 || Number(u.adet) > 0);
+  if (dolular.length === 0) return alert("Kaydedilecek ürün bulunamadı!");
+  const s = new Date(), g = String(s.getDate()).padStart(2, "0"), a = String(s.getMonth() + 1).padStart(2, "0"), y = s.getFullYear();
+  const tKey = fireModu ? (y + "-" + a + "-" + g + "_FIRE") : (y + "-" + a + "-" + g), tLbl = fireModu ? (g + "." + a + "." + y + " - FİRE") : (g + "." + a + "." + y);
+  const saat = s.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }), kisi = document.getElementById("kisi").value.trim() || "Depo";
+  await fetch(FB_URL + "/stok_arsiv/" + tKey + ".json", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ tip: fireModu ? "FIRE" : "STOK", tarih: tLbl, saat, arsivleyen: kisi, kalemler: dolular }) });
+  await arsivVerisiGuncelle(); toastGoster("✓ " + tLbl + " Arşivlendi");
 }
 
 async function pdfOnizleAc(arsivKey = null) {
   if (document.activeElement) document.activeElement.blur();
   await new Promise(r => setTimeout(r, 200));
-
-  let dolular = [];
-  let saat = "";
-  let kisi = "";
-  let fireMi = (aktifKat === "FIRE");
-  let baslikAna = "TUMBUL STOK LİSTESİ";
-  let baslikAlt = "Günlük Depo & Sayım Raporu";
+  let dolular = [], saat = "", kisi = "", fireMi = (aktifKat === "FIRE"), bAna = "TUMBUL STOK LİSTESİ", bAlt = "Günlük Depo & Sayım Raporu";
   const hedefKey = arsivKey || (canliMod ? sonKaydedilenKey : (aktifKat === "ARSIV" ? acikArsivKey : null));
-
   if (hedefKey) {
-    const kayit = arsivData[hedefKey];
-    if (!kayit || !kayit.kalemler) {
-      alert("Lütfen önce listeden açmak istediğiniz tarihin üzerine dokunun!");
-      return;
-    }
-    const hamListe = Array.isArray(kayit.kalemler) ? kayit.kalemler : Object.values(kayit.kalemler);
-    dolular = hamListe.filter(u => u && (Number(u.kasa) > 0 || Number(u.kg) > 0 || Number(u.adet) > 0));
-    if (dolular.length === 0) {
-      alert("Bu kayıtta ürün bulunamadı!");
-      return;
-    }
-    fireMi = (kayit.tip === "FIRE" || String(hedefKey).includes("FIRE"));
-    sonTarihLabel = kayit.tarih || hedefKey;
-    saat = kayit.saat || "";
-    kisi = kayit.arsivleyen || "Depo";
-    baslikAna = fireMi ? "TUMBUL GÜNLÜK FİRE LİSTESİ" : "TUMBUL STOK LİSTESİ";
-    baslikAlt = fireMi ? "Fire & Zayiat Raporu" : "Son Kaydedilen Stok Raporu";
+    const kayit = arsivData[hedefKey]; if (!kayit || !kayit.kalemler) return alert("Lütfen önce bir tarih seçin!");
+    const ham = Array.isArray(kayit.kalemler) ? kayit.kalemler : Object.values(kayit.kalemler);
+    dolular = ham.filter(u => u && (Number(u.kasa) > 0 || Number(u.kg) > 0 || Number(u.adet) > 0));
+    if (dolular.length === 0) return alert("Bu kayıtta ürün yok!");
+    fireMi = (kayit.tip === "FIRE" || String(hedefKey).includes("FIRE")); sonTarihLabel = kayit.tarih || hedefKey; saat = kayit.saat || ""; kisi = kayit.arsivleyen || "Depo";
+    bAna = fireMi ? "TUMBUL GÜNLÜK FİRE LİSTESİ" : "TUMBUL STOK LİSTESİ"; bAlt = fireMi ? "Fire & Zayiat Raporu" : "Stok & Sayım Raporu";
     document.getElementById("sifirlaBtn").style.display = "none";
   } else {
     dolular = fireMi ? doluFireListesiGetir() : urunler.filter(u => Number(u.kasa) > 0 || Number(u.kg) > 0 || Number(u.adet) > 0);
-    if (dolular.length === 0) {
-      alert(fireMi ? "Listede henüz fire girilmiş ürün yok!" : "Listede henüz miktar girilmiş ürün yok!");
-      return;
-    }
-    const simdi = new Date();
-    const gun = String(simdi.getDate()).padStart(2, "0");
-    const ay = String(simdi.getMonth() + 1).padStart(2, "0");
-    const yil = simdi.getFullYear();
-    const tarihKey = fireMi ? `${yil}-${ay}-${gun}_FIRE` : `${yil}-${ay}-${gun}`;
-    sonTarihLabel = fireMi ? `${gun}.${ay}.${yil} - FİRE` : `${gun}.${ay}.${yil}`;
-    saat = simdi.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
-    kisi = document.getElementById("kisi").value.trim() || "Depo";
-    baslikAna = fireMi ? "TUMBUL GÜNLÜK FİRE LİSTESİ" : "TUMBUL STOK LİSTESİ";
-    baslikAlt = fireMi ? "Günlük Fire & Zayiat Raporu" : "Günlük Depo & Sayım Raporu";
+    if (dolular.length === 0) return alert("Listede henüz miktar girilmiş ürün yok!");
+    const s = new Date(), g = String(s.getDate()).padStart(2, "0"), a = String(s.getMonth() + 1).padStart(2, "0"), y = s.getFullYear();
+    const tKey = fireMi ? (y + "-" + a + "-" + g + "_FIRE") : (y + "-" + a + "-" + g);
+    sonTarihLabel = fireMi ? (g + "." + a + "." + y + " - FİRE") : (g + "." + a + "." + y); saat = s.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }); kisi = document.getElementById("kisi").value.trim() || "Depo";
+    bAna = fireMi ? "TUMBUL GÜNLÜK FİRE LİSTESİ" : "TUMBUL STOK LİSTESİ"; bAlt = fireMi ? "Günlük Fire & Zayiat Raporu" : "Günlük Depo & Sayım Raporu";
     document.getElementById("sifirlaBtn").style.display = "inline-block";
-
-    fetch(`${FB_URL}/stok_arsiv/${tarihKey}.json`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ tip: fireMi ? "FIRE" : "STOK", tarih: sonTarihLabel, saat, arsivleyen: kisi, kalemler: dolular })
-    }).then(() => arsivVerisiGuncelle()).catch(() => {});
+    fetch(FB_URL + "/stok_arsiv/" + tKey + ".json", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ tip: fireModu ? "FIRE" : "STOK", tarih: sonTarihLabel, saat, arsivleyen: kisi, kalemler: dolular }) }).then(() => arsivVerisiGuncelle()).catch(() => {});
   }
-
   sonDosyaOnEk = fireMi ? "Tumbul_Fire" : "Tumbul_Stok";
-  let topKasa = 0, topKg = 0, topAdet = 0;
-  let sonKat = "";
-  let satirlarHtml = "";
-  const ikon = fireMi ? "🔥" : "📦";
-  let metinSatirlar = [`${ikon} *${baslikAna} (${sonTarihLabel} ${saat})*`, `Hazırlayan: ${kisi}`];
-
+  let tKasa = 0, tKg = 0, tAdet = 0, sonKat = "", sHtml = "";
+  let mSat = [(fireMi ? "🔥" : "📦") + " *" + bAna + " (" + sonTarihLabel + " " + saat + ")*", "Hazırlayan: " + kisi];
   dolular.forEach(u => {
-    const k = norm(u.kategori);
-    if (k && k !== sonKat) {
-      sonKat = k;
-      satirlarHtml += `<tr class="pdf-kat-row ${fireMi ? "fire-kat" : ""}"><td colspan="4">${sonKat}</td></tr>`;
-      metinSatirlar.push(`\n*[${sonKat}]*`);
-    }
-    const kasa = Number(u.kasa) || 0;
-    const kg = Number(u.kg) || 0;
-    const adet = Number(u.adet) || 0;
-    topKasa += kasa;
-    topKg += kg;
-    topAdet += adet;
-
-    const parcalar = [];
-    if (kasa > 0) parcalar.push(`${kasa} Kasa`);
-    if (kg > 0) parcalar.push(`${kg} Kg`);
-    if (adet > 0) parcalar.push(`${adet} Adet`);
-    metinSatirlar.push(`• ${u.ad}: ${parcalar.join(", ")}`);
-
-    satirlarHtml += `
-      <tr>
-        <td><b>${u.ad}</b></td>
-        <td class="sag">${kasa > 0 ? kasa : "-"}</td>
-        <td class="sag">${kg > 0 ? kg : "-"}</td>
-        <td class="sag">${adet > 0 ? adet : "-"}</td>
-      </tr>`;
+    const k = norm(u.kategori); if (k && k !== sonKat) { sonKat = k; sHtml += '<tr class="pdf-kat-row ' + (fireMi ? "fire-kat" : "") + '"><td colspan="4">' + sonKat + '</td></tr>'; mSat.push("\n*[" + sonKat + "]*"); }
+    const kasa = Number(u.kasa) || 0, kg = Number(u.kg) || 0, adet = Number(u.adet) || 0; tKasa += kasa; tKg += kg; tAdet += adet;
+    const p = []; if (kasa > 0) p.push(kasa + " Kasa"); if (kg > 0) p.push(kg + " Kg"); if (adet > 0) p.push(adet + " Adet");
+    mSat.push("• " + u.ad + ": " + p.join(", "));
+    sHtml += '<tr><td><b>' + u.ad + '</b></td><td class="sag">' + (kasa > 0 ? kasa : "-") + '</td><td class="sag">' + (kg > 0 ? kg : "-") + '</td><td class="sag">' + (adet > 0 ? adet : "-") + '</td></tr>';
   });
-
-  metinSatirlar.push(`\n*Toplam:* ${dolular.length} Kalem (${topKasa} Kasa | ${topKg} Kg | ${topAdet} Adet)`);
-  sonPaylasimMetni = metinSatirlar.join("\n");
-
-  document.getElementById("pdfKagit").innerHTML = `
-    <div class="kagit-baslik ${fireMi ? "fire-kagit" : ""}">
-      <div><h2>${baslikAna}</h2><small style="color:#64748b;">${baslikAlt}</small></div>
-      <div class="kagit-bilgi"><b>Tarih:</b> ${sonTarihLabel} ${saat}<br><b>Hazırlayan:</b> ${kisi}</div>
-    </div>
-    <table class="pdf-tablo">
-      <thead>
-        <tr>
-          <th>ÜRÜN ADI</th>
-          <th class="sag">KASA</th>
-          <th class="sag">KG</th>
-          <th class="sag">ADET</th>
-        </tr>
-      </thead>
-      <tbody>${satirlarHtml}</tbody>
-    </table>
-    <div class="pdf-ozet">
-      <span>Toplam: ${dolular.length} Kalem</span>
-      <span>${topKasa} Kasa | ${topKg} Kg | ${topAdet} Adet</span>
-    </div>
-  `;
-
+  mSat.push("\n*Toplam:* " + dolular.length + " Kalem (" + tKasa + " Kasa | " + tKg + " Kg | " + tAdet + " Adet)");
+  sonPaylasimMetni = mSat.join("\n");
+  document.getElementById("pdfKagit").innerHTML = '<div class="kagit-baslik ' + (fireMi ? "fire-kagit" : "") + '"><div><h2>' + bAna + '</h2><small style="color:#64748b;">' + bAlt + '</small></div><div class="kagit-bilgi"><b>Tarih:</b> ' + sonTarihLabel + ' ' + saat + '<br><b>Hazırlayan:</b> ' + kisi + '</div></div><table class="pdf-tablo"><thead><tr><th>ÜRÜN ADI</th><th class="sag">KASA</th><th class="sag">KG</th><th class="sag">ADET</th></tr></thead><tbody>' + sHtml + '</tbody></table><div class="pdf-ozet"><span>Toplam: ' + dolular.length + ' Kalem</span><span>' + tKasa + ' Kasa | ' + tKg + ' Kg | ' + tAdet + ' Adet</span></div>';
   document.getElementById("pdfModal").style.display = "flex";
 }
+function pdfModalKapat() { document.getElementById("pdfModal").style.display = "none"; }
 
-function pdfModalKapat() {
-  document.getElementById("pdfModal").style.display = "none";
-}
-
-async function yerlesikDosyaPaylas(base64Veri, dosyaAdi, baslik) {
+async function yerlesikDosyaPaylas(base64, dosyaAdi, baslik) {
   const Cap = window.Capacitor;
   if (Cap && Cap.Plugins && Cap.Plugins.Filesystem && Cap.Plugins.Share) {
-    const kayit = await Cap.Plugins.Filesystem.writeFile({
-      path: dosyaAdi,
-      data: base64Veri,
-      directory: "CACHE"
-    });
-    await Cap.Plugins.Share.share({
-      title: baslik,
-      text: baslik,
-      url: kayit.uri,
-      dialogTitle: baslik
-    });
+    const k = await Cap.Plugins.Filesystem.writeFile({ path: dosyaAdi, data: base64, directory: "CACHE" });
+    await Cap.Plugins.Share.share({ title: baslik, text: baslik, url: k.uri, dialogTitle: baslik });
     return true;
   }
   return false;
 }
 
 async function resimPaylas() {
-  const btn = document.getElementById("paylasBtn");
-  const eskiYazi = btn.innerText;
-  btn.innerText = "⏳ Resim Hazırlanıyor...";
-  btn.disabled = true;
-
+  const btn = document.getElementById("paylasBtn"), eski = btn.innerText; btn.innerText = "⏳ Hazırlanıyor..."; btn.disabled = true;
   try {
-    const element = document.getElementById("pdfKagit");
-    const temizTarih = sonTarihLabel.replace(/[^0-9a-zA-Z._-]/g, "_");
-    const dosyaAdi = `${sonDosyaOnEk}_${temizTarih}.png`;
-
-    if (typeof html2canvas === "undefined") {
-      throw new Error("html2canvas yuklenemedi");
+    const el = document.getElementById("pdfKagit"), dosya = sonDosyaOnEk + "_" + sonTarihLabel.replace(/[^0-9a-zA-Z._-]/g, "_") + ".png";
+    const canvas = await html2canvas(el, { scale: 2, backgroundColor: "#ffffff", useCORS: true });
+    const base64 = canvas.toDataURL("image/png").split(",")[1];
+    if (!(await yerlesikDosyaPaylas(base64, dosya, sonDosyaOnEk + " (" + sonTarihLabel + ")"))) {
+      window.location.href = "https://wa.me" + encodeURIComponent(sonPaylasimMetni);
     }
-
-    const canvas = await html2canvas(element, {
-      scale: 2,
-      backgroundColor: "#ffffff",
-      useCORS: true
-    });
-
-    const dataUrl = canvas.toDataURL("image/png");
-    const base64 = dataUrl.split(",")[1];
-
-    const paylasildi = await yerlesikDosyaPaylas(base64, dosyaAdi, `${sonDosyaOnEk} (${sonTarihLabel})`);
-    if (!paylasildi) {
-      const blob = await new Promise(r => canvas.toBlob(r, "image/png"));
-      const file = new File([blob], dosyaAdi, { type: "image/png" });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], title: dosyaAdi });
-      } else {
-        window.location.href = `https://wa.me{encodeURIComponent(sonPaylasimMetni)}`;
-      }
-    }
-  } catch (err) {
-    if (err && err.message && err.message.includes("canceled")) return;
-    window.location.href = `https://wa.me{encodeURIComponent(sonPaylasimMetni)}`;
-  } finally {
-    btn.innerText = eskiYazi;
-    btn.disabled = false;
-  }
+  } catch (e) {
+    if (!e || !e.message || !e.message.includes("canceled")) window.location.href = "https://wa.me" + encodeURIComponent(sonPaylasimMetni);
+  } finally { btn.innerText = eski; btn.disabled = false; }
 }
 
 async function pdfYazdir() {
-  const btn = document.getElementById("yazdirBtn");
-  const eskiYazi = btn.innerText;
-  btn.innerText = "⏳ PDF Hazırlanıyor...";
-  btn.disabled = true;
-
+  const btn = document.getElementById("yazdirBtn"), eski = btn.innerText; btn.innerText = "⏳ PDF..."; btn.disabled = true;
   try {
-    const element = document.getElementById("pdfKagit");
-    const temizTarih = sonTarihLabel.replace(/[^0-9a-zA-Z._-]/g, "_");
-    const dosyaAdi = `${sonDosyaOnEk}_${temizTarih}.pdf`;
-
-    if (typeof html2canvas !== "undefined" && window.jspdf) {
-      const canvas = await html2canvas(element, {
-        scale: 2,
-        backgroundColor: "#ffffff",
-        useCORS: true
-      });
-      const imgData = canvas.toDataURL("image/jpeg", 0.95);
-      const { jsPDF } = window.jspdf;
-      const pdf = new jsPDF("p", "mm", "a4");
-      const pageWidth = pdf.internal.pageSize.getWidth();
-      const pageHeight = pdf.internal.pageSize.getHeight();
-      const margin = 8;
-      const imgWidth = pageWidth - margin * 2;
-      const imgHeight = (canvas.height * imgWidth) / canvas.width;
-
-      let heightLeft = imgHeight;
-      let position = margin;
-      pdf.addImage(imgData, "JPEG", margin, position, imgWidth, imgHeight);
-      heightLeft -= (pageHeight - margin * 2);
-
-      while (heightLeft > 0) {
-        position = heightLeft - imgHeight + margin;
-        pdf.addPage();
-        pdf.addImage(imgData, "JPEG", margin, position, imgWidth, imgHeight);
-        heightLeft -= (pageHeight - margin * 2);
-      }
-
-      const pdfDataUri = pdf.output("datauristring");
-      const base64 = pdfDataUri.split(",")[1];
-
-      const paylasildi = await yerlesikDosyaPaylas(base64, dosyaAdi, `${sonDosyaOnEk} PDF (${sonTarihLabel})`);
-      if (!paylasildi) {
-        pdf.save(dosyaAdi);
-        toastGoster("📄 PDF İndirildi");
-      }
-    } else {
-      window.print();
-    }
-  } catch (err) {
-    if (err && err.message && err.message.includes("canceled")) return;
-    alert("PDF oluşturulurken hata: " + (err.message || err));
-  } finally {
-    btn.innerText = eskiYazi;
-    btn.disabled = false;
-  }
+    const el = document.getElementById("pdfKagit"), dosya = sonDosyaOnEk + "_" + sonTarihLabel.replace(/[^0-9a-zA-Z._-]/g, "_") + ".pdf";
+    const canvas = await html2canvas(el, { scale: 2, backgroundColor: "#ffffff", useCORS: true });
+    const imgData = canvas.toDataURL("image/jpeg", 0.95), jsPDF = window.jspdf.jsPDF, pdf = new jsPDF("p", "mm", "a4");
+    const pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight(), m = 8, iw = pw - m * 2, ih = (canvas.height * iw) / canvas.width;
+    let hl = ih, pos = m; pdf.addImage(imgData, "JPEG", m, pos, iw, ih); hl -= (ph - m * 2);
+    while (hl > 0) { pos = hl - ih + m; pdf.addPage(); pdf.addImage(imgData, "JPEG", m, pos, iw, ih); hl -= (ph - m * 2); }
+    const base64 = pdf.output("datauristring").split(",")[1];
+    if (!(await yerlesikDosyaPaylas(base64, dosya, sonDosyaOnEk + " PDF (" + sonTarihLabel + ")"))) { pdf.save(dosya); toastGoster("📄 PDF İndirildi"); }
+  } catch (e) {
+    if (!e || !e.message || !e.message.includes("canceled")) alert("PDF hatası: " + (e.message || e));
+  } finally { btn.innerText = eski; btn.disabled = false; }
 }
 
 async function listeyiSifirla() {
-  const fireModu = (aktifKat === "FIRE");
-  const dolular = fireModu ? doluFireListesiGetir() : urunler.filter(u => Number(u.kasa) > 0 || Number(u.kg) > 0 || Number(u.adet) > 0);
-  if (dolular.length === 0) return;
-  const mesaj = fireModu
-    ? "Fire verileri arşive kaydedildi. Yeni gün için tüm FİRE miktarları sıfırlansın mı?"
-    : "Stok verileri arşive kaydedildi. Yeni gün için tüm STOK miktarları sıfırlansın mı?";
-  if (!confirm(mesaj)) return;
-
-  if (fireModu) {
-    await fetch(`${FB_URL}/stok_fire.json`, { method: "DELETE" });
-    fireMap = {};
-  } else {
-    const sifirPatch = {};
-    dolular.forEach(u => {
-      sifirPatch[`${u.id}/kasa`] = 0;
-      sifirPatch[`${u.id}/kg`] = 0;
-      sifirPatch[`${u.id}/adet`] = 0;
-    });
-    await fetch(`${FB_URL}/stok_urunler.json`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(sifirPatch)
-    });
-  }
-  pdfModalKapat();
-  toastGoster("🗑️ Liste Sıfırlandı");
-  cek(true);
+  const fireModu = (aktifKat === "FIRE"), dolular = fireModu ? doluFireListesiGetir() : urunler.filter(u => Number(u.kasa) > 0 || Number(u.kg) > 0 || Number(u.adet) > 0);
+  if (dolular.length === 0 || !confirm("Tüm miktarlar sıfırlansın mı?")) return;
+  if (fireModu) { await fetch(FB_URL + "/stok_fire.json", { method: "DELETE" }); fireMap = {}; }
+  else { const p = {}; dolular.forEach(u => { p[u.id + "/kasa"] = 0; p[u.id + "/kg"] = 0; p[u.id + "/adet"] = 0; }); await fetch(FB_URL + "/stok_urunler.json", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(p) }); }
+  pdfModalKapat(); toastGoster("🗑️ Liste Sıfırlandı"); cek(true);
 }
 
-async function arsivVerisiGuncelle() {
-  try {
-    const r = await fetch(`${FB_URL}/stok_arsiv.json`);
-    arsivData = (await r.json()) || {};
-    sonKaydedilenAnahtariBul();
-  } catch (e) {}
-}
+async function arsivVerisiGuncelle() { try { const r = await fetch(FB_URL + "/stok_arsiv.json"); arsivData = (await r.json()) || {}; sonKaydedilenAnahtariBul(); } catch (e) {} }
+async function arsivCek() { document.getElementById("arsivListeKutusu").innerHTML = '<p style="text-align:center;color:#94a3b8;margin-top:20px;">Yükleniyor...</p>'; await arsivVerisiGuncelle(); arsivListeCiz(); }
+function arsivAcKapat(key) { if (duzenlenenArsivKey === key) return; acikArsivKey = (acikArsivKey === key) ? null : key; duzenlenenArsivKey = null; arsivListeCiz(); }
 
-async function arsivCek() {
-  const kutu = document.getElementById("arsivListeKutusu");
-  kutu.innerHTML = '<p style="text-align:center;color:#94a3b8;margin-top:20px;">Arşiv yükleniyor...</p>';
-  await arsivVerisiGuncelle();
+function arsivDuzenleBaslat(key) {
+  const kayit = arsivData[key]; if (!kayit) return;
+  const ham = kayit.kalemler ? (Array.isArray(kayit.kalemler) ? kayit.kalemler : Object.values(kayit.kalemler)) : [];
+  arsivEditTaslak = ham.filter(u => u && (Number(u.kasa) > 0 || Number(u.kg) > 0 || Number(u.adet) > 0)).map(u => ({ id: u.id, kategori: u.kategori || "", alt_baslik: u.alt_baslik || "", ad: u.ad, kasa: Number(u.kasa) || 0, kg: Number(u.kg) || 0, adet: Number(u.adet) || 0 }));
+  duzenlenenArsivKey = key; arsivListeCiz();
+}
+function arsivDuzenleIptal() { duzenlenenArsivKey = null; arsivEditTaslak = []; arsivListeCiz(); }
+function arsivTaslakDegerDegistir(idx, alan, val) { if (arsivEditTaslak[idx]) arsivEditTaslak[idx][alan] = Number(val) || 0; }
+function arsivTaslakUrunEkle() {
+  const sel = document.getElementById("arsivYeniUrunSec"); if (!sel || !sel.value) return;
+  const uid = Number(sel.value);
+  if (arsivEditTaslak.some(x => Number(x.id) === uid)) return alert("Bu ürün zaten listede var.");
+  const u = urunler.find(x => Number(x.id) === uid); if (!u) return;
+  arsivEditTaslak.unshift({ id: u.id, kategori: u.kategori || "", alt_baslik: u.alt_baslik || "", ad: u.ad, kasa: 0, kg: 0, adet: 0 });
   arsivListeCiz();
 }
-
-function arsivAcKapat(key) {
-  acikArsivKey = (acikArsivKey === key) ? null : key;
-  arsivListeCiz();
+async function arsivDuzenleKaydet(key) {
+  const kayit = arsivData[key]; if (!kayit) return;
+  const temiz = arsivEditTaslak.filter(u => Number(u.kasa) > 0 || Number(u.kg) > 0 || Number(u.adet) > 0);
+  const kisi = document.getElementById("kisi").value.trim() || "Depo", saat = new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+  await fetch(FB_URL + "/stok_arsiv/" + key + ".json", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kalemler: temiz, arsivleyen: kisi + " (Düz: " + saat + ")" }) });
+  duzenlenenArsivKey = null; arsivEditTaslak = []; await arsivVerisiGuncelle(); arsivListeCiz(); toastGoster("✓ Arşiv Güncellendi");
 }
 
 function arsivListeCiz() {
-  const kutu = document.getElementById("arsivListeKutusu");
-  const q = norm(document.getElementById("ara").value);
-  const tumAnahtarlar = Object.keys(arsivData).sort().reverse();
-  const filtrelenmis = tumAnahtarlar.filter(k => {
-    const kayit = arsivData[k];
-    if (!kayit) return false;
-    const fireMi = (kayit.tip === "FIRE" || String(k).includes("FIRE"));
-    return arsivAltTab === "FIRE" ? fireMi : !fireMi;
-  });
-
-  if (filtrelenmis.length === 0) {
-    const bosMesaj = arsivAltTab === "FIRE"
-      ? 'Henüz <b>Fire Arşivi</b> kaydı yok. "🔥 GÜNLÜK FİRE" sekmesinden kayıt yaptığınızda burada görünür.'
-      : 'Henüz <b>Depo Stok</b> arşiv kaydı yok. Sayım yapıp "💾 Kaydet & Arşivle" dediğinizde burada görünür.';
-    kutu.innerHTML = `<p style="text-align:center;color:#94a3b8;margin-top:25px;font-size:13px;">${bosMesaj}</p>`;
-    return;
-  }
-
-  kutu.innerHTML = filtrelenmis.map(k => {
-    const kayit = arsivData[k];
-    const hamListe = kayit.kalemler ? (Array.isArray(kayit.kalemler) ? kayit.kalemler : Object.values(kayit.kalemler)) : [];
-    const liste = hamListe.filter(u => {
-      if (!u) return false;
-      const dolu = Number(u.kasa) > 0 || Number(u.kg) > 0 || Number(u.adet) > 0;
-      if (!dolu) return false;
-      if (q && !norm(u.ad).includes(q)) return false;
-      return true;
-    });
-    const acikMi = (acikArsivKey === k);
-    const fireMi = (arsivAltTab === "FIRE");
-
-    const satirlar = liste.map(u => {
-      const miktarlar = [];
-      if (Number(u.kasa) > 0) miktarlar.push(`${u.kasa} Kasa`);
-      if (Number(u.kg) > 0) miktarlar.push(`${u.kg} Kg`);
-      if (Number(u.adet) > 0) miktarlar.push(`${u.adet} Adet`);
-      return `<div class="arsiv-satir"><span><b>${u.ad}</b> <small style="color:#94a3b8">(${norm(u.kategori)})</small></span><span style="color:${fireMi ? "#fca5a5" : "#34d399"};font-weight:700;">${miktarlar.join(" | ")}</span></div>`;
-    }).join("");
-
-    return `
-      <div class="arsiv-kart ${fireMi ? "fire-arsiv" : ""}">
-        <div class="arsiv-baslik" onclick="arsivAcKapat('${k}')">
-          <div class="arsiv-baslik-sol">
-            <span class="arsiv-tarih-txt">${fireMi ? "🔥" : "📅"} ${kayit.tarih || k}</span>
-            <span class="arsiv-alt-txt">${kayit.saat || ""} • ${kayit.arsivleyen || "Depo"} • ${liste.length} Kalem</span>
-          </div>
-          <span class="arsiv-ok">${acikMi ? "▲ Kapat" : "▼ Aç"}</span>
-        </div>
-        <div class="arsiv-govde ${acikMi ? "acik" : ""}">
-          <button class="arsiv-ic-pdf" onclick="pdfOnizleAc('${k}')">📄 Bu Tarihi PDF Önizle & Paylaş</button>
-          ${satirlar || '<p style="color:#94a3b8;font-size:12px;">Kayıt detayı boş.</p>'}
-        </div>
-      </div>`;
-  }).join("");
+  const kutu = document.getElementById("arsivListeKutusu"), q = norm(document.getElementById("ara").value);
+  const filt = Object.keys(arsivData).sort().reverse().filter(k => arsivData[k] && (arsivAltTab === "FIRE" ? (arsivData[k].tip === "FIRE" || String(k).includes("FIRE")) : !(arsivData[k].tip === "FIRE" || String(k).includes("FIRE"))));
+  if (filt.length === 0) { kutu.innerHTML = '<p style="text-align:center;color:#94a3b8;margin-top:25px;">Henüz kayıt yok.</p>'; return; }
+  kutu.innerHTML = filt.map(k => {
+    const kayit = arsivData[k], ham = kayit.kalemler ? (Array.isArray(kayit.kalemler) ? kayit.kalemler : Object.values(kayit.kalemler)) : [];
+    const liste = ham.filter(u => u && (Number(u.kasa) > 0 || Number(u.kg) > 0 || Number(u.adet) > 0) && (!q || norm(u.ad).includes(q)));
+    const acik = (acikArsivKey === k), duz = (duzenlenenArsivKey === k), fireMi = (arsivAltTab === "FIRE");
+    let govde = "";
+    if (duz) {
+      const sec = urunler.map(u => '<option value="' + u.id + '">' + u.ad + ' (' + norm(u.kategori) + ')</option>').join("");
+      const ek = arsivEditTaslak.map((u, i) => '<div class="arsiv-edit-kart"><div class="arsiv-edit-ad"><span>' + u.ad + '</span><small style="color:#94a3b8;">' + norm(u.kategori) + '</small></div><div class="kutular"><div class="kutu"><label>KASA</label><input type="number" step="any" inputmode="decimal" value="' + fmt(u.kasa) + '" onchange="arsivTaslakDegerDegistir(' + i + ',\'kasa\',this.value)"></div><div class="kutu"><label>KG</label><input type="number" step="any" inputmode="decimal" value="' + fmt(u.kg) + '" onchange="arsivTaslakDegerDegistir(' + i + ',\'kg\',this.value)"></div><div class="kutu"><label>ADET</label><input type="number" step="any" inputmode="decimal" value="' + fmt(u.adet) + '" onchange="arsivTaslakDegerDegistir(' + i + ',\'adet\',this.value)"></div></div></div>').join("");
+      govde = '<div class="arsiv-ust-butonlar"><button class="arsiv-kaydet-btn" onclick="arsivDuzenleKaydet(\'' + k + '\')">💾 Kaydet</button><button class="arsiv-iptal-btn" onclick="arsivDuzenleIptal()">✕ İptal</button></div><div class="arsiv-ekle-bar"><select id="arsivYeniUrunSec" class="arsiv-ekle-sec">' + sec + '</select><button class="arsiv-ekle-btn" onclick="arsivTaslakUrunEkle()">➕ Ekle</button></div>' + ek;
+    } else {
+      const sat = liste.map(u => { const m = []; if (Number(u.kasa) > 0) m.push(u.kasa + " Kasa"); if (Number(u.kg) > 0) m.push(u.kg + " Kg"); if (Number(u.adet) > 0) m.push(u.adet + " Adet"); return '<div class="arsiv-satir"><span><b>' + u.ad + '</b> <small style="color
+:#94a3b8">(' + norm(u.kategori) + ')<span style="color:' + (fireMi ? "#fca5a5" : "#34d399") + ';font-weight:700;">' + m.join(" | ") + ''; }).join("");
+govde = '📄 PDF / Resim Gönder✏️ Düzenle' + sat;
 }
-
+return '<div class="arsiv-kart ' + (fireMi ? "fire-arsiv" : "") + '">' + (fireMi ? "🔥" : "📅") + ' ' + (kayit.tarih || k) + '' + (kayit.saat || "") + ' • ' + (kayit.arsivleyen || "Depo") + ' • ' + liste.length + ' Kalem' + (duz ? "✏️ Düzenleniyor" : (acik ? "▲ Kapat" : "▼ Aç")) + '<div class="arsiv-govde ' + (acik ? "acik" : "") + '">' + govde + '';
+}).join("");
+}
 async function cek(zorla = false) {
-  try {
-    const [rStok, rFire] = await Promise.all([
-      fetch(`${FB_URL}/stok_urunler.json`),
-      fetch(`${FB_URL}/stok_fire.json`)
-    ]);
-    const veri = await rStok.json();
-    const fireVeri = (await rFire.json()) || {};
-
-    if (veri && veri.error) { document.getElementById("durum").innerText = "🔴 İzin Hatası"; return; }
-    if (!veri) { document.getElementById("durum").innerText = "🟡 PC Bekleniyor"; return; }
-
-    const liste = Array.isArray(veri) ? veri : Object.values(veri);
-    const yeni = liste.filter(x => x && x.id).sort((a, b) => (norm(a.kategori) + String(a.sira).padStart(4, "0")).localeCompare(norm(b.kategori) + String(b.sira).padStart(4, "0")));
-    document.getElementById("durum").innerText = "🟢 Canlı";
-
-    if (!odakId && (zorla || JSON.stringify(yeni) !== JSON.stringify(urunler) || JSON.stringify(fireVeri) !== JSON.stringify(fireMap))) {
-      urunler = yeni;
-      fireMap = fireVeri;
-      katBarGuncelle();
-      if (!canliMod) ciz();
-    }
-  } catch (e) {
-    document.getElementById("durum").innerText = "🔴 Çevrimdışı";
-  }
+try {
+const [rStok, rFire] = await Promise.all([fetch(FB_URL + "/stok_urunler.json"), fetch(FB_URL + "/stok_fire.json")]);
+const veri = await rStok.json(), fireVeri = (await rFire.json()) || {};
+if (veri && veri.error) { document.getElementById("durum").innerText = "🔴 İzin Hatası"; return; }
+if (!veri) { document.getElementById("durum").innerText = "🟡 PC Bekleniyor"; return; }
+const liste = Array.isArray(veri) ? veri : Object.values(veri);
+const yeni = liste.filter(x => x && x.id).sort((a, b) => (norm(a.kategori) + String(a.sira).padStart(4, "0")).localeCompare(norm(b.kategori) + String(b.sira).padStart(4, "0")));
+document.getElementById("durum").innerText = "🟢 Canlı";
+if (!odakId && (zorla || JSON.stringify(yeni) !== JSON.stringify(urunler) || JSON.stringify(fireVeri) !== JSON.stringify(fireMap))) {
+urunler = yeni; fireMap = fireVeri; katBarGuncelle(); if (!canliMod) ciz();
 }
+} catch (e) { document.getElementById("durum").innerText = "🔴 Çevrimdışı"; }
+}
+katBarGuncelle(); arsivVerisiGuncelle(); cek(true); setInterval(() => cek(false), 3000);
 
-katBarGuncelle();
-arsivVerisiGuncelle();
-cek(true);
-setInterval(() => cek(false), 3000);
-</script>
-</body>
-</html>
+
+```
