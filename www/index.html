@@ -4,8 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Tumbul Stok & Fire</title>
-<script src="https://cloudflare.com"></script>
-<script src="https://cloudflare.com"></script>
+<script src="https://cloudflare.com"></script><script src="https://cloudflare.com"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   body { background: #0f172a; color: #f8fafc; padding-bottom: 75px; }
@@ -460,8 +459,7 @@ function arsivListeCiz() {
       const ek = arsivEditTaslak.map((u, i) => '<div class="arsiv-edit-kart"><div class="arsiv-edit-ad"><span>' + u.ad + '</span><small style="color:#94a3b8;">' + norm(u.kategori) + '</small></div><div class="kutular"><div class="kutu"><label>KASA</label><input type="number" step="any" inputmode="decimal" value="' + fmt(u.kasa) + '" onchange="arsivTaslakDegerDegistir(' + i + ',\'kasa\',this.value)"></div><div class="kutu"><label>KG</label><input type="number" step="any" inputmode="decimal" value="' + fmt(u.kg) + '" onchange="arsivTaslakDegerDegistir(' + i + ',\'kg\',this.value)"></div><div class="kutu"><label>ADET</label><input type="number" step="any" inputmode="decimal" value="' + fmt(u.adet) + '" onchange="arsivTaslakDegerDegistir(' + i + ',\'adet\',this.value)"></div></div></div>').join("");
       govde = '<div class="arsiv-ust-butonlar"><button class="arsiv-kaydet-btn" onclick="arsivDuzenleKaydet(\'' + k + '\')">💾 Kaydet</button><button class="arsiv-iptal-btn" onclick="arsivDuzenleIptal()">✕ İptal</button></div><div class="arsiv-ekle-bar"><select id="arsivYeniUrunSec" class="arsiv-ekle-sec">' + sec + '</select><button class="arsiv-ekle-btn" onclick="arsivTaslakUrunEkle()">➕ Ekle</button></div>' + ek;
     } else {
-      const sat = liste.map(u => { const m = []; if (Number(u.kasa) > 0) m.push(u.kasa + " Kasa"); if (Number(u.kg) > 0) m.push(u.kg + " Kg"); if (Number(u.adet) > 0) m.push(u.adet + " Adet"); return '<div class="arsiv-satir"><span><b>' + u.ad + '</b> <small style="color
-:#94a3b8">(' + norm(u.kategori) + ')<span style="color:' + (fireMi ? "#fca5a5" : "#34d399") + ';font-weight:700;">' + m.join(" | ") + ''; }).join("");
+      const sat = liste.map(u => { const m = []; if (Number(u.kasa) > 0) m.push(u.kasa + " Kasa"); if (Number(u.kg) > 0) m.push(u.kg + " Kg"); if (Number(u.adet) > 0) m.push(u.adet + " Adet"); return '<div class="arsiv-satir"><span><b>' + u.ad + '</b> <small style="color:#94a3b8">(' + norm(u.kategori) + ')<span style="color:' + (fireMi ? "#fca5a5" : "#34d399") + ';font-weight:700;">' + m.join(" | ") + ''; }).join("");
 govde = '📄 PDF / Resim Gönder✏️ Düzenle' + sat;
 }
 return '<div class="arsiv-kart ' + (fireMi ? "fire-arsiv" : "") + '">' + (fireMi ? "🔥" : "📅") + ' ' + (kayit.tarih || k) + '' + (kayit.saat || "") + ' • ' + (kayit.arsivleyen || "Depo") + ' • ' + liste.length + ' Kalem' + (duz ? "✏️ Düzenleniyor" : (acik ? "▲ Kapat" : "▼ Aç")) + '<div class="arsiv-govde ' + (acik ? "acik" : "") + '">' + govde + '';
