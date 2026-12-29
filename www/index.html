@@ -38,13 +38,12 @@
   .kutu input:focus { border-color: #38bdf8; background: #020617; }
   .kutu input.var { border-color: #10b981; color: #34d399; }
 
-  /* Açılır-Kapanır Akordeon Arşiv Kartları */
   .arsiv-kart { background: #1e293b; border: 1px solid #4c1d95; border-radius: 10px; margin-bottom: 10px; overflow: hidden; }
   .arsiv-baslik { padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; background: #1e1b4b; user-select: none; }
   .arsiv-baslik-sol { display: flex; flex-direction: column; gap: 2px; }
   .arsiv-tarih-txt { font-size: 14px; font-weight: 800; color: #f8fafc; }
   .arsiv-alt-txt { font-size: 11px; color: #c4b5fd; }
-  .arsiv-ok { font-size: 14px; font-weight: 800; color: #a78bfa; transition: transform 0.2s; }
+  .arsiv-ok { font-size: 14px; font-weight: 800; color: #a78bfa; }
   .arsiv-govde { display: none; padding: 10px 12px; border-top: 1px solid #312e81; background: #0f172a; }
   .arsiv-govde.acik { display: block; }
   .arsiv-ic-pdf { width: 100%; background: #e11d48; color: #fff; border: none; padding: 10px; border-radius: 8px; font-size: 13px; font-weight: 800; margin-bottom: 10px; cursor: pointer; }
@@ -71,9 +70,16 @@
   .pdf-tablo td { padding: 6px; border-bottom: 1px solid #e2e8f0; color: #1e293b; }
   .pdf-kat-row td { background: #e0f2fe; color: #0369a1; font-weight: 800; font-size: 11px; padding: 5px 6px; }
   .pdf-ozet { margin-top: 12px; padding-top: 8px; border-top: 2px solid #0f172a; display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; color: #0f172a; }
-  .modal-alt { background: #1e293b; padding: 12px 14px; border-top: 1px solid #334155; display: flex; gap: 8px; }
-  .paylas-btn { flex: 1; background: #10b981; color: #022c22; border: none; padding: 12px; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer; }
-  .sifirla-btn { background: #334155; color: #f8fafc; border: none; padding: 12px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .modal-alt { background: #1e293b; padding: 10px 12px; border-top: 1px solid #334155; display: flex; gap: 6px; }
+  .paylas-btn { flex: 2; background: #10b981; color: #022c22; border: none; padding: 12px 8px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .wp-btn { flex: 1.4; background: #22c55e; color: #052e16; border: none; padding: 12px 8px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .sifirla-btn { flex: 1; background: #334155; color: #f8fafc; border: none; padding: 12px 6px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+  @media print {
+    body * { visibility: hidden; }
+    #pdfKagit, #pdfKagit * { visibility: visible; }
+    #pdfKagit { position: fixed; left: 0; top: 0; width: 100%; margin: 0; padding: 10px; box-shadow: none; }
+  }
 </style>
 </head>
 <body>
@@ -113,7 +119,8 @@
     <div id="pdfKagit"></div>
   </div>
   <div class="modal-alt">
-    <button class="paylas-btn" id="paylasBtn" onclick="pdfPaylas()">📤 PDF Olarak Paylaş</button>
+    <button class="paylas-btn" id="paylasBtn" onclick="pdfPaylas()">📤 PDF İndir / Paylaş</button>
+    <button class="wp-btn" onclick="metinPaylas()">💬 Metin Gönder</button>
     <button class="sifirla-btn" id="sifirlaBtn" onclick="listeyiSifirla()">🗑️ Sıfırla</button>
   </div>
 </div>
@@ -126,6 +133,7 @@ let acikArsivKey = null;
 let aktifKat = "TUMU";
 let odakId = null;
 let sonTarihLabel = "";
+let sonPaylasimMetni = "";
 
 document.getElementById("kisi").value = localStorage.getItem("tumbul_kisi") || "Depo";
 
@@ -315,12 +323,14 @@ async function pdfOnizleAc(arsivKey = null) {
   let topKasa = 0, topKg = 0, topAdet = 0;
   let sonKat = "";
   let satirlarHtml = "";
+  let metinSatirlar = [`📦 *TUMBUL STOK LİSTESİ (${sonTarihLabel} ${saat})*`, `Hazırlayan: ${kisi}`];
 
   dolular.forEach(u => {
     const k = norm(u.kategori);
     if (k && k !== sonKat) {
       sonKat = k;
       satirlarHtml += `<tr class="pdf-kat-row"><td colspan="4">${sonKat}</td></tr>`;
+      metinSatirlar.push(`\n*[${sonKat}]*`);
     }
     const kasa = Number(u.kasa) || 0;
     const kg = Number(u.kg) || 0;
@@ -328,6 +338,13 @@ async function pdfOnizleAc(arsivKey = null) {
     topKasa += kasa;
     topKg += kg;
     topAdet += adet;
+
+    const parcalar = [];
+    if (kasa > 0) parcalar.push(`${kasa} Kasa`);
+    if (kg > 0) parcalar.push(`${kg} Kg`);
+    if (adet > 0) parcalar.push(`${adet} Adet`);
+    metinSatirlar.push(`• ${u.ad}: ${parcalar.join(", ")}`);
+
     satirlarHtml += `
       <tr>
         <td><b>${u.ad}</b></td>
@@ -336,6 +353,9 @@ async function pdfOnizleAc(arsivKey = null) {
         <td class="sag">${adet > 0 ? adet : "-"}</td>
       </tr>`;
   });
+
+  metinSatirlar.push(`\n*Toplam:* ${dolular.length} Kalem (${topKasa} Kasa | ${topKg} Kg | ${topAdet} Adet)`);
+  sonPaylasimMetni = metinSatirlar.join("\n");
 
   document.getElementById("pdfKagit").innerHTML = `
     <div class="kagit-baslik">
@@ -369,32 +389,45 @@ function pdfModalKapat() {
 async function pdfPaylas() {
   const btn = document.getElementById("paylasBtn");
   const eskiYazi = btn.innerText;
-  btn.innerText = "⏳ PDF Hazırlanıyor...";
+  btn.innerText = "⏳ Hazırlanıyor...";
   btn.disabled = true;
 
   try {
-    const element = document.getElementById("pdfKagit");
-    const dosyaAdi = `Tumbul_Stok_${sonTarihLabel}.pdf`;
-    const opt = {
-      margin: 8,
-      filename: dosyaAdi,
-      image: { type: "jpeg", quality: 0.98 },
-      html2canvas: { scale: 2, useCORS: true },
-      jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
-    };
+    if (typeof html2pdf !== "undefined") {
+      const element = document.getElementById("pdfKagit");
+      const dosyaAdi = `Tumbul_Stok_${sonTarihLabel}.pdf`;
+      const opt = {
+        margin: 8,
+        filename: dosyaAdi,
+        image: { type: "jpeg", quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+      };
 
-    const pdfBlob = await html2pdf().set(opt).from(element).outputPdf("blob");
-    const pdfFile = new File([pdfBlob], dosyaAdi, { type: "application/pdf" });
+      const pdfBlob = await html2pdf().set(opt).from(element).outputPdf("blob");
+      const pdfFile = new File([pdfBlob], dosyaAdi, { type: "application/pdf" });
 
-    if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
-      await navigator.share({
-        files: [pdfFile],
-        title: `Tumbul Stok Listesi (${sonTarihLabel})`,
-        text: `${sonTarihLabel} tarihli stok listesi ektedir.`
-      });
+      if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+        await navigator.share({
+          files: [pdfFile],
+          title: `Tumbul Stok Listesi (${sonTarihLabel})`,
+          text: `${sonTarihLabel} tarihli stok listesi`
+        });
+        return;
+      }
+
+      // Dosya paylaşımı desteklenmiyorsa PDF'i indir ve bilgi ver
+      const url = URL.createObjectURL(pdfBlob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = dosyaAdi;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      toastGoster("📥 PDF İndirilenlere Kaydedildi");
     } else {
-      await html2pdf().set(opt).from(element).save();
-      toastGoster("📥 PDF İndirildi");
+      window.print();
     }
   } catch (err) {
     if (err && err.name !== "AbortError") {
@@ -404,6 +437,19 @@ async function pdfPaylas() {
     btn.innerText = eskiYazi;
     btn.disabled = false;
   }
+}
+
+async function metinPaylas() {
+  try {
+    if (navigator.share) {
+      await navigator.share({
+        title: `Tumbul Stok Listesi (${sonTarihLabel})`,
+        text: sonPaylasimMetni
+      });
+    } else {
+      window.open(`https://wa.me{encodeURIComponent(sonPaylasimMetni)}`, "_blank");
+    }
+  } catch (e) {}
 }
 
 async function listeyiSifirla() {
