@@ -3,64 +3,66 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>TÜMBÜL STOK - İBSOFT</title>
+<title>Tumbul Stok</title>
 <style>
-  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
-  body { margin: 0; background: #0f172a; color: #f8fafc; padding-bottom: 50px; }
-  .ust { background: #1e293b; padding: 12px 14px; position: sticky; top: 0; z-index: 50; border-bottom: 3px solid #16a34a; box-shadow: 0 4px 10px rgba(0,0,0,0.4); }
-  .ust-baslik { display: flex; justify-content: space-between; align-items: center; }
-  .ust h1 { margin: 0; font-size: 16px; color: #4ade80; }
-  .durum { font-size: 11px; font-weight: bold; color: #38bdf8; }
-  .giris-satir { display: flex; gap: 6px; margin-top: 8px; }
-  .giris-satir input { flex: 1; padding: 9px 10px; border-radius: 8px; border: 1px solid #475569; font-size: 14px; }
-  #kisi { background: #0f172a; color: #fff; max-width: 42%; }
-  #ara { background: #ffffff; color: #0f172a; font-weight: bold; }
-  .sekmeler { display: flex; gap: 4px; margin-top: 8px; }
-  .sekme { flex: 1; padding: 9px 4px; border: none; border-radius: 7px; font-weight: bold; font-size: 12px; background: #334155; color: #e2e8f0; }
-  .sekme.aktif { background: #16a34a; color: #ffffff; }
-  .filtre-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 12px; color: #cbd5e1; }
-  .liste { padding: 8px 10px; }
-  .alt-baslik { background: #334155; color: #38bdf8; padding: 7px 10px; font-weight: bold; font-size: 13px; border-radius: 6px; margin: 10px 0 6px 0; }
-  .kart { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 9px 10px; margin-bottom: 7px; }
-  .kart.dolu { border-left: 5px solid #22c55e; background: #172554; }
-  .urun-ust { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-  .urun-ad { font-size: 14px; font-weight: bold; color: #f8fafc; }
-  .urun-meta { font-size: 10px; color: #94a3b8; }
-  .kutular { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: #0f172a; color: #f8fafc; padding-bottom: 40px; }
+  .ust { position: sticky; top: 0; z-index: 50; background: #1e293b; padding: 12px 14px; border-bottom: 1px solid #334155; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+  .ust-satir { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .baslik { font-size: 18px; font-weight: 800; color: #38bdf8; }
+  #durum { font-size: 12px; font-weight: 700; background: #0f172a; padding: 4px 10px; border-radius: 99px; border: 1px solid #334155; }
+  .filtre-satir { display: flex; gap: 8px; margin-bottom: 10px; }
+  #ara { flex: 1; padding: 9px 12px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 14px; outline: none; }
+  #ara:focus { border-color: #38bdf8; }
+  .kisi-input { width: 105px; padding: 9px 8px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fbbf24; font-size: 13px; font-weight: 700; text-align: center; outline: none; }
+  .kat-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+  .kat-bar::-webkit-scrollbar { display: none; }
+  .kat-btn { background: #334155; color: #cbd5e1; border: none; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+  .kat-btn.aktif { background: #0284c7; color: #fff; }
+  .alt-bilgi { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 12px; color: #94a3b8; }
+  .dolu-label { display: flex; align-items: center; gap: 6px; cursor: pointer; color: #e2e8f0; font-weight: 600; }
+  #liste { padding: 10px 12px; }
+  .alt-baslik { font-size: 12px; font-weight: 800; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.5px; margin: 14px 0 6px 2px; }
+  .kart { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+  .kart.dolu { border-color: #0284c7; background: #17253b; }
+  .urun-ust { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
+  .urun-ad { font-size: 14px; font-weight: 700; color: #f1f5f9; }
+  .urun-meta { font-size: 11px; color: #94a3b8; white-space: nowrap; }
+  .kutular { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .kutu { display: flex; flex-direction: column; }
-  .kutu label { font-size: 10px; color: #94a3b8; text-align: center; margin-bottom: 2px; font-weight: bold; }
-  .kutu input { width: 100%; padding: 9px 4px; text-align: center; font-size: 16px; font-weight: bold; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #fff; }
-  .kutu input:focus { outline: none; border-color: #38bdf8; background: #1e293b; }
-  .kutu input.var { background: #14532d; border-color: #22c55e; color: #bbf7d0; }
-  .imza { position: fixed; bottom: 0; left: 0; right: 0; background: #0f172a; border-top: 1px solid #1e293b; text-align: center; padding: 5px; font-size: 11px; font-weight: bold; font-style: italic; color: #38bdf8; }
-  .toast { position: fixed; bottom: 34px; right: 12px; background: #16a34a; color: #fff; padding: 8px 14px; border-radius: 20px; font-size: 12px; font-weight: bold; display: none; z-index: 99; }
+  .kutu label { font-size: 10px; font-weight: 700; color: #94a3b8; margin-bottom: 3px; text-align: center; }
+  .kutu input { width: 100%; padding: 8px 4px; border-radius: 7px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 15px; font-weight: 700; text-align: center; outline: none; }
+  .kutu input:focus { border-color: #38bdf8; background: #020617; }
+  .kutu input.var { border-color: #10b981; color: #34d399; }
+  #toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #10b981; color: #022c22; font-weight: 800; font-size: 13px; padding: 8px 18px; border-radius: 99px; display: none; z-index: 99; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
 </style>
 </head>
 <body>
+
 <div class="ust">
-  <div class="ust-baslik">
-    <h1>TÜMBÜL SEBZE MEYVE</h1>
-    <span class="durum" id="durum">⏳ Bağlanıyor...</span>
+  <div class="ust-satir">
+    <div class="baslik">📦 TUMBUL STOK</div>
+    <div id="durum">🟡 Bağlanıyor...</div>
   </div>
-  <div class="giris-satir">
-    <input type="text" id="kisi" placeholder="Adınız (Depocu)" onchange="localStorage.setItem('tb_kisi', this.value)">
-    <input type="text" id="ara" placeholder="🔍 Ürün Ara..." oninput="ciz()">
+  <div class="filtre-satir">
+    <input type="text" id="ara" placeholder="Ürün ara..." oninput="ciz()">
+    <input type="text" id="kisi" class="kisi-input" placeholder="Adınız" onchange="localStorage.setItem('tumbul_kisi', this.value)">
   </div>
-  <div class="sekmeler">
-    <button class="sekme aktif" onclick="katSec('TUMU', this)">TÜMÜ</button>
-    <button class="sekme" onclick="katSec('SEBZELER', this)">SEBZE</button>
-    <button class="sekme" onclick="katSec('MARULLAR', this)">MARUL</button>
-    <button class="sekme" onclick="katSec('MEYVELER', this)">MEYVE</button>
+  <div class="kat-bar" id="katBar">
+    <button class="kat-btn aktif" onclick="katSec('TUMU', this)">TÜMÜ</button>
+    <button class="kat-btn" onclick="katSec('MEYVE', this)">MEYVE</button>
+    <button class="kat-btn" onclick="katSec('KURU ÜRÜNLER', this)">KURU ÜRÜNLER</button>
+    <button class="kat-btn" onclick="katSec('SEBZE', this)">SEBZE</button>
+    <button class="kat-btn" onclick="katSec('MANTAR', this)">MANTAR</button>
   </div>
-  <div class="filtre-bar">
-    <label><input type="checkbox" id="sadeceDolu" onchange="ciz()"> Sadece stok girilenler</label>
-    <span id="sayac">0 Kalem</span>
+  <div class="alt-bilgi">
+    <span id="sayac">0 Dolu Kalem</span>
+    <label class="dolu-label"><input type="checkbox" id="sadeceDolu" onchange="ciz()"> Sadece Dolu</label>
   </div>
 </div>
 
-<div class="liste" id="liste"></div>
-<div class="toast" id="toast">✅ Kaydedildi</div>
-<div class="imza">İBSOFT • DESIGNED BY İBRAHİM</div>
+<div id="liste"></div>
+<div id="toast">✓ Kaydedildi</div>
 
 <script>
 const FB_URL = "https://stok-takip-8bb3f-default-rtdb.firebaseio.com";
@@ -68,11 +70,11 @@ let urunler = [];
 let aktifKat = "TUMU";
 let odakId = null;
 
-document.getElementById("kisi").value = localStorage.getItem("tb_kisi") || "";
+document.getElementById("kisi").value = localStorage.getItem("tumbul_kisi") || "Depo";
 
-function katSec(k, btn) {
-  aktifKat = k;
-  document.querySelectorAll(".sekme").forEach(b => b.classList.remove("aktif"));
+function katSec(kat, btn) {
+  aktifKat = kat;
+  document.querySelectorAll(".kat-btn").forEach(b => b.classList.remove("aktif"));
   btn.classList.add("aktif");
   ciz();
 }
@@ -97,38 +99,38 @@ function ciz() {
     if (q && !u.ad.toLocaleUpperCase("tr-TR").includes(q)) return;
     if (sadeceDolu && !dolu) return;
 
-    if (u.alt_baslik !== sonAlt) {
+    if (u.alt_baslik && u.alt_baslik !== sonAlt) {
       sonAlt = u.alt_baslik;
-      html += <div class="alt-baslik"></div>;
+      html += `<div class="alt-baslik">${sonAlt}</div>`;
     }
-    const meta = u.guncelleme_zamani ? ${u.guncelleyen || ""} •  : "";
-    html += 
-      <div class="kart ">
+    const meta = u.guncelleme_zamani ? `${u.guncelleyen || ""} • ${u.guncelleme_zamani}` : "";
+    html += `
+      <div class="kart ${dolu ? "dolu" : ""}">
         <div class="urun-ust">
-          <span class="urun-ad"></span>
-          <span class="urun-meta"></span>
+          <span class="urun-ad">${u.ad}</span>
+          <span class="urun-meta">${meta}</span>
         </div>
         <div class="kutular">
-          <div class="kutu"><label>KASA</label><input type="number" step="any" inputmode="decimal" id="i__kasa" class="" value="" onfocus="odakId=this.id" onblur="odakId=null" onchange="kaydet()"></div>
-          <div class="kutu"><label>KG</label><input type="number" step="any" inputmode="decimal" id="i__kg" class="" value="" onfocus="odakId=this.id" onblur="odakId=null" onchange="kaydet()"></div>
-          <div class="kutu"><label>ADET</label><input type="number" step="any" inputmode="decimal" id="i__adet" class="" value="" onfocus="odakId=this.id" onblur="odakId=null" onchange="kaydet()"></div>
+          <div class="kutu"><label>KASA</label><input type="number" step="any" inputmode="decimal" id="i_${u.id}_kasa" class="${Number(u.kasa) > 0 ? "var" : ""}" value="${fmt(u.kasa)}" onfocus="odakId=this.id" onblur="odakId=null" onchange="kaydet('${u.id}')"></div>
+          <div class="kutu"><label>KG</label><input type="number" step="any" inputmode="decimal" id="i_${u.id}_kg" class="${Number(u.kg) > 0 ? "var" : ""}" value="${fmt(u.kg)}" onfocus="odakId=this.id" onblur="odakId=null" onchange="kaydet('${u.id}')"></div>
+          <div class="kutu"><label>ADET</label><input type="number" step="any" inputmode="decimal" id="i_${u.id}_adet" class="${Number(u.adet) > 0 ? "var" : ""}" value="${fmt(u.adet)}" onfocus="odakId=this.id" onblur="odakId=null" onchange="kaydet('${u.id}')"></div>
         </div>
-      </div>;
+      </div>`;
   });
-  document.getElementById("sayac").innerText = ${doluSay} Dolu Kalem;
+  document.getElementById("sayac").innerText = `${doluSay} Dolu Kalem`;
   kont.innerHTML = html || '<p style="text-align:center;color:#94a3b8;margin-top:30px;">Kayıt bulunamadı.</p>';
 }
 
 async function kaydet(id) {
-  const kasa = parseFloat(document.getElementById("i_" + id + "_kasa").value.replace(",", ".")) || 0;
-  const kg = parseFloat(document.getElementById("i_" + id + "_kg").value.replace(",", ".")) || 0;
-  const adet = parseFloat(document.getElementById("i_" + id + "_adet").value.replace(",", ".")) || 0;
-  const kisi = document.getElementById("kisi").value.trim() || "Depocu";
+  const kasa = Number(document.getElementById(`i_${id}_kasa`).value) || 0;
+  const kg = Number(document.getElementById(`i_${id}_kg`).value) || 0;
+  const adet = Number(document.getElementById(`i_${id}_adet`).value) || 0;
+  const kisi = document.getElementById("kisi").value.trim() || "Depo";
   const simdi = new Date();
-  const zaman = String(simdi.getHours()).padStart(2, "0") + ":" + String(simdi.getMinutes()).padStart(2, "0");
+  const zaman = simdi.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
 
   try {
-    await fetch(${FB_URL}/stok_urunler/.json, {
+    await fetch(`${FB_URL}/stok_urunler/${id}.json`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ kasa, kg, adet, guncelleyen: kisi, guncelleme_zamani: zaman })
@@ -144,7 +146,7 @@ async function kaydet(id) {
 
 async function cek(zorla = false) {
   try {
-    const r = await fetch(${FB_URL}/stok_urunler.json);
+    const r = await fetch(`${FB_URL}/stok_urunler.json`);
     const veri = await r.json();
     if (!veri) {
       document.getElementById("durum").innerText = "🟡 PC Bekleniyor";
