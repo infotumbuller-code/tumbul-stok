@@ -147,7 +147,7 @@ async function kaydet(id) {
 async function cek(zorla = false) {
   try {
     const r = await fetch(`${FB_URL}/stok_urunler.json`);
-    const veri = await r.json();
+    const veri = await r.json(); if (veri && veri.error) { document.getElementById("durum").innerText = "🔴 İzin Hatası"; return; }
     if (!veri) {
       document.getElementById("durum").innerText = "🟡 PC Bekleniyor";
       return;
@@ -168,3 +168,4 @@ setInterval(() => cek(false), 3000);
 </script>
 </body>
 </html>
+
