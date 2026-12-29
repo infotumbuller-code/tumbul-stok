@@ -1,0 +1,168 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>TÜMBÜL STOK - İBSOFT</title>
+<style>
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: #0f172a; color: #f8fafc; padding-bottom: 50px; }
+  .ust { background: #1e293b; padding: 12px 14px; position: sticky; top: 0; z-index: 50; border-bottom: 3px solid #16a34a; box-shadow: 0 4px 10px rgba(0,0,0,0.4); }
+  .ust-baslik { display: flex; justify-content: space-between; align-items: center; }
+  .ust h1 { margin: 0; font-size: 16px; color: #4ade80; }
+  .durum { font-size: 11px; font-weight: bold; color: #38bdf8; }
+  .giris-satir { display: flex; gap: 6px; margin-top: 8px; }
+  .giris-satir input { flex: 1; padding: 9px 10px; border-radius: 8px; border: 1px solid #475569; font-size: 14px; }
+  #kisi { background: #0f172a; color: #fff; max-width: 42%; }
+  #ara { background: #ffffff; color: #0f172a; font-weight: bold; }
+  .sekmeler { display: flex; gap: 4px; margin-top: 8px; }
+  .sekme { flex: 1; padding: 9px 4px; border: none; border-radius: 7px; font-weight: bold; font-size: 12px; background: #334155; color: #e2e8f0; }
+  .sekme.aktif { background: #16a34a; color: #ffffff; }
+  .filtre-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 12px; color: #cbd5e1; }
+  .liste { padding: 8px 10px; }
+  .alt-baslik { background: #334155; color: #38bdf8; padding: 7px 10px; font-weight: bold; font-size: 13px; border-radius: 6px; margin: 10px 0 6px 0; }
+  .kart { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 9px 10px; margin-bottom: 7px; }
+  .kart.dolu { border-left: 5px solid #22c55e; background: #172554; }
+  .urun-ust { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .urun-ad { font-size: 14px; font-weight: bold; color: #f8fafc; }
+  .urun-meta { font-size: 10px; color: #94a3b8; }
+  .kutular { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  .kutu { display: flex; flex-direction: column; }
+  .kutu label { font-size: 10px; color: #94a3b8; text-align: center; margin-bottom: 2px; font-weight: bold; }
+  .kutu input { width: 100%; padding: 9px 4px; text-align: center; font-size: 16px; font-weight: bold; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #fff; }
+  .kutu input:focus { outline: none; border-color: #38bdf8; background: #1e293b; }
+  .kutu input.var { background: #14532d; border-color: #22c55e; color: #bbf7d0; }
+  .imza { position: fixed; bottom: 0; left: 0; right: 0; background: #0f172a; border-top: 1px solid #1e293b; text-align: center; padding: 5px; font-size: 11px; font-weight: bold; font-style: italic; color: #38bdf8; }
+  .toast { position: fixed; bottom: 34px; right: 12px; background: #16a34a; color: #fff; padding: 8px 14px; border-radius: 20px; font-size: 12px; font-weight: bold; display: none; z-index: 99; }
+</style>
+</head>
+<body>
+<div class="ust">
+  <div class="ust-baslik">
+    <h1>TÜMBÜL SEBZE MEYVE</h1>
+    <span class="durum" id="durum">⏳ Bağlanıyor...</span>
+  </div>
+  <div class="giris-satir">
+    <input type="text" id="kisi" placeholder="Adınız (Depocu)" onchange="localStorage.setItem('tb_kisi', this.value)">
+    <input type="text" id="ara" placeholder="🔍 Ürün Ara..." oninput="ciz()">
+  </div>
+  <div class="sekmeler">
+    <button class="sekme aktif" onclick="katSec('TUMU', this)">TÜMÜ</button>
+    <button class="sekme" onclick="katSec('SEBZELER', this)">SEBZE</button>
+    <button class="sekme" onclick="katSec('MARULLAR', this)">MARUL</button>
+    <button class="sekme" onclick="katSec('MEYVELER', this)">MEYVE</button>
+  </div>
+  <div class="filtre-bar">
+    <label><input type="checkbox" id="sadeceDolu" onchange="ciz()"> Sadece stok girilenler</label>
+    <span id="sayac">0 Kalem</span>
+  </div>
+</div>
+
+<div class="liste" id="liste"></div>
+<div class="toast" id="toast">✅ Kaydedildi</div>
+<div class="imza">İBSOFT • DESIGNED BY İBRAHİM</div>
+
+<script>
+const FB_URL = "https://stok-takip-8bb3f-default-rtdb.firebaseio.com";
+let urunler = [];
+let aktifKat = "TUMU";
+let odakId = null;
+
+document.getElementById("kisi").value = localStorage.getItem("tb_kisi") || "";
+
+function katSec(k, btn) {
+  aktifKat = k;
+  document.querySelectorAll(".sekme").forEach(b => b.classList.remove("aktif"));
+  btn.classList.add("aktif");
+  ciz();
+}
+
+function fmt(v) {
+  if (!v || Number(v) === 0) return "";
+  return String(Number(v));
+}
+
+function ciz() {
+  const q = document.getElementById("ara").value.trim().toLocaleUpperCase("tr-TR");
+  const sadeceDolu = document.getElementById("sadeceDolu").checked;
+  const kont = document.getElementById("liste");
+  let html = "";
+  let sonAlt = "";
+  let doluSay = 0;
+
+  urunler.forEach(u => {
+    const dolu = (Number(u.kasa) > 0 || Number(u.kg) > 0 || Number(u.adet) > 0);
+    if (dolu) doluSay++;
+    if (aktifKat !== "TUMU" && u.kategori !== aktifKat) return;
+    if (q && !u.ad.toLocaleUpperCase("tr-TR").includes(q)) return;
+    if (sadeceDolu && !dolu) return;
+
+    if (u.alt_baslik !== sonAlt) {
+      sonAlt = u.alt_baslik;
+      html += <div class="alt-baslik"></div>;
+    }
+    const meta = u.guncelleme_zamani ? ${u.guncelleyen || ""} •  : "";
+    html += 
+      <div class="kart ">
+        <div class="urun-ust">
+          <span class="urun-ad"></span>
+          <span class="urun-meta"></span>
+        </div>
+        <div class="kutular">
+          <div class="kutu"><label>KASA</label><input type="number" step="any" inputmode="decimal" id="i__kasa" class="" value="" onfocus="odakId=this.id" onblur="odakId=null" onchange="kaydet()"></div>
+          <div class="kutu"><label>KG</label><input type="number" step="any" inputmode="decimal" id="i__kg" class="" value="" onfocus="odakId=this.id" onblur="odakId=null" onchange="kaydet()"></div>
+          <div class="kutu"><label>ADET</label><input type="number" step="any" inputmode="decimal" id="i__adet" class="" value="" onfocus="odakId=this.id" onblur="odakId=null" onchange="kaydet()"></div>
+        </div>
+      </div>;
+  });
+  document.getElementById("sayac").innerText = ${doluSay} Dolu Kalem;
+  kont.innerHTML = html || '<p style="text-align:center;color:#94a3b8;margin-top:30px;">Kayıt bulunamadı.</p>';
+}
+
+async function kaydet(id) {
+  const kasa = parseFloat(document.getElementById("i_" + id + "_kasa").value.replace(",", ".")) || 0;
+  const kg = parseFloat(document.getElementById("i_" + id + "_kg").value.replace(",", ".")) || 0;
+  const adet = parseFloat(document.getElementById("i_" + id + "_adet").value.replace(",", ".")) || 0;
+  const kisi = document.getElementById("kisi").value.trim() || "Depocu";
+  const simdi = new Date();
+  const zaman = String(simdi.getHours()).padStart(2, "0") + ":" + String(simdi.getMinutes()).padStart(2, "0");
+
+  try {
+    await fetch(${FB_URL}/stok_urunler/.json, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ kasa, kg, adet, guncelleyen: kisi, guncelleme_zamani: zaman })
+    });
+    const t = document.getElementById("toast");
+    t.style.display = "block";
+    setTimeout(() => t.style.display = "none", 1100);
+    cek(true);
+  } catch (e) {
+    document.getElementById("durum").innerText = "🔴 Hata";
+  }
+}
+
+async function cek(zorla = false) {
+  try {
+    const r = await fetch(${FB_URL}/stok_urunler.json);
+    const veri = await r.json();
+    if (!veri) {
+      document.getElementById("durum").innerText = "🟡 PC Bekleniyor";
+      return;
+    }
+    const yeni = Object.values(veri).filter(x => x && x.id).sort((a, b) => (a.kategori + String(a.sira).padStart(4, "0")).localeCompare(b.kategori + String(b.sira).padStart(4, "0")));
+    document.getElementById("durum").innerText = "🟢 Canlı";
+    if (!odakId && (zorla || JSON.stringify(yeni) !== JSON.stringify(urunler))) {
+      urunler = yeni;
+      ciz();
+    }
+  } catch (e) {
+    document.getElementById("durum").innerText = "🔴 Çevrimdışı";
+  }
+}
+
+cek(true);
+setInterval(() => cek(false), 3000);
+</script>
+</body>
+</html>

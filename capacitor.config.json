@@ -1,0 +1,8 @@
+﻿{
+  "appId": "com.ibsoft.tumbulstok",
+  "appName": "Tumbul Stok",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
