@@ -8,20 +8,24 @@
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   body { background: #0f172a; color: #f8fafc; padding-bottom: 40px; }
   .ust { position: sticky; top: 0; z-index: 50; background: #1e293b; padding: 12px 14px; border-bottom: 1px solid #334155; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
-  .ust-satir { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-  .baslik { font-size: 18px; font-weight: 800; color: #38bdf8; }
-  #durum { font-size: 12px; font-weight: 700; background: #0f172a; padding: 4px 10px; border-radius: 99px; border: 1px solid #334155; }
+  .ust-satir { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 6px; }
+  .baslik { font-size: 17px; font-weight: 800; color: #38bdf8; }
+  .ust-sag { display: flex; align-items: center; gap: 6px; }
+  #durum { font-size: 11px; font-weight: 700; background: #0f172a; padding: 4px 9px; border-radius: 99px; border: 1px solid #334155; }
+  .arsivle-btn { background: #059669; color: #fff; border: none; padding: 5px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
   .filtre-satir { display: flex; gap: 8px; margin-bottom: 10px; }
   #ara { flex: 1; padding: 9px 12px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 14px; outline: none; }
   #ara:focus { border-color: #38bdf8; }
-  .kisi-input { width: 105px; padding: 9px 8px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fbbf24; font-size: 13px; font-weight: 700; text-align: center; outline: none; }
+  .kisi-input { width: 95px; padding: 9px 8px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fbbf24; font-size: 13px; font-weight: 700; text-align: center; outline: none; }
   .kat-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
   .kat-bar::-webkit-scrollbar { display: none; }
   .kat-btn { background: #334155; color: #cbd5e1; border: none; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; }
   .kat-btn.aktif { background: #0284c7; color: #fff; }
+  .kat-btn.arsiv-tab { background: #4c1d95; color: #e9d5ff; }
+  .kat-btn.arsiv-tab.aktif { background: #7c3aed; color: #fff; }
   .alt-bilgi { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 12px; color: #94a3b8; }
   .dolu-label { display: flex; align-items: center; gap: 6px; cursor: pointer; color: #e2e8f0; font-weight: 600; }
-  #liste { padding: 10px 12px; }
+  #liste, #arsivPanel { padding: 10px 12px; }
   .alt-baslik { font-size: 12px; font-weight: 800; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.5px; margin: 14px 0 6px 2px; }
   .kart { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
   .kart.dolu { border-color: #0284c7; background: #17253b; }
@@ -34,6 +38,8 @@
   .kutu input { width: 100%; padding: 8px 4px; border-radius: 7px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 15px; font-weight: 700; text-align: center; outline: none; }
   .kutu input:focus { border-color: #38bdf8; background: #020617; }
   .kutu input.var { border-color: #10b981; color: #34d399; }
+  .arsiv-sec { width: 100%; padding: 10px; border-radius: 8px; background: #1e293b; color: #fff; border: 1px solid #7c3aed; font-size: 14px; font-weight: 700; margin-bottom: 12px; }
+  .arsiv-satir { display: flex; justify-content: space-between; background: #1e293b; padding: 10px 12px; border-radius: 8px; margin-bottom: 6px; border-left: 3px solid #7c3aed; font-size: 13px; }
   #toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #10b981; color: #022c22; font-weight: 800; font-size: 13px; padding: 8px 18px; border-radius: 99px; display: none; z-index: 99; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
 </style>
 </head>
@@ -42,41 +48,68 @@
 <div class="ust">
   <div class="ust-satir">
     <div class="baslik">📦 TUMBUL STOK</div>
-    <div id="durum">🟡 Bağlanıyor...</div>
+    <div class="ust-sag">
+      <button class="arsivle-btn" onclick="arsiveKaydet()">📁 Arşivle</button>
+      <div id="durum">🟡 Bağlanıyor...</div>
+    </div>
   </div>
   <div class="filtre-satir">
     <input type="text" id="ara" placeholder="Ürün ara..." oninput="ciz()">
     <input type="text" id="kisi" class="kisi-input" placeholder="Adınız" onchange="localStorage.setItem('tumbul_kisi', this.value)">
   </div>
-  <div class="kat-bar" id="katBar">
-    <button class="kat-btn aktif" onclick="katSec('TUMU', this)">TÜMÜ</button>
-    <button class="kat-btn" onclick="katSec('MEYVE', this)">MEYVE</button>
-    <button class="kat-btn" onclick="katSec('KURU ÜRÜNLER', this)">KURU ÜRÜNLER</button>
-    <button class="kat-btn" onclick="katSec('SEBZE', this)">SEBZE</button>
-    <button class="kat-btn" onclick="katSec('MANTAR', this)">MANTAR</button>
-  </div>
-  <div class="alt-bilgi">
+  <div class="kat-bar" id="katBar"></div>
+  <div class="alt-bilgi" id="altBilgi">
     <span id="sayac">0 Dolu Kalem</span>
     <label class="dolu-label"><input type="checkbox" id="sadeceDolu" onchange="ciz()"> Sadece Dolu</label>
   </div>
 </div>
 
 <div id="liste"></div>
+<div id="arsivPanel" style="display:none;">
+  <select id="arsivTarihSec" class="arsiv-sec" onchange="arsivDetayCiz()"></select>
+  <div id="arsivIcerik"></div>
+</div>
 <div id="toast">✓ Kaydedildi</div>
 
 <script>
 const FB_URL = "https://stok-takip-8bb3f-default-rtdb.firebaseio.com";
 let urunler = [];
+let arsivData = {};
 let aktifKat = "TUMU";
 let odakId = null;
 
 document.getElementById("kisi").value = localStorage.getItem("tumbul_kisi") || "Depo";
 
-function katSec(kat, btn) {
+function norm(s) {
+  return String(s || "").trim().toLocaleUpperCase("tr-TR");
+}
+
+function katBarGuncelle() {
+  const bar = document.getElementById("katBar");
+  const katSet = new Set(["MEYVE", "KURU ÜRÜNLER", "SEBZE", "MANTAR"]);
+  urunler.forEach(u => { const k = norm(u.kategori); if (k) katSet.add(k); });
+  let html = `<button class="kat-btn ${aktifKat === 'TUMU' ? 'aktif' : ''}" onclick="katSec('TUMU')">TÜMÜ</button>`;
+  katSet.forEach(k => {
+    html += `<button class="kat-btn ${aktifKat === k ? 'aktif' : ''}" onclick="katSec('${k}')">${k}</button>`;
+  });
+  html += `<button class="kat-btn arsiv-tab ${aktifKat === 'ARSIV' ? 'aktif' : ''}" onclick="katSec('ARSIV')">📜 ARŞİV</button>`;
+  bar.innerHTML = html;
+}
+
+function katSec(kat) {
   aktifKat = kat;
-  document.querySelectorAll(".kat-btn").forEach(b => b.classList.remove("aktif"));
-  btn.classList.add("aktif");
-  ciz();
+  katBarGuncelle();
+  if (kat === "ARSIV") {
+    document.getElementById("liste").style.display = "none";
+    document.getElementById("altBilgi").style.display = "none";
+    document.getElementById("arsivPanel").style.display = "block";
+    arsivCek();
+  } else {
+    document.getElementById("liste").style.display = "block";
+    document.getElementById("altBilgi").style.display = "flex";
+    document.getElementById("arsivPanel").style.display = "none";
+    ciz();
+  }
 }
 
 function fmt(v) {
@@ -85,7 +118,8 @@ function fmt(v) {
 }
 
 function ciz() {
-  const q = document.getElementById("ara").value.trim().toLocaleUpperCase("tr-TR");
+  if (aktifKat === "ARSIV") return;
+  const q = norm(document.getElementById("ara").value);
   const sadeceDolu = document.getElementById("sadeceDolu").checked;
   const kont = document.getElementById("liste");
   let html = "";
@@ -95,8 +129,8 @@ function ciz() {
   urunler.forEach(u => {
     const dolu = (Number(u.kasa) > 0 || Number(u.kg) > 0 || Number(u.adet) > 0);
     if (dolu) doluSay++;
-    if (aktifKat !== "TUMU" && u.kategori !== aktifKat) return;
-    if (q && !u.ad.toLocaleUpperCase("tr-TR").includes(q)) return;
+    if (aktifKat !== "TUMU" && norm(u.kategori) !== aktifKat) return;
+    if (q && !norm(u.ad).includes(q)) return;
     if (sadeceDolu && !dolu) return;
 
     if (u.alt_baslik && u.alt_baslik !== sonAlt) {
@@ -121,6 +155,13 @@ function ciz() {
   kont.innerHTML = html || '<p style="text-align:center;color:#94a3b8;margin-top:30px;">Kayıt bulunamadı.</p>';
 }
 
+function toastGoster(msj) {
+  const t = document.getElementById("toast");
+  t.innerText = msj;
+  t.style.display = "block";
+  setTimeout(() => t.style.display = "none", 1400);
+}
+
 async function kaydet(id) {
   const kasa = Number(document.getElementById(`i_${id}_kasa`).value) || 0;
   const kg = Number(document.getElementById(`i_${id}_kg`).value) || 0;
@@ -135,27 +176,94 @@ async function kaydet(id) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ kasa, kg, adet, guncelleyen: kisi, guncelleme_zamani: zaman })
     });
-    const t = document.getElementById("toast");
-    t.style.display = "block";
-    setTimeout(() => t.style.display = "none", 1100);
+    toastGoster("✓ Kaydedildi");
     cek(true);
   } catch (e) {
     document.getElementById("durum").innerText = "🔴 Hata";
   }
 }
 
+async function arsiveKaydet() {
+  const dolular = urunler.filter(u => Number(u.kasa) > 0 || Number(u.kg) > 0 || Number(u.adet) > 0);
+  if (dolular.length === 0) { alert("Arşivlenecek dolu ürün bulunamadı!"); return; }
+  const simdi = new Date();
+  const gun = String(simdi.getDate()).padStart(2, "0");
+  const ay = String(simdi.getMonth() + 1).padStart(2, "0");
+  const yil = simdi.getFullYear();
+  const tarihKey = `${yil}-${ay}-${gun}`;
+  const tarihLabel = `${gun}.${ay}.${yil}`;
+  const saat = simdi.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+  const kisi = document.getElementById("kisi").value.trim() || "Depo";
+
+  if (!confirm(`${dolular.length} kalem ürün "${tarihLabel}" tarihli arşive kaydedilsin mi?`)) return;
+
+  try {
+    await fetch(`${FB_URL}/stok_arsiv/${tarihKey}.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ tarih: tarihLabel, saat, arsivleyen: kisi, kalemler: dolular })
+    });
+    toastGoster(`📁 ${tarihLabel} Arşivlendi!`);
+    if (confirm("Arşiv tamamlandı! Yeni sayım için mevcut stok rakamları sıfırlansın mı?")) {
+      const sifirPatch = {};
+      dolular.forEach(u => { sifirPatch[`${u.id}/kasa`] = 0; sifirPatch[`${u.id}/kg`] = 0; sifirPatch[`${u.id}/adet`] = 0; });
+      await fetch(`${FB_URL}/stok_urunler.json`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(sifirPatch)
+      });
+      cek(true);
+    }
+  } catch (e) {
+    alert("Arşivleme sırasında bağlantı hatası oluştu!");
+  }
+}
+
+async function arsivCek() {
+  const icerik = document.getElementById("arsivIcerik");
+  icerik.innerHTML = '<p style="text-align:center;color:#94a3b8;">Arşiv yükleniyor...</p>';
+  try {
+    const r = await fetch(`${FB_URL}/stok_arsiv.json`);
+    arsivData = (await r.json()) || {};
+    const anahtarlar = Object.keys(arsivData).sort().reverse();
+    const sel = document.getElementById("arsivTarihSec");
+    if (anahtarlar.length === 0) {
+      sel.innerHTML = '<option>Henüz arşiv kaydı yok</option>';
+      icerik.innerHTML = '<p style="text-align:center;color:#94a3b8;margin-top:20px;">Sağ üstteki "📁 Arşivle" butonu ile günlük sayımlarınızı tarih tarih saklayabilirsiniz.</p>';
+      return;
+    }
+    sel.innerHTML = anahtarlar.map(k => `<option value="${k}">📅 ${arsivData[k].tarih || k} (${arsivData[k].saat || ""} - ${arsivData[k].arsivleyen || ""})</option>`).join("");
+    arsivDetayCiz();
+  } catch (e) {
+    icerik.innerHTML = '<p style="text-align:center;color:#f87171;">Arşiv okunamadı.</p>';
+  }
+}
+
+function arsivDetayCiz() {
+  const key = document.getElementById("arsivTarihSec").value;
+  const kayit = arsivData[key];
+  const icerik = document.getElementById("arsivIcerik");
+  if (!kayit || !kayit.kalemler) { icerik.innerHTML = ""; return; }
+  icerik.innerHTML = kayit.kalemler.map(u => {
+    const miktarlar = [];
+    if (Number(u.kasa) > 0) miktarlar.push(`${u.kasa} Kasa`);
+    if (Number(u.kg) > 0) miktarlar.push(`${u.kg} Kg`);
+    if (Number(u.adet) > 0) miktarlar.push(`${u.adet} Adet`);
+    return `<div class="arsiv-satir"><span><b>${u.ad}</b> <small style="color:#94a3b8">(${norm(u.kategori)})</small></span><span style="color:#34d399;font-weight:700;">${miktarlar.join(" | ")}</span></div>`;
+  }).join("");
+}
+
 async function cek(zorla = false) {
   try {
     const r = await fetch(`${FB_URL}/stok_urunler.json`);
-    const veri = await r.json(); if (veri && veri.error) { document.getElementById("durum").innerText = "🔴 İzin Hatası"; return; }
-    if (!veri) {
-      document.getElementById("durum").innerText = "🟡 PC Bekleniyor";
-      return;
-    }
-    const yeni = Object.values(veri).filter(x => x && x.id).sort((a, b) => (a.kategori + String(a.sira).padStart(4, "0")).localeCompare(b.kategori + String(b.sira).padStart(4, "0")));
+    const veri = await r.json();
+    if (veri && veri.error) { document.getElementById("durum").innerText = "🔴 İzin Hatası"; return; }
+    if (!veri) { document.getElementById("durum").innerText = "🟡 PC Bekleniyor"; return; }
+    const yeni = Object.values(veri).filter(x => x && x.id).sort((a, b) => (norm(a.kategori) + String(a.sira).padStart(4, "0")).localeCompare(norm(b.kategori) + String(b.sira).padStart(4, "0")));
     document.getElementById("durum").innerText = "🟢 Canlı";
     if (!odakId && (zorla || JSON.stringify(yeni) !== JSON.stringify(urunler))) {
       urunler = yeni;
+      katBarGuncelle();
       ciz();
     }
   } catch (e) {
@@ -163,9 +271,9 @@ async function cek(zorla = false) {
   }
 }
 
+katBarGuncelle();
 cek(true);
 setInterval(() => cek(false), 3000);
 </script>
 </body>
 </html>
-
