@@ -157,8 +157,6 @@
     <h3>➕ Yeni Ürün Ekle</h3>
     <label class="ekle-label">Kategori</label>
     <select id="yeniUrunKat" class="ekle-input"></select>
-    <label class="ekle-label">Alt Başlık (Opsiyonel)</label>
-    <input type="text" id="yeniUrunAlt" class="ekle-input" placeholder="Örn: SEBZELER">
     <label class="ekle-label">Ürün Adı</label>
     <input type="text" id="yeniUrunAd" class="ekle-input" placeholder="Örn: AVOKADO İTHAL">
     <div class="ekle-butonlar">
@@ -243,7 +241,6 @@ function urunEkleModalAc() {
   urunler.forEach(u => { const k = norm(u.kategori); if (k) set.add(k); });
   katSel.innerHTML = Array.from(set).map(k => '<option value="' + k + '">' + k + '</option>').join("");
   if (aktifKat !== "TUMU" && aktifKat !== "FIRE" && aktifKat !== "ARSIV") katSel.value = aktifKat;
-  document.getElementById("yeniUrunAlt").value = "";
   document.getElementById("yeniUrunAd").value = "";
   document.getElementById("urunEkleModal").style.display = "flex";
 }
@@ -251,7 +248,7 @@ function urunEkleModalKapat() { document.getElementById("urunEkleModal").style.d
 
 async function yeniUrunKaydet() {
   const kat = norm(document.getElementById("yeniUrunKat").value) || "SEBZELER";
-  const alt = norm(document.getElementById("yeniUrunAlt").value) || kat;
+  const alt = kat;
   const ad = norm(document.getElementById("yeniUrunAd").value);
   if (!ad) return alert("Lütfen ürün adını yazın!");
   if (urunler.some(u => norm(u.ad) === ad)) return alert("Bu ürün listede zaten mevcut!");
