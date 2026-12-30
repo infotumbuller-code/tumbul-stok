@@ -622,6 +622,12 @@ async function listeyiSifirla() {
 cek();
 arsivVerisiGuncelle();
 setInterval(() => cek(true), 6000);
+
+if (typeof cek === "function") {
+  cek();
+  arsivVerisiGuncelle();
+  setInterval(() => cek(true), 6000);
+}
 </script>
 </body>
 </html>
