@@ -105,87 +105,13 @@
   .paylas-btn { flex: 2; background: #22c55e; color: #052e16; border: none; padding: 12px 8px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
   .yazdir-btn { flex: 1.5; background: #0284c7; color: #ffffff; border: none; padding: 12px 8px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
   .sifirla-btn { flex: 1; background: #334155; color: #f8fafc; border: none; padding: 12px 6px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
-    @page {
-    size: A4 portrait;
-    margin: 8mm;
-  }
   @media print {
-    html, body {
-      height: auto !important;
-      overflow: visible !important;
-      background: #ffffff !important;
-      margin: 0 !important;
-      padding: 0 !important;
-    }
-    body > *:not(#pdfModal) {
-      display: none !important;
-    }
-    #pdfModal {
-      position: static !important;
-      inset: auto !important;
-      display: block !important;
-      background: #ffffff !important;
-      width: 100% !important;
-      height: auto !important;
-    }
-    .modal-ust, .modal-alt {
-      display: none !important;
-    }
-    .modal-govde {
-      overflow: visible !important;
-      padding: 0 !important;
-      height: auto !important;
-    }
-    #pdfKagit {
-      box-shadow: none !important;
-      max-width: 100% !important;
-      width: 100% !important;
-      margin: 0 !important;
-      padding: 4px !important;
-    }
-    .pdf-tablo {
-      display: block !important;
-      width: 100% !important;
-    }
-    .pdf-tablo thead {
-      display: none !important;
-    }
-    .pdf-tablo tbody {
-      display: block !important;
-      column-count: 2 !important;
-      column-gap: 14px !important;
-      width: 100% !important;
-    }
-    .pdf-tablo tr {
-      display: flex !important;
-      justify-content: space-between !important;
-      break-inside: avoid !important;
-      page-break-inside: avoid !important;
-      border-bottom: 1px solid #cbd5e1 !important;
-      font-size: 10px !important;
-    }
-    .pdf-tablo td {
-      padding: 3px 4px !important;
-      border: none !important;
-    }
-    .pdf-tablo td:first-child {
-      flex: 1 !important;
-    }
-    .pdf-tablo td.sag {
-      width: 38px !important;
-      text-align: right !important;
-    }
-    .pdf-kat-row {
-      background: #1e293b !important;
-      color: #ffffff !important;
-      -webkit-print-color-adjust: exact !important;
-      print-color-adjust: exact !important;
-      margin-top: 4px !important;
-    }
-    .pdf-kat-row td {
-      color: #ffffff !important;
-      font-weight: 800 !important;
-    }
+    body * { visibility: hidden !important; }
+    #pdfModal, #pdfModal * { visibility: visible !important; }
+    #pdfModal { position: static !important; background: #ffffff !important; display: block !important; }
+    .modal-ust, .modal-alt { display: none !important; }
+    .modal-govde { overflow: visible !important; padding: 0 !important; }
+    #pdfKagit { box-shadow: none !important; max-width: 100% !important; margin: 0 !important; }
   }
 </style>
 </head>
