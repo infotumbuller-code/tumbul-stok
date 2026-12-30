@@ -189,8 +189,7 @@
   <div class="modal-alt">
     <button class="paylas-btn" id="paylasBtn" onclick="resimPaylas()">📤 Resim Olarak Paylaş</button>
     <button class="yazdir-btn" id="yazdirBtn" onclick="pdfYazdir()">🖨️ Yazdır / PDF</button>
-    <button class="sifirla-btn" id="sifirlaBtn" onclick="listeyiSifirla()">🗑️ Sıfırla</button>
-  </div>
+    </div>
 </div>
 <script>
 const FB_URL = "https://stok-takip-8bb3f-default-rtdb.firebaseio.com";
@@ -456,9 +455,31 @@ async function tumunuKaydetVeArsivle() {
   const saat = s.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
   const kisi = document.getElementById("kisi").value.trim() || "Depo";
   const paket = { tip: fireModu ? "FIRE" : "STOK", tarih: tLbl, saat: saat, arsivleyen: kisi, kalemler: dolular.map(u => ({ id: u.id, kategori: u.kategori, alt_baslik: u.alt_baslik || "", ad: u.ad, kasa: Number(u.kasa) || 0, kg: Number(u.kg) || 0, adet: Number(u.adet) || 0 })) };
+
   await fetch(FB_URL + "/stok_arsiv/" + tKey + ".json", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(paket) });
+
+  // Arsivledikten sonra giris ekranindaki miktarlari otomatik temizle
+  if (fireModu) {
+    await fetch(FB_URL + "/stok_fire.json", { method: "DELETE" });
+    fireMap = {};
+  } else {
+    const guncellemeler = {};
+    urunler.forEach(u => {
+      guncellemeler[u.id + "/kasa"] = 0;
+      guncellemeler[u.id + "/kg"] = 0;
+      guncellemeler[u.id + "/adet"] = 0;
+      guncellemeler[u.id + "/guncelleme_zamani"] = "";
+    });
+    await fetch(FB_URL + "/stok_urunler.json", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(guncellemeler)
+    });
+  }
+
   await arsivVerisiGuncelle();
-  toastGoster(fireModu ? "🔥 Fire Arşivlendi" : "✓ Stok Kaydedildi & Arşivlendi");
+  await cek(true);
+  toastGoster(fireModu ? "🔥 Fire Arşivlendi ve Ekran Temizlendi" : "✓ Arşivlendi ve Ekran Temizlendi");
 }
 
 function pdfOnizleAc(arsivKey) {
