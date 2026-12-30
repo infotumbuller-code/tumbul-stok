@@ -610,11 +610,6 @@ async function pdfYazdir() {
     } catch (e) {}
   }
   window.print();
-});
-      return;
-    } catch (e) {}
-  }
-  window.print();
 }
 
 async function listeyiSifirla() {
@@ -625,8 +620,17 @@ async function listeyiSifirla() {
     fireMap = {};
   } else {
     const guncellemeler = {};
-    urunler.forEach(u => { guncellemeler[u.id + "/kasa"] = 0; guncellemeler[u.id + "/kg"] = 0; guncellemeler[u.id + "/adet"] = 0; guncellemeler[u.id + "/guncelleme_zamani"] = ""; });
-    await fetch(FB_URL + "/stok_urunler.json", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(guncellemeler) });
+    urunler.forEach(u => {
+      guncellemeler[u.id + "/kasa"] = 0;
+      guncellemeler[u.id + "/kg"] = 0;
+      guncellemeler[u.id + "/adet"] = 0;
+      guncellemeler[u.id + "/guncelleme_zamani"] = "";
+    });
+    await fetch(FB_URL + "/stok_urunler.json", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(guncellemeler)
+    });
   }
   pdfModalKapat();
   toastGoster("🗑️ Liste Sıfırlandı");
