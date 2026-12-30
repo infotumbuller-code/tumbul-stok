@@ -113,6 +113,20 @@
     .modal-govde { overflow: visible !important; padding: 0 !important; }
     #pdfKagit { box-shadow: none !important; max-width: 100% !important; margin: 0 !important; }
   }
+  #liste { padding: 8px; }
+  .uc-sutun-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; align-items: start; }
+  .blok-tablo { width: 100%; border-collapse: collapse; background: #ffffff; border: 1.5px solid #000000; table-layout: fixed; }
+  .blok-tablo th { background: #111827; color: #ffffff; font-size: 9px; font-weight: 800; padding: 5px 2px; border: 1px solid #334155; text-align: center; }
+  .blok-tablo th:first-child { text-align: left; padding-left: 4px; width: 49%; }
+  .blok-tablo.fire-blok th { background: #7f1d1d; }
+  .blok-kat td { background: #cbd5e1; color: #0f172a; font-size: 9px; font-weight: 900; padding: 4px 5px; border: 1px solid #000000; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .blok-kat.fire-kat td { background: #fecaca; color: #7f1d1d; }
+  .blok-satir td { border: 1px solid #000000; padding: 0; height: 26px; vertical-align: middle; background: #ffffff; }
+  .blok-ad { padding: 2px 3px 2px 4px !important; color: #000000; font-size: 9px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+  .blok-satir input { width: 100%; height: 25px; border: none; background: transparent; color: #000000; font-size: 10px; font-weight: 700; text-align: center; outline: none; padding: 0 1px; }
+  .blok-satir input:focus { background: #fef08a !important; }
+  .blok-satir input.var { background: #dcfce7; font-weight: 900; }
+  .blok-satir input.fire-var { background: #fee2e2; font-weight: 900; }
 </style>
 </head>
 <body>
@@ -363,7 +377,9 @@ async function arsivSil(k) {
 function ciz() {
   if (canliMod || aktifKat === "ARSIV") return;
   const fireModu = (aktifKat === "FIRE"), q = norm(document.getElementById("ara").value), sadeceDolu = document.getElementById("sadeceDolu").checked, kont = document.getElementById("liste");
-  let html = "", sonAlt = "", doluSay = 0;
+  let sonAlt = "", doluSay = 0;
+  const duzListe = [];
+
   urunler.forEach(u => {
     const kaynak = fireModu ? (fireMap[u.id] || { kasa: 0, kg: 0, adet: 0, guncelleyen: "", guncelleme_zamani: "" }) : u;
     const dolu = (Number(kaynak.kasa) > 0 || Number(kaynak.kg) > 0 || Number(kaynak.adet) > 0);
@@ -371,15 +387,49 @@ function ciz() {
     if (!fireModu && aktifKat !== "TUMU" && norm(u.kategori) !== aktifKat) return;
     if (q && !norm(u.ad).includes(q)) return;
     if (sadeceDolu && !dolu) return;
-    const grp = fireModu ? (norm(u.kategori) + " - " + (u.alt_baslik || "")) : (u.alt_baslik || "");
-    if (grp && grp !== sonAlt) { sonAlt = grp; html += '<div class="alt-baslik ' + (fireModu ? "fire-baslik" : "") + '">' + sonAlt + '</div>'; }
-    const meta = kaynak.guncelleme_zamani ? ((kaynak.guncelleyen || "") + " • " + kaynak.guncelleme_zamani) : "";
-    const ks = dolu ? (fireModu ? "kart fire-dolu" : "kart dolu") : "kart", vs = fireModu ? "fire-var" : "var";
-    const gad = String(u.ad).replace(/'/g, "\\'");
-    html += '<div class="' + ks + '"><div class="urun-ust"><span class="urun-ad">' + u.ad + '</span><div class="urun-ust-sag"><span class="urun-meta">' + meta + '</span><button class="sil-mini-btn" onclick="urunSil(' + u.id + ', \'' + gad + '\')">🗑️</button></div></div><div class="kutular"><div class="kutu"><label>KASA</label><input type="number" step="any" inputmode="decimal" id="i_' + u.id + '_kasa" class="' + (Number(kaynak.kasa) > 0 ? vs : "") + '" value="' + fmt(kaynak.kasa) + '" onfocus="odakId=this.id" onblur="odakId=null" onchange="kaydet(\'' + u.id + '\')"></div><div class="kutu"><label>KG</label><input type="number" step="any" inputmode="decimal" id="i_' + u.id + '_kg" class="' + (Number(kaynak.kg) > 0 ? vs : "") + '" value="' + fmt(kaynak.kg) + '" onfocus="odakId=this.id" onblur="odakId=null" onchange="kaydet(\'' + u.id + '\')"></div><div class="kutu"><label>ADET</label><input type="number" step="any" inputmode="decimal" id="i_' + u.id + '_adet" class="' + (Number(kaynak.adet) > 0 ? vs : "") + '" value="' + fmt(kaynak.adet) + '" onfocus="odakId=this.id" onblur="odakId=null" onchange="kaydet(\'' + u.id + '\')"></div></div></div>';
+
+    const grp = fireModu ? (norm(u.kategori) + (u.alt_baslik && norm(u.alt_baslik) !== norm(u.kategori) ? " - " + norm(u.alt_baslik) : "")) : norm(u.alt_baslik || u.kategori);
+    if (grp && grp !== sonAlt) {
+      sonAlt = grp;
+      duzListe.push({ tip: "KAT", ad: sonAlt });
+    }
+    duzListe.push({ tip: "ITEM", u: u, kaynak: kaynak });
   });
+
   document.getElementById("sayac").innerText = fireModu ? (doluSay + " Fire Kalemi") : (doluSay + " Dolu Kalem");
-  kont.innerHTML = html || '<p style="text-align:center;color:#94a3b8;margin-top:30px;">Kayıt bulunamadı.</p>';
+
+  if (duzListe.length === 0) {
+    kont.innerHTML = '<p style="text-align:center;color:#94a3b8;margin-top:30px;">Kayıt bulunamadı.</p>';
+    return;
+  }
+
+  const sutunSayisi = 3;
+  const blokBoyutu = Math.max(1, Math.ceil(duzListe.length / sutunSayisi));
+  const vs = fireModu ? "fire-var" : "var";
+  let gridHtml = '<div class="uc-sutun-grid">';
+
+  for (let b = 0; b < sutunSayisi; b++) {
+    const parca = duzListe.slice(b * blokBoyutu, (b + 1) * blokBoyutu);
+    gridHtml += '<table class="blok-tablo ' + (fireModu ? "fire-blok" : "") + '"><thead><tr><th>CİNSİ</th><th>KASA</th><th>KG</th><th>ADET</th></tr></thead><tbody>';
+    parca.forEach(satir => {
+      if (satir.tip === "KAT") {
+        gridHtml += '<tr class="blok-kat ' + (fireModu ? "fire-kat" : "") + '"><td colspan="4">' + satir.ad + '</td></tr>';
+      } else {
+        const u = satir.u, kaynak = satir.kaynak;
+        const gad = String(u.ad).replace(/'/g, "\\'");
+        gridHtml += '<tr class="blok-satir">' +
+          '<td class="blok-ad" title="' + u.ad + '" onclick="urunSil(' + u.id + ', \'' + gad + '\')">' + u.ad + '</td>' +
+          '<td><input type="number" step="any" inputmode="decimal" id="i_' + u.id + '_kasa" class="' + (Number(kaynak.kasa) > 0 ? vs : "") + '" value="' + fmt(kaynak.kasa) + '" onfocus="odakId=this.id" onblur="odakId=null" onchange="kaydet(\'' + u.id + '\')"></td>' +
+          '<td><input type="number" step="any" inputmode="decimal" id="i_' + u.id + '_kg" class="' + (Number(kaynak.kg) > 0 ? vs : "") + '" value="' + fmt(kaynak.kg) + '" onfocus="odakId=this.id" onblur="odakId=null" onchange="kaydet(\'' + u.id + '\')"></td>' +
+          '<td><input type="number" step="any" inputmode="decimal" id="i_' + u.id + '_adet" class="' + (Number(kaynak.adet) > 0 ? vs : "") + '" value="' + fmt(kaynak.adet) + '" onfocus="odakId=this.id" onblur="odakId=null" onchange="kaydet(\'' + u.id + '\')"></td>' +
+          '</tr>';
+      }
+    });
+    gridHtml += '</tbody></table>';
+  }
+
+  gridHtml += '</div>';
+  kont.innerHTML = gridHtml;
 }
 
 async function kaydet(id) {
