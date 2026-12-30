@@ -459,9 +459,29 @@ function tabloResmiOlustur() {
   const trler = Array.from(kagit.querySelectorAll(".pdf-tablo tbody tr"));
   const ozetler = Array.from(kagit.querySelectorAll(".pdf-ozet span")).map(s => s.innerText);
 
-  const w = 900;
-  const satirYukseklik = 44;
-  const h = 230 + (trler.length * satirYukseklik) + 90;
+  const olcumCanvas = document.createElement("canvas");
+  const oCtx = olcumCanvas.getContext("2d");
+
+  oCtx.font = "bold 18px sans-serif";
+  let maxAdGenislik = oCtx.measureText("ÜRÜN ADI").width;
+  trler.forEach(tr => {
+    if (!tr.classList.contains("pdf-kat-row")) {
+      const adTxt = tr.querySelector("td")?.innerText || "";
+      const gen = oCtx.measureText(adTxt).width;
+      if (gen > maxAdGenislik) maxAdGenislik = gen;
+    }
+  });
+
+  oCtx.font = "bold 20px sans-serif";
+  const ozetMinGen = oCtx.measureText((ozetler[0] || "") + "    " + (ozetler[1] || "")).width + 70;
+  oCtx.font = "bold 24px sans-serif";
+  const baslikMinGen = oCtx.measureText(baslik).width + 260;
+
+  const sutunBosluk = 260;
+  const w = Math.max(460, Math.min(820, Math.ceil(maxAdGenislik + sutunBosluk), Math.ceil(ozetMinGen), Math.ceil(baslikMinGen)));
+
+  const satirYukseklik = 42;
+  const h = 225 + (trler.length * satirYukseklik) + 80;
   const canvas = document.createElement("canvas");
   canvas.width = w;
   canvas.height = h;
@@ -471,77 +491,81 @@ function tabloResmiOlustur() {
   ctx.fillRect(0, 0, w, h);
 
   ctx.fillStyle = "#0f172a";
-  ctx.font = "bold 30px sans-serif";
-  ctx.fillText(baslik, 40, 65);
+  ctx.font = "bold 23px sans-serif";
+  ctx.fillText(baslik, 30, 58);
 
-  ctx.font = "bold 18px sans-serif";
+  ctx.font = "bold 15px sans-serif";
   ctx.fillStyle = "#475569";
   ctx.textAlign = "right";
-  bilgiSatirlari.forEach((b, i) => ctx.fillText(b, w - 40, 50 + (i * 26)));
+  bilgiSatirlari.forEach((b, i) => ctx.fillText(b, w - 30, 45 + (i * 22)));
   ctx.textAlign = "left";
 
   const isFire = sonDosyaOnEk.includes("Fire");
   ctx.strokeStyle = isFire ? "#dc2626" : "#0284c7";
   ctx.lineWidth = 4;
   ctx.beginPath();
-  ctx.moveTo(40, 110);
-  ctx.lineTo(w - 40, 110);
+  ctx.moveTo(30, 102);
+  ctx.lineTo(w - 30, 102);
   ctx.stroke();
 
+  const xAdet = w - 40;
+  const xKg = w - 115;
+  const xKasa = w - 190;
+
   ctx.fillStyle = "#f1f5f9";
-  ctx.fillRect(40, 125, w - 80, 44);
+  ctx.fillRect(30, 116, w - 60, 40);
   ctx.fillStyle = "#0f172a";
-  ctx.font = "bold 18px sans-serif";
-  ctx.fillText("ÜRÜN ADI", 55, 154);
+  ctx.font = "bold 16px sans-serif";
+  ctx.fillText("ÜRÜN ADI", 42, 142);
   ctx.textAlign = "right";
-  ctx.fillText("KASA", w - 260, 154);
-  ctx.fillText("KG", w - 155, 154);
-  ctx.fillText("ADET", w - 55, 154);
+  ctx.fillText("KASA", xKasa, 142);
+  ctx.fillText("KG", xKg, 142);
+  ctx.fillText("ADET", xAdet, 142);
   ctx.textAlign = "left";
 
-  let y = 175;
+  let y = 162;
   trler.forEach(tr => {
     if (tr.classList.contains("pdf-kat-row")) {
       ctx.fillStyle = isFire ? "#fee2e2" : "#e0f2fe";
-      ctx.fillRect(40, y, w - 80, 38);
+      ctx.fillRect(30, y, w - 60, 36);
       ctx.fillStyle = isFire ? "#991b1b" : "#0369a1";
-      ctx.font = "bold 17px sans-serif";
-      ctx.fillText(tr.innerText.trim(), 55, y + 25);
-      y += 42;
+      ctx.font = "bold 15px sans-serif";
+      ctx.fillText(tr.innerText.trim(), 42, y + 24);
+      y += 40;
     } else {
       const tdler = tr.querySelectorAll("td");
       ctx.fillStyle = "#1e293b";
-      ctx.font = "bold 18px sans-serif";
-      ctx.fillText(tdler[0]?.innerText || "", 55, y + 27);
-      ctx.font = "18px sans-serif";
+      ctx.font = "bold 17px sans-serif";
+      ctx.fillText(tdler[0]?.innerText || "", 42, y + 26);
+      ctx.font = "17px sans-serif";
       ctx.textAlign = "right";
-      ctx.fillText(tdler[1]?.innerText || "-", w - 260, y + 27);
-      ctx.fillText(tdler[2]?.innerText || "-", w - 155, y + 27);
-      ctx.fillText(tdler[3]?.innerText || "-", w - 55, y + 27);
+      ctx.fillText(tdler[1]?.innerText || "-", xKasa, y + 26);
+      ctx.fillText(tdler[2]?.innerText || "-", xKg, y + 26);
+      ctx.fillText(tdler[3]?.innerText || "-", xAdet, y + 26);
       ctx.textAlign = "left";
       ctx.strokeStyle = "#e2e8f0";
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.moveTo(40, y + 40);
-      ctx.lineTo(w - 40, y + 40);
+      ctx.moveTo(30, y + 38);
+      ctx.lineTo(w - 30, y + 38);
       ctx.stroke();
       y += satirYukseklik;
     }
   });
 
-  y += 15;
+  y += 12;
   ctx.strokeStyle = "#0f172a";
   ctx.lineWidth = 3;
   ctx.beginPath();
-  ctx.moveTo(40, y);
-  ctx.lineTo(w - 40, y);
+  ctx.moveTo(30, y);
+  ctx.lineTo(w - 30, y);
   ctx.stroke();
 
   ctx.fillStyle = "#0f172a";
-  ctx.font = "bold 20px sans-serif";
-  ctx.fillText(ozetler[0] || "", 40, y + 36);
+  ctx.font = "bold 17px sans-serif";
+  ctx.fillText(ozetler[0] || "", 30, y + 32);
   ctx.textAlign = "right";
-  ctx.fillText(ozetler[1] || "", w - 40, y + 36);
+  ctx.fillText(ozetler[1] || "", w - 30, y + 32);
   ctx.textAlign = "left";
 
   return new Promise(resolve => canvas.toBlob(resolve, "image/png"));
@@ -554,27 +578,17 @@ async function resimPaylas() {
   try {
     const blob = await tabloResmiOlustur();
     const dosyaAdi = sonDosyaOnEk + "_" + Date.now() + ".png";
-
     const base64Data = await new Promise((resolve) => {
       const reader = new FileReader();
       reader.onloadend = () => resolve(reader.result.split(",")[1]);
       reader.readAsDataURL(blob);
     });
-
     if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem && window.Capacitor.Plugins.Share) {
       const { Filesystem, Share } = window.Capacitor.Plugins;
-      const kayit = await Filesystem.writeFile({
-        path: dosyaAdi,
-        data: base64Data,
-        directory: "CACHE"
-      });
-      await Share.share({
-        title: sonDosyaOnEk,
-        files: [kayit.uri]
-      });
+      const kayit = await Filesystem.writeFile({ path: dosyaAdi, data: base64Data, directory: "CACHE" });
+      await Share.share({ title: sonDosyaOnEk, files: [kayit.uri] });
       return;
     }
-
     const file = new File([blob], dosyaAdi, { type: "image/png" });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       await navigator.share({ files: [file], title: sonDosyaOnEk });
@@ -586,30 +600,40 @@ async function resimPaylas() {
       toastGoster("✓ Resim İndirildi");
     }
   } catch (e) {
-    if (e.name !== "AbortError") {
-      if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share) {
-        await window.Capacitor.Plugins.Share.share({ title: sonDosyaOnEk, text: sonPaylasimMetni });
-      } else {
-        alert("Paylaşım hatası: " + e.message);
-      }
-    }
+    if (e.name !== "AbortError") alert("Paylaşım hatası: " + e.message);
   } finally {
     btn.innerText = eskiYazi;
   }
 }
 
 async function pdfYazdir() {
-  if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share) {
-    try {
-      await window.Capacitor.Plugins.Share.share({
+  const btn = document.getElementById("yazdirBtn");
+  const eskiYazi = btn.innerText;
+  btn.innerText = "⏳ Hazırlanıyor...";
+  try {
+    const blob = await tabloResmiOlustur();
+    const dosyaAdi = sonDosyaOnEk + "_Yazdir_" + Date.now() + ".png";
+    const base64Data = await new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onloadend = () => resolve(reader.result.split(",")[1]);
+      reader.readAsDataURL(blob);
+    });
+    if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem && window.Capacitor.Plugins.Share) {
+      const { Filesystem, Share } = window.Capacitor.Plugins;
+      const kayit = await Filesystem.writeFile({ path: dosyaAdi, data: base64Data, directory: "CACHE" });
+      await Share.share({
         title: sonDosyaOnEk,
-        text: sonPaylasimMetni,
-        dialogTitle: "Listeyi Paylaş veya Yazdır"
+        files: [kayit.uri],
+        dialogTitle: "Yazdır veya PDF/Resim Olarak Gönder"
       });
       return;
-    } catch (e) {}
+    }
+    window.print();
+  } catch (e) {
+    if (e.name !== "AbortError") window.print();
+  } finally {
+    btn.innerText = eskiYazi;
   }
-  window.print();
 }
 
 async function listeyiSifirla() {
