@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Tumbul Stok & Fire</title>
-<script src="https://cdnjs.cloudflare.com"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   body { background: #0f172a; color: #f8fafc; padding-bottom: 75px; }
@@ -113,6 +112,14 @@
   .paylas-btn { flex: 2; background: #22c55e; color: #052e16; border: none; padding: 12px 8px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
   .yazdir-btn { flex: 1.5; background: #0284c7; color: #ffffff; border: none; padding: 12px 8px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
   .sifirla-btn { flex: 1; background: #334155; color: #f8fafc; border: none; padding: 12px 6px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  @media print {
+    body * { visibility: hidden !important; }
+    #pdfModal, #pdfModal * { visibility: visible !important; }
+    #pdfModal { position: static !important; background: #ffffff !important; display: block !important; }
+    .modal-ust, .modal-alt { display: none !important; }
+    .modal-govde { overflow: visible !important; padding: 0 !important; }
+    #pdfKagit { box-shadow: none !important; max-width: 100% !important; margin: 0 !important; }
+  }
 </style>
 </head>
 <body>
@@ -454,19 +461,113 @@ function pdfOnizleAc(arsivKey) {
 
 function pdfModalKapat() { document.getElementById("pdfModal").style.display = "none"; }
 
+function tabloResmiOlustur() {
+  const kagit = document.getElementById("pdfKagit");
+  const baslik = kagit.querySelector("h2")?.innerText || "TUMBUL DEPO STOK LİSTESİ";
+  const bilgiSatirlari = Array.from(kagit.querySelectorAll(".kagit-bilgi div")).map(d => d.innerText);
+  const trler = Array.from(kagit.querySelectorAll(".pdf-tablo tbody tr"));
+  const ozetler = Array.from(kagit.querySelectorAll(".pdf-ozet span")).map(s => s.innerText);
+
+  const w = 900;
+  const satirYukseklik = 44;
+  const h = 230 + (trler.length * satirYukseklik) + 90;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, w, h);
+
+  ctx.fillStyle = "#0f172a";
+  ctx.font = "bold 30px sans-serif";
+  ctx.fillText(baslik, 40, 65);
+
+  ctx.font = "bold 18px sans-serif";
+  ctx.fillStyle = "#475569";
+  ctx.textAlign = "right";
+  bilgiSatirlari.forEach((b, i) => ctx.fillText(b, w - 40, 50 + (i * 26)));
+  ctx.textAlign = "left";
+
+  const isFire = sonDosyaOnEk.includes("Fire");
+  ctx.strokeStyle = isFire ? "#dc2626" : "#0284c7";
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(40, 110);
+  ctx.lineTo(w - 40, 110);
+  ctx.stroke();
+
+  ctx.fillStyle = "#f1f5f9";
+  ctx.fillRect(40, 125, w - 80, 44);
+  ctx.fillStyle = "#0f172a";
+  ctx.font = "bold 18px sans-serif";
+  ctx.fillText("ÜRÜN ADI", 55, 154);
+  ctx.textAlign = "right";
+  ctx.fillText("KASA", w - 260, 154);
+  ctx.fillText("KG", w - 155, 154);
+  ctx.fillText("ADET", w - 55, 154);
+  ctx.textAlign = "left";
+
+  let y = 175;
+  trler.forEach(tr => {
+    if (tr.classList.contains("pdf-kat-row")) {
+      ctx.fillStyle = isFire ? "#fee2e2" : "#e0f2fe";
+      ctx.fillRect(40, y, w - 80, 38);
+      ctx.fillStyle = isFire ? "#991b1b" : "#0369a1";
+      ctx.font = "bold 17px sans-serif";
+      ctx.fillText(tr.innerText.trim(), 55, y + 25);
+      y += 42;
+    } else {
+      const tdler = tr.querySelectorAll("td");
+      ctx.fillStyle = "#1e293b";
+      ctx.font = "bold 18px sans-serif";
+      ctx.fillText(tdler[0]?.innerText || "", 55, y + 27);
+      ctx.font = "18px sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillText(tdler[1]?.innerText || "-", w - 260, y + 27);
+      ctx.fillText(tdler[2]?.innerText || "-", w - 155, y + 27);
+      ctx.fillText(tdler[3]?.innerText || "-", w - 55, y + 27);
+      ctx.textAlign = "left";
+      ctx.strokeStyle = "#e2e8f0";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(40, y + 40);
+      ctx.lineTo(w - 40, y + 40);
+      ctx.stroke();
+      y += satirYukseklik;
+    }
+  });
+
+  y += 15;
+  ctx.strokeStyle = "#0f172a";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(40, y);
+  ctx.lineTo(w - 40, y);
+  ctx.stroke();
+
+  ctx.fillStyle = "#0f172a";
+  ctx.font = "bold 20px sans-serif";
+  ctx.fillText(ozetler[0] || "", 40, y + 36);
+  ctx.textAlign = "right";
+  ctx.fillText(ozetler[1] || "", w - 40, y + 36);
+  ctx.textAlign = "left";
+
+  return new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+}
+
 async function resimPaylas() {
   const btn = document.getElementById("paylasBtn");
   const eskiYazi = btn.innerText;
   btn.innerText = "⏳ Hazırlanıyor...";
   try {
-    if (typeof html2canvas === "undefined") throw new Error("Kütüphane yüklenemedi");
-    const hedef = document.getElementById("pdfKagit");
-    const canvas = await html2canvas(hedef, { scale: 2, backgroundColor: "#ffffff", useCORS: true });
-    const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+    const blob = await tabloResmiOlustur();
     const dosyaAdi = sonDosyaOnEk + "_" + Date.now() + ".png";
     const file = new File([blob], dosyaAdi, { type: "image/png" });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       await navigator.share({ files: [file], title: sonDosyaOnEk });
+    } else if (navigator.share) {
+      await navigator.share({ title: sonDosyaOnEk, text: sonPaylasimMetni });
     } else {
       const link = document.createElement("a");
       link.href = URL.createObjectURL(blob);
@@ -475,10 +576,10 @@ async function resimPaylas() {
       toastGoster("✓ Resim İndirildi");
     }
   } catch (e) {
-    if (navigator.share) {
-      await navigator.share({ title: sonDosyaOnEk, text: sonPaylasimMetni });
-    } else {
-      alert("Paylaşım desteklenmiyor: " + e.message);
+    if (e.name !== "AbortError") {
+      try {
+        await navigator.share({ title: sonDosyaOnEk, text: sonPaylasimMetni });
+      } catch (err) {}
     }
   } finally {
     btn.innerText = eskiYazi;
@@ -486,10 +587,17 @@ async function resimPaylas() {
 }
 
 function pdfYazdir() {
-  const icerik = document.getElementById("pdfKagit").innerHTML;
-  const pencere = window.open("", "_blank");
-  if (!pencere) { window.print(); return; }
-  pencere.document.write('<html><head><title>' + sonDosyaOnEk + '</title><style>body{font-family:sans-serif;padding:15px;}.kagit-baslik{border-bottom:2px solid #0284c7;padding-bottom:8px;margin-bottom:12px;display:flex;justify-content:space-between;}.pdf-tablo{width:100%;border-collapse:collapse;font-size:12px;}.pdf-tablo th,.pdf-tablo td{padding:6px;border-bottom:1px solid #ddd;text-align:left;}.pdf-tablo th.sag,.pdf-tablo td.sag{text-align:right;}.pdf-kat-row td{background:#e0f2fe;font-weight:bold;}.pdf-ozet{margin-top:12px;border-top:2px solid #000;padding-top:8px;display:flex;justify-content:space-between;font-weight:bold;}</style></head><body>' + icerik + '</body></html>');
+  window.print();
+}
+  pencere.document.write('<html><head><title>' + sonDosyaOnEk + '</title><style>body{font-family:sans-serif;padding:15px;}.kagit-baslik{border-bottom:2px solid #0284c7;padding-bottom:8px;margin-bottom:12px;display:flex;justify-content:space-between;}.pdf-tablo{width:100%;border-collapse:collapse;font-size:12px;}.pdf-tablo th,.pdf-tablo td{padding:6px;border-bottom:1px solid #ddd;text-align:left;}.pdf-tablo th.sag,.pdf-tablo td.sag{text-align:right;}.pdf-kat-row td{background:#e0f2fe;font-weight:bold;}.pdf-ozet{margin-top:12px;border-top:2px solid #000;padding-top:8px;display:flex;justify-content:space-between;font-weight:bold;}  @media print {
+    body * { visibility: hidden !important; }
+    #pdfModal, #pdfModal * { visibility: visible !important; }
+    #pdfModal { position: static !important; background: #ffffff !important; display: block !important; }
+    .modal-ust, .modal-alt { display: none !important; }
+    .modal-govde { overflow: visible !important; padding: 0 !important; }
+    #pdfKagit { box-shadow: none !important; max-width: 100% !important; margin: 0 !important; }
+  }
+</style></head><body>' + icerik + '</body></html>');
   pencere.document.close();
   pencere.focus();
   setTimeout(() => { pencere.print(); pencere.close(); }, 300);
