@@ -68,16 +68,9 @@
   .arsiv-govde.acik { display: block; }
   .arsiv-ust-butonlar { display: flex; gap: 8px; margin-bottom: 10px; }
   .arsiv-ic-pdf { flex: 1.4; background: #e11d48; color: #fff; border: none; padding: 10px 8px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
-  .arsiv-duzenle-btn { flex: 1; background: #d97706; color: #fff; border: none; padding: 10px 8px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
-  .arsiv-kaydet-btn { flex: 1.4; background: #059669; color: #fff; border: none; padding: 10px 8px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
   .arsiv-iptal-btn { flex: 1; background: #475569; color: #fff; border: none; padding: 10px 8px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
-  .arsiv-ekle-bar { display: flex; gap: 6px; margin-bottom: 10px; }
-  .arsiv-ekle-sec { flex: 1; padding: 9px; border-radius: 8px; background: #1e293b; color: #fff; border: 1px solid #475569; font-size: 12px; font-weight: 700; }
-  .arsiv-ekle-btn { background: #0284c7; color: #fff; border: none; padding: 9px 12px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
   .arsiv-satir { display: flex; justify-content: space-between; background: #1e293b; padding: 9px 11px; border-radius: 8px; margin-bottom: 6px; border-left: 3px solid #10b981; font-size: 13px; }
   .arsiv-kart.fire-arsiv .arsiv-satir { border-left-color: #ef4444; }
-  .arsiv-edit-kart { background: #1e293b; border: 1px solid #d97706; border-radius: 8px; padding: 8px 10px; margin-bottom: 7px; }
-  .arsiv-edit-ad { font-size: 13px; font-weight: 800; color: #fde047; margin-bottom: 6px; display: flex; justify-content: space-between; }
   .alt-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #1e293b; border-top: 1px solid #334155; padding: 10px 12px; display: flex; gap: 10px; z-index: 60; }
   .btn-kaydet { flex: 1; background: #059669; color: #fff; border: none; padding: 12px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
   .btn-kaydet.fire-btn { background: #b91c1c; }
@@ -188,7 +181,7 @@
 </div>
 <script>
 const FB_URL = "https://stok-takip-8bb3f-default-rtdb.firebaseio.com";
-let urunler = [], fireMap = {}, arsivData = {}, sonKaydedilenKey = null, arsivAltTab = "STOK", acikArsivKey = null, duzenlenenArsivKey = null, arsivEditTaslak = [], aktifKat = "TUMU", canliMod = false, odakId = null, sonTarihLabel = "", sonDosyaOnEk = "Tumbul_Stok", sonPaylasimMetni = "";
+let urunler = [], fireMap = {}, arsivData = {}, sonKaydedilenKey = null, arsivAltTab = "STOK", acikArsivKey = null, aktifKat = "TUMU", canliMod = false, odakId = null, sonTarihLabel = "", sonDosyaOnEk = "Tumbul_Stok", sonPaylasimMetni = "";
 document.getElementById("kisi").value = localStorage.getItem("tumbul_kisi") || "Depo";
 
 function arsivKalemleriniCoz(kayit) {
@@ -197,6 +190,7 @@ function arsivKalemleriniCoz(kayit) {
   let arr = Array.isArray(ham) ? ham : Object.values(ham);
   return arr.filter(u => u && typeof u === "object" && u.ad && (Number(u.kasa) > 0 || Number(u.kg) > 0 || Number(u.adet) > 0));
 }
+
 function norm(s) { return String(s || "").trim().toLocaleUpperCase("tr-TR"); }
 function fmt(v) { return (!v || Number(v) === 0) ? "" : String(Number(v)); }
 function ekraniGuncelle() { if (canliMod) sonKaydedilenCiz(); else if (aktifKat === "ARSIV") arsivListeCiz(); else ciz(); }
@@ -319,7 +313,7 @@ function katBarGuncelle() {
 }
 
 function katSec(kat) {
-  canliMod = false; duzenlenenArsivKey = null;
+  canliMod = false;
   document.getElementById("btnCanliStok").classList.remove("aktif"); document.getElementById("sonKayitPanel").style.display = "none";
   aktifKat = kat; katBarGuncelle();
   const bk = document.getElementById("btnKaydet"), bp = document.getElementById("btnPdf"), ub = document.getElementById("ustBaslik");
@@ -330,7 +324,7 @@ function katSec(kat) {
 }
 
 function arsivAltSec(tip) {
-  arsivAltTab = tip; acikArsivKey = null; duzenlenenArsivKey = null;
+  arsivAltTab = tip; acikArsivKey = null;
   document.getElementById("btnArsivStok").className = "arsiv-sub-btn" + (tip === "STOK" ? " aktif-stok" : "");
   document.getElementById("btnArsivFire").className = "arsiv-sub-btn" + (tip === "FIRE" ? " aktif-fire" : "");
   arsivListeCiz();
@@ -589,19 +583,6 @@ async function resimPaylas() {
 function pdfYazdir() {
   window.print();
 }
-  pencere.document.write('<html><head><title>' + sonDosyaOnEk + '</title><style>body{font-family:sans-serif;padding:15px;}.kagit-baslik{border-bottom:2px solid #0284c7;padding-bottom:8px;margin-bottom:12px;display:flex;justify-content:space-between;}.pdf-tablo{width:100%;border-collapse:collapse;font-size:12px;}.pdf-tablo th,.pdf-tablo td{padding:6px;border-bottom:1px solid #ddd;text-align:left;}.pdf-tablo th.sag,.pdf-tablo td.sag{text-align:right;}.pdf-kat-row td{background:#e0f2fe;font-weight:bold;}.pdf-ozet{margin-top:12px;border-top:2px solid #000;padding-top:8px;display:flex;justify-content:space-between;font-weight:bold;}  @media print {
-    body * { visibility: hidden !important; }
-    #pdfModal, #pdfModal * { visibility: visible !important; }
-    #pdfModal { position: static !important; background: #ffffff !important; display: block !important; }
-    .modal-ust, .modal-alt { display: none !important; }
-    .modal-govde { overflow: visible !important; padding: 0 !important; }
-    #pdfKagit { box-shadow: none !important; max-width: 100% !important; margin: 0 !important; }
-  }
-</style></head><body>' + icerik + '</body></html>');
-  pencere.document.close();
-  pencere.focus();
-  setTimeout(() => { pencere.print(); pencere.close(); }, 300);
-}
 
 async function listeyiSifirla() {
   const fireModu = (aktifKat === "FIRE");
@@ -622,12 +603,6 @@ async function listeyiSifirla() {
 cek();
 arsivVerisiGuncelle();
 setInterval(() => cek(true), 6000);
-
-if (typeof cek === "function") {
-  cek();
-  arsivVerisiGuncelle();
-  setInterval(() => cek(true), 6000);
-}
 </script>
 </body>
 </html>
