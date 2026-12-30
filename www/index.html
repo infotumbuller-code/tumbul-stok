@@ -113,17 +113,18 @@
     .modal-govde { overflow: visible !important; padding: 0 !important; }
     #pdfKagit { box-shadow: none !important; max-width: 100% !important; margin: 0 !important; }
   }
-  #liste { padding: 8px; }
-  .uc-sutun-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; align-items: start; }
-  .blok-tablo { width: 100%; border-collapse: collapse; background: #ffffff; border: 1.5px solid #000000; table-layout: fixed; }
-  .blok-tablo th { background: #111827; color: #ffffff; font-size: 9px; font-weight: 800; padding: 5px 2px; border: 1px solid #334155; text-align: center; }
-  .blok-tablo th:first-child { text-align: left; padding-left: 4px; width: 49%; }
+    #liste { padding: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .uc-sutun-grid { display: flex; flex-direction: row; gap: 8px; align-items: flex-start; width: max-content; }
+  .blok-tablo { width: auto; border-collapse: collapse; background: #ffffff; border: 1.5px solid #000000; table-layout: auto; }
+  .blok-tablo th { background: #111827; color: #ffffff; font-size: 10px; font-weight: 800; padding: 6px 4px; border: 1px solid #334155; text-align: center; white-space: nowrap; }
+  .blok-tablo th:first-child { text-align: left; padding-left: 6px; }
   .blok-tablo.fire-blok th { background: #7f1d1d; }
-  .blok-kat td { background: #cbd5e1; color: #0f172a; font-size: 9px; font-weight: 900; padding: 4px 5px; border: 1px solid #000000; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .blok-kat td { background: #cbd5e1; color: #0f172a; font-size: 10px; font-weight: 900; padding: 5px 6px; border: 1px solid #000000; text-align: left; white-space: nowrap; }
   .blok-kat.fire-kat td { background: #fecaca; color: #7f1d1d; }
-  .blok-satir td { border: 1px solid #000000; padding: 0; height: 26px; vertical-align: middle; background: #ffffff; }
-  .blok-ad { padding: 2px 3px 2px 4px !important; color: #000000; font-size: 9px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
-  .blok-satir input { width: 100%; height: 25px; border: none; background: transparent; color: #000000; font-size: 10px; font-weight: 700; text-align: center; outline: none; padding: 0 1px; }
+  .blok-satir td { border: 1px solid #000000; padding: 0; height: 28px; vertical-align: middle; background: #ffffff; }
+  .blok-ad { padding: 3px 8px 3px 6px !important; color: #000000; font-size: 10px; font-weight: 800; white-space: nowrap; cursor: pointer; }
+  .blok-satir td:not(.blok-ad) { width: 38px; min-width: 38px; }
+  .blok-satir input { width: 38px; height: 27px; border: none; background: transparent; color: #000000; font-size: 11px; font-weight: 700; text-align: center; outline: none; padding: 0; }
   .blok-satir input:focus { background: #fef08a !important; }
   .blok-satir input.var { background: #dcfce7; font-weight: 900; }
   .blok-satir input.fire-var { background: #fee2e2; font-weight: 900; }
