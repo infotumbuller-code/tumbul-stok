@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Tumbul Stok & Fire</title>
-<script src="https://cloudflare.com"></script>
+<script src="https://cdnjs.cloudflare.com"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   body { background: #0f172a; color: #f8fafc; padding-bottom: 75px; }
@@ -180,7 +180,7 @@
   </div>
 </div>
 <script>
-const FB_URL = "https://firebaseio.com";
+const FB_URL = "https://stok-takip-8bb3f-default-rtdb.firebaseio.com";
 let urunler = [], fireMap = {}, arsivData = {}, sonKaydedilenKey = null, arsivAltTab = "STOK", acikArsivKey = null, duzenlenenArsivKey = null, arsivEditTaslak = [], aktifKat = "TUMU", canliMod = false, odakId = null, sonTarihLabel = "", sonDosyaOnEk = "Tumbul_Stok", sonPaylasimMetni = "";
 document.getElementById("kisi").value = localStorage.getItem("tumbul_kisi") || "Depo";
 
