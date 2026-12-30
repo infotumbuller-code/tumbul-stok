@@ -459,113 +459,196 @@ function tabloResmiOlustur() {
   const trler = Array.from(kagit.querySelectorAll(".pdf-tablo tbody tr"));
   const ozetler = Array.from(kagit.querySelectorAll(".pdf-ozet span")).map(s => s.innerText);
 
-  const olcumCanvas = document.createElement("canvas");
-  const oCtx = olcumCanvas.getContext("2d");
+  // Sadece dolu (kasa, kg veya adet > 0) satirlari ve bos kalmayan kategorileri suz
+  const isFire = sonDosyaOnEk.includes("Fire");
+  const doluSatirlar = [];
+  let bekleyenKat = null;
 
-  oCtx.font = "bold 18px sans-serif";
-  let maxAdGenislik = oCtx.measureText("ÜRÜN ADI").width;
   trler.forEach(tr => {
-    if (!tr.classList.contains("pdf-kat-row")) {
-      const adTxt = tr.querySelector("td")?.innerText || "";
-      const gen = oCtx.measureText(adTxt).width;
-      if (gen > maxAdGenislik) maxAdGenislik = gen;
+    if (tr.classList.contains("pdf-kat-row")) {
+      bekleyenKat = tr.innerText.trim();
+    } else {
+      const tdler = tr.querySelectorAll("td");
+      const ad = (tdler[0]?.innerText || "").trim();
+      const kasaTxt = (tdler[1]?.innerText || "").trim();
+      const kgTxt = (tdler[2]?.innerText || "").trim();
+      const adetTxt = (tdler[3]?.innerText || "").trim();
+
+      const kasaVar = kasaTxt && kasaTxt !== "-" && Number(kasaTxt) > 0;
+      const kgVar = kgTxt && kgTxt !== "-" && Number(kgTxt) > 0;
+      const adetVar = adetTxt && adetTxt !== "-" && Number(adetTxt) > 0;
+
+      if (kasaVar || kgVar || adetVar) {
+        if (bekleyenKat) {
+          doluSatirlar.push({ tip: "KAT", ad: bekleyenKat });
+          bekleyenKat = null;
+        }
+        doluSatirlar.push({
+          tip: "ITEM",
+          ad: ad,
+          kasa: kasaVar ? kasaTxt : "",
+          kg: kgVar ? kgTxt : "",
+          adet: adetVar ? adetTxt : ""
+        });
+      }
     }
   });
 
-  oCtx.font = "bold 20px sans-serif";
-  const ozetMinGen = oCtx.measureText((ozetler[0] || "") + "    " + (ozetler[1] || "")).width + 70;
-  oCtx.font = "bold 24px sans-serif";
-  const baslikMinGen = oCtx.measureText(baslik).width + 260;
+  // Dikey A4 orantili (794 px genislik, gerekirse cok uzun listelerde 2 dikey blok)
+  const sutunSayisi = doluSatirlar.length > 34 ? 2 : 1;
+  const blokBoyutu = Math.max(1, Math.ceil(doluSatirlar.length / sutunSayisi));
+  const bloklar = [];
+  for (let i = 0; i < sutunSayisi; i++) {
+    bloklar.push(doluSatirlar.slice(i * blokBoyutu, (i + 1) * blokBoyutu));
+  }
 
-  const sutunBosluk = 260;
-  const w = Math.max(460, Math.min(820, Math.ceil(maxAdGenislik + sutunBosluk), Math.ceil(ozetMinGen), Math.ceil(baslikMinGen)));
+  const kenar = 28;
+  const blokAra = 16;
+  const w = sutunSayisi === 2 ? 960 : 794;
+  const blokW = Math.floor((w - (kenar * 2) - ((sutunSayisi - 1) * blokAra)) / sutunSayisi);
 
-  const satirYukseklik = 42;
-  const h = 225 + (trler.length * satirYukseklik) + 80;
+  const maxSatir = Math.max(...bloklar.map(b => b.length), 1);
+  const ustH = 92;
+  const thH = 34;
+  const satirH = 32;
+  const altH = 56;
+  const h = Math.max(420, ustH + thH + (maxSatir * satirH) + altH);
+
   const canvas = document.createElement("canvas");
   canvas.width = w;
   canvas.height = h;
   const ctx = canvas.getContext("2d");
 
+  // Beyaz A4 Dikey Zemin
   ctx.fillStyle = "#ffffff";
   ctx.fillRect(0, 0, w, h);
 
+  // Ust Baslik ve Tarih
   ctx.fillStyle = "#0f172a";
-  ctx.font = "bold 23px sans-serif";
-  ctx.fillText(baslik, 30, 58);
+  ctx.font = "bold 24px sans-serif";
+  ctx.fillText(baslik, kenar, 42);
 
-  ctx.font = "bold 15px sans-serif";
-  ctx.fillStyle = "#475569";
+  ctx.font = "bold 14px sans-serif";
+  ctx.fillStyle = "#334155";
   ctx.textAlign = "right";
-  bilgiSatirlari.forEach((b, i) => ctx.fillText(b, w - 30, 45 + (i * 22)));
+  bilgiSatirlari.forEach((b, i) => ctx.fillText(b, w - kenar, 30 + (i * 20)));
   ctx.textAlign = "left";
 
-  const isFire = sonDosyaOnEk.includes("Fire");
   ctx.strokeStyle = isFire ? "#dc2626" : "#0284c7";
   ctx.lineWidth = 4;
   ctx.beginPath();
-  ctx.moveTo(30, 102);
-  ctx.lineTo(w - 30, 102);
+  ctx.moveTo(kenar, 74);
+  ctx.lineTo(w - kenar, 74);
   ctx.stroke();
 
-  const xAdet = w - 40;
-  const xKg = w - 115;
-  const xKasa = w - 190;
+  const valW = sutunSayisi === 2 ? 54 : 74;
+  const adW = blokW - (valW * 3);
 
-  ctx.fillStyle = "#f1f5f9";
-  ctx.fillRect(30, 116, w - 60, 40);
-  ctx.fillStyle = "#0f172a";
-  ctx.font = "bold 16px sans-serif";
-  ctx.fillText("ÜRÜN ADI", 42, 142);
-  ctx.textAlign = "right";
-  ctx.fillText("KASA", xKasa, 142);
-  ctx.fillText("KG", xKg, 142);
-  ctx.fillText("ADET", xAdet, 142);
-  ctx.textAlign = "left";
+  bloklar.forEach((blok, bIdx) => {
+    const bx = kenar + bIdx * (blokW + blokAra);
+    const by = ustH;
 
-  let y = 162;
-  trler.forEach(tr => {
-    if (tr.classList.contains("pdf-kat-row")) {
-      ctx.fillStyle = isFire ? "#fee2e2" : "#e0f2fe";
-      ctx.fillRect(30, y, w - 60, 36);
-      ctx.fillStyle = isFire ? "#991b1b" : "#0369a1";
-      ctx.font = "bold 15px sans-serif";
-      ctx.fillText(tr.innerText.trim(), 42, y + 24);
-      y += 40;
-    } else {
-      const tdler = tr.querySelectorAll("td");
-      ctx.fillStyle = "#1e293b";
-      ctx.font = "bold 17px sans-serif";
-      ctx.fillText(tdler[0]?.innerText || "", 42, y + 26);
-      ctx.font = "17px sans-serif";
-      ctx.textAlign = "right";
-      ctx.fillText(tdler[1]?.innerText || "-", xKasa, y + 26);
-      ctx.fillText(tdler[2]?.innerText || "-", xKg, y + 26);
-      ctx.fillText(tdler[3]?.innerText || "-", xAdet, y + 26);
-      ctx.textAlign = "left";
-      ctx.strokeStyle = "#e2e8f0";
-      ctx.lineWidth = 1;
+    const x0 = bx;
+    const x1 = bx + adW;
+    const x2 = x1 + valW;
+    const x3 = x2 + valW;
+    const x4 = bx + blokW;
+
+    // Siyah / Koyu Kirmizi Baslik Seridi (CINSI | KASA | KG | ADET)
+    ctx.fillStyle = isFire ? "#7f1d1d" : "#111827";
+    ctx.fillRect(bx, by, blokW, thH);
+    ctx.strokeStyle = "#000000";
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(bx, by, blokW, thH);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 13px sans-serif";
+    ctx.fillText("CİNSİ", x0 + 8, by + 22);
+    ctx.textAlign = "center";
+    ctx.fillText("KASA", x1 + valW / 2, by + 22);
+    ctx.fillText("KG", x2 + valW / 2, by + 22);
+    ctx.fillText("ADET", x3 + valW / 2, by + 22);
+    ctx.textAlign = "left";
+
+    [x1, x2, x3].forEach(vx => {
       ctx.beginPath();
-      ctx.moveTo(30, y + 38);
-      ctx.lineTo(w - 30, y + 38);
+      ctx.moveTo(vx, by);
+      ctx.lineTo(vx, by + thH);
       ctx.stroke();
-      y += satirYukseklik;
-    }
+    });
+
+    let cy = by + thH;
+    blok.forEach(satir => {
+      if (satir.tip === "KAT") {
+        ctx.fillStyle = isFire ? "#fecaca" : "#cbd5e1";
+        ctx.fillRect(bx, cy, blokW, satirH);
+        ctx.strokeStyle = "#000000";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(bx, cy, blokW, satirH);
+
+        ctx.fillStyle = isFire ? "#7f1d1d" : "#0f172a";
+        ctx.font = "bold 13px sans-serif";
+        ctx.fillText(satir.ad, bx + 8, cy + 21);
+      } else {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(bx, cy, blokW, satirH);
+
+        // Dolu hucreleri acik yesil / acik kirmizi vurgula
+        const doluBg = isFire ? "#fee2e2" : "#dcfce7";
+        if (satir.kasa) {
+          ctx.fillStyle = doluBg;
+          ctx.fillRect(x1 + 1, cy + 1, valW - 2, satirH - 2);
+        }
+        if (satir.kg) {
+          ctx.fillStyle = doluBg;
+          ctx.fillRect(x2 + 1, cy + 1, valW - 2, satirH - 2);
+        }
+        if (satir.adet) {
+          ctx.fillStyle = doluBg;
+          ctx.fillRect(x3 + 1, cy + 1, valW - 2, satirH - 2);
+        }
+
+        ctx.strokeStyle = "#000000";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(bx, cy, blokW, satirH);
+
+        [x1, x2, x3].forEach(vx => {
+          ctx.beginPath();
+          ctx.moveTo(vx, cy);
+          ctx.lineTo(vx, cy + satirH);
+          ctx.stroke();
+        });
+
+        ctx.fillStyle = "#000000";
+        ctx.font = "bold 13px sans-serif";
+        const maxKarakter = sutunSayisi === 2 ? 25 : 44;
+        const gosterAd = satir.ad.length > maxKarakter ? satir.ad.slice(0, maxKarakter - 1) + "." : satir.ad;
+        ctx.fillText(gosterAd, x0 + 8, cy + 21);
+
+        ctx.textAlign = "center";
+        if (satir.kasa) ctx.fillText(satir.kasa, x1 + valW / 2, cy + 21);
+        if (satir.kg) ctx.fillText(satir.kg, x2 + valW / 2, cy + 21);
+        if (satir.adet) ctx.fillText(satir.adet, x3 + valW / 2, cy + 21);
+        ctx.textAlign = "left";
+      }
+      cy += satirH;
+    });
   });
 
-  y += 12;
+  // Alt Toplam Ozet Seridi
+  const ozetY = h - 22;
   ctx.strokeStyle = "#0f172a";
-  ctx.lineWidth = 3;
+  ctx.lineWidth = 2.5;
   ctx.beginPath();
-  ctx.moveTo(30, y);
-  ctx.lineTo(w - 30, y);
+  ctx.moveTo(kenar, ozetY - 22);
+  ctx.lineTo(w - kenar, ozetY - 22);
   ctx.stroke();
 
   ctx.fillStyle = "#0f172a";
-  ctx.font = "bold 17px sans-serif";
-  ctx.fillText(ozetler[0] || "", 30, y + 32);
+  ctx.font = "bold 15px sans-serif";
+  ctx.fillText(ozetler[0] || "", kenar, ozetY);
   ctx.textAlign = "right";
-  ctx.fillText(ozetler[1] || "", w - 30, y + 32);
+  ctx.fillText(ozetler[1] || "", w - kenar, ozetY);
   ctx.textAlign = "left";
 
   return new Promise(resolve => canvas.toBlob(resolve, "image/png"));
