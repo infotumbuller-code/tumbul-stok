@@ -29,23 +29,7 @@
   .kat-btn.arsiv-tab.aktif { background: #7c3aed; color: #fff; }
   .alt-bilgi { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 12px; color: #94a3b8; }
   .dolu-label { display: flex; align-items: center; gap: 6px; cursor: pointer; color: #e2e8f0; font-weight: 600; }
-  #liste, #arsivPanel, #sonKayitPanel { padding: 10px 12px; }
-  .alt-baslik { font-size: 12px; font-weight: 800; color: #38bdf8; text-transform: uppercase; margin: 14px 0 6px 2px; }
-  .alt-baslik.fire-baslik { color: #f87171; }
-  .kart { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
-  .kart.dolu { border-color: #0284c7; background: #17253b; }
-  .kart.fire-dolu { border-color: #dc2626; background: #2a1215; }
-  .urun-ust { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; }
-  .urun-ad { font-size: 14px; font-weight: 700; color: #f1f5f9; flex: 1; }
-  .urun-ust-sag { display: flex; align-items: center; gap: 6px; }
-  .urun-meta { font-size: 11px; color: #34d399; font-weight: 700; white-space: nowrap; }
-  .sil-mini-btn { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); border-radius: 6px; padding: 3px 7px; font-size: 12px; cursor: pointer; }
-  .kutular { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .kutu { display: flex; flex-direction: column; }
-  .kutu label { font-size: 10px; font-weight: 700; color: #94a3b8; margin-bottom: 3px; text-align: center; }
-  .kutu input { width: 100%; padding: 8px 4px; border-radius: 7px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 15px; font-weight: 700; text-align: center; outline: none; }
-  .kutu input.var { border-color: #10b981; color: #34d399; }
-  .kutu input.fire-var { border-color: #ef4444; color: #fca5a5; }
+  #arsivPanel, #sonKayitPanel { padding: 10px 12px; }
   .son-kayit-ozet { background: #064e3b; border: 1px solid #10b981; border-radius: 10px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
   .son-kayit-ozet-bilgi { display: flex; flex-direction: column; gap: 3px; }
   .son-kayit-baslik { font-size: 14px; font-weight: 800; color: #ecfdf5; }
@@ -66,24 +50,35 @@
   .arsiv-ok { font-size: 13px; font-weight: 800; color: #38bdf8; }
   .arsiv-govde { display: none; padding: 10px 12px; border-top: 1px solid #334155; background: #0f172a; }
   .arsiv-govde.acik { display: block; }
-  .arsiv-ust-butonlar { display: flex; gap: 8px; margin-bottom: 10px; }
-  .arsiv-ic-pdf { flex: 1.4; background: #e11d48; color: #fff; border: none; padding: 10px 8px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
-  .arsiv-iptal-btn { flex: 1; background: #475569; color: #fff; border: none; padding: 10px 8px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .arsiv-ust-butonlar { display: flex; gap: 6px; margin-bottom: 10px; }
+  .arsiv-ic-pdf { flex: 1.3; background: #e11d48; color: #fff; border: none; padding: 10px 6px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
+  .arsiv-duzenle-btn { flex: 1.2; background: #d97706; color: #fff; border: none; padding: 10px 6px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
+  .arsiv-iptal-btn { flex: 0.9; background: #991b1b; color: #fff; border: none; padding: 10px 6px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer; }
   .arsiv-satir { display: flex; justify-content: space-between; background: #1e293b; padding: 9px 11px; border-radius: 8px; margin-bottom: 6px; border-left: 3px solid #10b981; font-size: 13px; }
   .arsiv-kart.fire-arsiv .arsiv-satir { border-left-color: #ef4444; }
   .alt-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #1e293b; border-top: 1px solid #334155; padding: 10px 12px; display: flex; gap: 10px; z-index: 60; }
   .btn-kaydet { flex: 1; background: #059669; color: #fff; border: none; padding: 12px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
   .btn-kaydet.fire-btn { background: #b91c1c; }
   .btn-pdf { flex: 1; background: #e11d48; color: #fff; border: none; padding: 12px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
-  #toast { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: #10b981; color: #022c22; font-weight: 800; font-size: 13px; padding: 8px 18px; border-radius: 99px; display: none; z-index: 99; }
-  #urunEkleModal { display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.9); z-index: 110; align-items: center; justify-content: center; padding: 16px; }
-  .ekle-kutu { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 18px; width: 100%; max-width: 400px; }
-  .ekle-kutu h3 { font-size: 16px; color: #38bdf8; margin-bottom: 12px; }
+  #toast { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: #10b981; color: #022c22; font-weight: 800; font-size: 13px; padding: 8px 18px; border-radius: 99px; display: none; z-index: 150; }
+  #urunEkleModal, #arsivDuzenleModal { display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.92); z-index: 110; align-items: center; justify-content: center; padding: 14px; }
+  .ekle-kutu { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 16px; width: 100%; max-width: 480px; max-height: 88vh; display: flex; flex-direction: column; }
+  .ekle-kutu h3 { font-size: 16px; color: #38bdf8; margin-bottom: 10px; }
   .ekle-label { display: block; font-size: 12px; font-weight: 700; color: #cbd5e1; margin: 10px 0 4px 0; }
   .ekle-input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 14px; font-weight: 700; outline: none; }
-  .ekle-butonlar { display: flex; gap: 8px; margin-top: 16px; }
+  .ekle-butonlar { display: flex; gap: 8px; margin-top: 14px; }
   .ekle-onay { flex: 1; background: #16a34a; color: #fff; border: none; padding: 11px; border-radius: 8px; font-size: 14px; font-weight: 800; cursor: pointer; }
   .ekle-iptal { background: #475569; color: #fff; border: none; padding: 11px 14px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .duzenle-liste { overflow-y: auto; flex: 1; margin: 8px 0; padding-right: 4px; }
+  .duzenle-satir { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 8px 10px; margin-bottom: 7px; }
+  .duzenle-satir-ust { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 12px; font-weight: 800; color: #f8fafc; }
+  .duzenle-kutular { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .duzenle-kutu { display: flex; flex-direction: column; }
+  .duzenle-kutu label { font-size: 9px; color: #94a3b8; text-align: center; margin-bottom: 2px; font-weight: 700; }
+  .duzenle-kutu input { width: 100%; padding: 6px; border-radius: 6px; border: 1px solid #475569; background: #1e293b; color: #34d399; font-size: 13px; font-weight: 800; text-align: center; outline: none; }
+  .duzenle-ekle-bar { display: flex; gap: 6px; margin-bottom: 8px; }
+  .duzenle-ekle-bar select { flex: 1; padding: 8px; border-radius: 7px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 12px; font-weight: 700; }
+  .duzenle-ekle-bar button { background: #0284c7; color: #fff; border: none; padding: 8px 12px; border-radius: 7px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
   #pdfModal { display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.94); z-index: 100; flex-direction: column; }
   .modal-ust { background: #1e293b; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; }
   .modal-baslik { font-size: 15px; font-weight: 800; color: #f8fafc; }
@@ -104,7 +99,6 @@
   .modal-alt { background: #1e293b; padding: 10px 12px; border-top: 1px solid #334155; display: flex; gap: 6px; }
   .paylas-btn { flex: 2; background: #22c55e; color: #052e16; border: none; padding: 12px 8px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
   .yazdir-btn { flex: 1.5; background: #0284c7; color: #ffffff; border: none; padding: 12px 8px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
-  .sifirla-btn { flex: 1; background: #334155; color: #f8fafc; border: none; padding: 12px 6px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
   @media print {
     body * { visibility: hidden !important; }
     #pdfModal, #pdfModal * { visibility: visible !important; }
@@ -113,7 +107,7 @@
     .modal-govde { overflow: visible !important; padding: 0 !important; }
     #pdfKagit { box-shadow: none !important; max-width: 100% !important; margin: 0 !important; }
   }
-    #liste { padding: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  #liste { padding: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .uc-sutun-grid { display: flex; flex-direction: row; gap: 8px; align-items: flex-start; width: max-content; }
   .blok-tablo { width: auto; border-collapse: collapse; background: #ffffff; border: 1.5px solid #000000; table-layout: auto; }
   .blok-tablo th { background: #111827; color: #ffffff; font-size: 10px; font-weight: 800; padding: 6px 4px; border: 1px solid #334155; text-align: center; white-space: nowrap; }
@@ -129,6 +123,10 @@
   .blok-satir input.var { background: #dcfce7; font-weight: 900; }
   .blok-satir input.fire-var { background: #fee2e2; font-weight: 900; }
 </style>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Tumbul Stok">
+  <link rel="apple-touch-icon" href="icon.png">
 </head>
 <body>
 <div class="ust">
@@ -180,6 +178,20 @@
     </div>
   </div>
 </div>
+<div id="arsivDuzenleModal">
+  <div class="ekle-kutu">
+    <h3 id="duzenleBaslik">✏️ Arşiv Kaydını Düzenle</h3>
+    <div class="duzenle-ekle-bar">
+      <select id="duzenleUrunSec"></select>
+      <button onclick="duzenleKalemEkle()">➕ Ekle</button>
+    </div>
+    <div class="duzenle-liste" id="duzenleListeKutusu"></div>
+    <div class="ekle-butonlar">
+      <button class="ekle-onay" onclick="arsivDuzenlemeKaydet()">💾 Değişiklikleri Kaydet</button>
+      <button class="ekle-iptal" onclick="arsivDuzenleKapat()">İptal</button>
+    </div>
+  </div>
+</div>
 <div id="pdfModal">
   <div class="modal-ust">
     <div class="modal-baslik" id="modalBaslik">📄 Liste Önizleme</div>
@@ -189,11 +201,11 @@
   <div class="modal-alt">
     <button class="paylas-btn" id="paylasBtn" onclick="resimPaylas()">📤 Resim Olarak Paylaş</button>
     <button class="yazdir-btn" id="yazdirBtn" onclick="pdfYazdir()">🖨️ Yazdır / PDF</button>
-    </div>
+  </div>
 </div>
 <script>
-const FB_URL = "https://stok-takip-8bb3f-default-rtdb.firebaseio.com";
-let urunler = [], fireMap = {}, arsivData = {}, sonKaydedilenKey = null, arsivAltTab = "STOK", acikArsivKey = null, aktifKat = "TUMU", canliMod = false, odakId = null, sonTarihLabel = "", sonDosyaOnEk = "Tumbul_Stok", sonPaylasimMetni = "";
+const FB_URL = "https://stok-takip-8bb3f-default-rtdb." + "firebaseio.com";
+let urunler = [], fireMap = {}, arsivData = {}, sonKaydedilenKey = null, arsivAltTab = "STOK", acikArsivKey = null, aktifKat = "TUMU", canliMod = false, odakId = null, sonTarihLabel = "", sonDosyaOnEk = "Tumbul_Stok", sonPaylasimMetni = "", duzenlenenArsivKey = null, duzenlenenKalemler = [];
 document.getElementById("kisi").value = localStorage.getItem("tumbul_kisi") || "Depo";
 
 function arsivKalemleriniCoz(kayit) {
@@ -214,7 +226,7 @@ async function cek(sessiz = false) {
       fetch(FB_URL + "/stok_urunler.json?t=" + Date.now()),
       fetch(FB_URL + "/stok_fire.json?t=" + Date.now())
     ]);
-    if (!rUrun.ok) throw new Error("Bağlantı hatası");
+    if (!rUrun.ok) throw new Error("Baglanti hatasi");
     const dUrun = await rUrun.json();
     const dFire = rFire.ok ? await rFire.json() : {};
     const hamListe = dUrun ? (Array.isArray(dUrun) ? dUrun : Object.values(dUrun)) : [];
@@ -262,14 +274,13 @@ function urunEkleModalKapat() { document.getElementById("urunEkleModal").style.d
 
 async function yeniUrunKaydet() {
   const kat = norm(document.getElementById("yeniUrunKat").value) || "SEBZELER";
-  const alt = kat;
   const ad = norm(document.getElementById("yeniUrunAd").value);
   if (!ad) return alert("Lütfen ürün adını yazın!");
   if (urunler.some(u => norm(u.ad) === ad)) return alert("Bu ürün listede zaten mevcut!");
   let maxId = 0, maxSira = 0;
   urunler.forEach(u => { if (Number(u.id) > maxId) maxId = Number(u.id); if (norm(u.kategori) === kat && Number(u.sira) > maxSira) maxSira = Number(u.sira); });
   const yeniId = maxId + 1;
-  await fetch(FB_URL + "/stok_urunler/" + yeniId + ".json", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: yeniId, kategori: kat, alt_baslik: alt, sira: maxSira + 1, ad: ad, kasa: 0, kg: 0, adet: 0, guncelleyen: "", guncelleme_zamani: "" }) });
+  await fetch(FB_URL + "/stok_urunler/" + yeniId + ".json", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: yeniId, kategori: kat, alt_baslik: kat, sira: maxSira + 1, ad: ad, kasa: 0, kg: 0, adet: 0, guncelleyen: "", guncelleme_zamani: "" }) });
   urunEkleModalKapat(); toastGoster("✓ " + ad + " Eklendi"); cek(true);
 }
 
@@ -362,10 +373,58 @@ function arsivListeCiz() {
         const m = []; if (Number(u.kasa) > 0) m.push(u.kasa + " Kasa"); if (Number(u.kg) > 0) m.push(u.kg + " Kg"); if (Number(u.adet) > 0) m.push(u.adet + " Adet");
         return '<div class="arsiv-satir"><span><b>' + u.ad + '</b></span><span style="color:' + (isFire ? '#fca5a5' : '#34d399') + ';font-weight:800;">' + m.join(" | ") + '</span></div>';
       }).join("");
-      govdeHtml = '<div class="arsiv-ust-butonlar"><button class="arsiv-ic-pdf" onclick="pdfOnizleAc(\'' + k + '\')">📄 Önizle / Paylaş</button><button class="arsiv-iptal-btn" style="background:#991b1b" onclick="arsivSil(\'' + k + '\')">🗑️ Sil</button></div>' + satirlar;
+      govdeHtml = '<div class="arsiv-ust-butonlar">' +
+        '<button class="arsiv-ic-pdf" onclick="pdfOnizleAc(\'' + k + '\')">📄 Önizle</button>' +
+        '<button class="arsiv-duzenle-btn" onclick="arsivDuzenleAc(\'' + k + '\')">✏️ Düzenle</button>' +
+        '<button class="arsiv-iptal-btn" onclick="arsivSil(\'' + k + '\')">🗑️ Sil</button>' +
+        '</div>' + satirlar;
     }
     return '<div class="arsiv-kart ' + (isFire ? 'fire-arsiv' : '') + '"><div class="arsiv-baslik" onclick="acikArsivKey = (acikArsivKey === \'' + k + '\' ? null : \'' + k + '\'); arsivListeCiz();"><div class="arsiv-baslik-sol"><span class="arsiv-tarih-txt">📅 ' + (item.tarih || k) + ' (' + (item.saat || "") + ')</span><span class="arsiv-alt-txt">' + (item.arsivleyen || "Depo") + ' • ' + kalemler.length + ' Kalem</span></div><span class="arsiv-ok">' + (acik ? '▲' : '▼') + '</span></div><div class="arsiv-govde ' + (acik ? 'acik' : '') + '">' + govdeHtml + '</div></div>';
   }).join("");
+}
+
+function arsivDuzenleAc(k) {
+  const item = arsivData[k];
+  if (!item) return;
+  duzenlenenArsivKey = k;
+  duzenlenenKalemler = JSON.parse(JSON.stringify(arsivKalemleriniCoz(item)));
+  document.getElementById("duzenleBaslik").innerText = "✏️ Düzenle: " + (item.tarih || k);
+  const sel = document.getElementById("duzenleUrunSec");
+  sel.innerHTML = urunler.map(u => '<option value="' + u.id + '">' + u.ad + ' (' + norm(u.kategori) + ')</option>').join("");
+  duzenleListeCiz();
+  document.getElementById("arsivDuzenleModal").style.display = "flex";
+}
+
+function arsivDuzenleKapat() { document.getElementById("arsivDuzenleModal").style.display = "none"; duzenlenenArsivKey = null; }
+
+function duzenleListeCiz() {
+  const kutu = document.getElementById("duzenleListeKutusu");
+  if (duzenlenenKalemler.length === 0) { kutu.innerHTML = '<p style="text-align:center;color:#94a3b8;padding:15px;">Listede ürün kalmadı. Üstten ekleyebilirsiniz.</p>'; return; }
+  kutu.innerHTML = duzenlenenKalemler.map((u, idx) =>
+    '<div class="duzenle-satir"><div class="duzenle-satir-ust"><span>' + u.ad + ' <small style="color:#94a3b8">(' + norm(u.kategori) + ')</small></span><button style="background:#991b1b;color:#fff;border:none;border-radius:5px;padding:2px 7px;font-size:11px;cursor:pointer;" onclick="duzenleKalemSil(' + idx + ')">✕</button></div><div class="duzenle-kutular"><div class="duzenle-kutu"><label>KASA</label><input type="number" step="any" value="' + (Number(u.kasa) || "") + '" oninput="duzenlenenKalemler[' + idx + '].kasa = Number(this.value) || 0"></div><div class="duzenle-kutu"><label>KG</label><input type="number" step="any" value="' + (Number(u.kg) || "") + '" oninput="duzenlenenKalemler[' + idx + '].kg = Number(this.value) || 0"></div><div class="duzenle-kutu"><label>ADET</label><input type="number" step="any" value="' + (Number(u.adet) || "") + '" oninput="duzenlenenKalemler[' + idx + '].adet = Number(this.value) || 0"></div></div></div>'
+  ).join("");
+}
+
+function duzenleKalemSil(idx) { duzenlenenKalemler.splice(idx, 1); duzenleListeCiz(); }
+
+function duzenleKalemEkle() {
+  const secId = Number(document.getElementById("duzenleUrunSec").value);
+  const u = urunler.find(x => Number(x.id) === secId);
+  if (!u) return;
+  if (duzenlenenKalemler.some(x => norm(x.ad) === norm(u.ad))) return alert("Bu ürün zaten bu arşiv kaydında var!");
+  duzenlenenKalemler.unshift({ id: u.id, kategori: u.kategori, alt_baslik: u.alt_baslik || "", ad: u.ad, kasa: 0, kg: 0, adet: 0 });
+  duzenleListeCiz();
+}
+
+async function arsivDuzenlemeKaydet() {
+  if (!duzenlenenArsivKey || !arsivData[duzenlenenArsivKey]) return;
+  const gecerliKalemler = duzenlenenKalemler.filter(u => Number(u.kasa) > 0 || Number(u.kg) > 0 || Number(u.adet) > 0);
+  if (gecerliKalemler.length === 0) return alert("En az 1 ürünün miktarı 0'dan büyük olmalıdır!");
+  const kisi = document.getElementById("kisi").value.trim() || "Depo";
+  const mevcut = arsivData[duzenlenenArsivKey];
+  const guncelPaket = { ...mevcut, arsivleyen: kisi + " (Düzenlendi)", kalemler: gecerliKalemler };
+  await fetch(FB_URL + "/stok_arsiv/" + duzenlenenArsivKey + ".json", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(guncelPaket) });
+  arsivDuzenleKapat(); toastGoster("✓ Arşiv Kaydı Güncellendi"); await arsivCek();
 }
 
 async function arsivSil(k) {
@@ -379,7 +438,6 @@ function ciz() {
   const fireModu = (aktifKat === "FIRE"), q = norm(document.getElementById("ara").value), sadeceDolu = document.getElementById("sadeceDolu").checked, kont = document.getElementById("liste");
   let sonAlt = "", doluSay = 0;
   const duzListe = [];
-
   urunler.forEach(u => {
     const kaynak = fireModu ? (fireMap[u.id] || { kasa: 0, kg: 0, adet: 0, guncelleyen: "", guncelleme_zamani: "" }) : u;
     const dolu = (Number(kaynak.kasa) > 0 || Number(kaynak.kg) > 0 || Number(kaynak.adet) > 0);
@@ -387,47 +445,26 @@ function ciz() {
     if (!fireModu && aktifKat !== "TUMU" && norm(u.kategori) !== aktifKat) return;
     if (q && !norm(u.ad).includes(q)) return;
     if (sadeceDolu && !dolu) return;
-
     const grp = fireModu ? (norm(u.kategori) + (u.alt_baslik && norm(u.alt_baslik) !== norm(u.kategori) ? " - " + norm(u.alt_baslik) : "")) : norm(u.alt_baslik || u.kategori);
-    if (grp && grp !== sonAlt) {
-      sonAlt = grp;
-      duzListe.push({ tip: "KAT", ad: sonAlt });
-    }
+    if (grp && grp !== sonAlt) { sonAlt = grp; duzListe.push({ tip: "KAT", ad: sonAlt }); }
     duzListe.push({ tip: "ITEM", u: u, kaynak: kaynak });
   });
-
   document.getElementById("sayac").innerText = fireModu ? (doluSay + " Fire Kalemi") : (doluSay + " Dolu Kalem");
-
-  if (duzListe.length === 0) {
-    kont.innerHTML = '<p style="text-align:center;color:#94a3b8;margin-top:30px;">Kayıt bulunamadı.</p>';
-    return;
-  }
-
-  const sutunSayisi = 3;
-  const blokBoyutu = Math.max(1, Math.ceil(duzListe.length / sutunSayisi));
-  const vs = fireModu ? "fire-var" : "var";
+  if (duzListe.length === 0) { kont.innerHTML = '<p style="text-align:center;color:#94a3b8;margin-top:30px;">Kayıt bulunamadı.</p>'; return; }
+  const sutunSayisi = 3, blokBoyutu = Math.max(1, Math.ceil(duzListe.length / sutunSayisi)), vs = fireModu ? "fire-var" : "var";
   let gridHtml = '<div class="uc-sutun-grid">';
-
   for (let b = 0; b < sutunSayisi; b++) {
     const parca = duzListe.slice(b * blokBoyutu, (b + 1) * blokBoyutu);
     gridHtml += '<table class="blok-tablo ' + (fireModu ? "fire-blok" : "") + '"><thead><tr><th>CİNSİ</th><th>KASA</th><th>KG</th><th>ADET</th></tr></thead><tbody>';
     parca.forEach(satir => {
-      if (satir.tip === "KAT") {
-        gridHtml += '<tr class="blok-kat ' + (fireModu ? "fire-kat" : "") + '"><td colspan="4">' + satir.ad + '</td></tr>';
-      } else {
-        const u = satir.u, kaynak = satir.kaynak;
-        const gad = String(u.ad).replace(/'/g, "\\'");
-        gridHtml += '<tr class="blok-satir">' +
-          '<td class="blok-ad" title="' + u.ad + '" onclick="urunSil(' + u.id + ', \'' + gad + '\')">' + u.ad + '</td>' +
-          '<td><input type="number" step="any" inputmode="decimal" id="i_' + u.id + '_kasa" class="' + (Number(kaynak.kasa) > 0 ? vs : "") + '" value="' + fmt(kaynak.kasa) + '" onfocus="odakId=this.id" onblur="odakId=null" onchange="kaydet(\'' + u.id + '\')"></td>' +
-          '<td><input type="number" step="any" inputmode="decimal" id="i_' + u.id + '_kg" class="' + (Number(kaynak.kg) > 0 ? vs : "") + '" value="' + fmt(kaynak.kg) + '" onfocus="odakId=this.id" onblur="odakId=null" onchange="kaydet(\'' + u.id + '\')"></td>' +
-          '<td><input type="number" step="any" inputmode="decimal" id="i_' + u.id + '_adet" class="' + (Number(kaynak.adet) > 0 ? vs : "") + '" value="' + fmt(kaynak.adet) + '" onfocus="odakId=this.id" onblur="odakId=null" onchange="kaydet(\'' + u.id + '\')"></td>' +
-          '</tr>';
+      if (satir.tip === "KAT") { gridHtml += '<tr class="blok-kat ' + (fireModu ? "fire-kat" : "") + '"><td colspan="4">' + satir.ad + '</td></tr>'; }
+      else {
+        const u = satir.u, kaynak = satir.kaynak, gad = String(u.ad).replace(/'/g, "\\'");
+        gridHtml += '<tr class="blok-satir"><td class="blok-ad" title="' + u.ad + '" onclick="urunSil(' + u.id + ', \'' + gad + '\')">' + u.ad + '</td><td><input type="number" step="any" inputmode="decimal" id="i_' + u.id + '_kasa" class="' + (Number(kaynak.kasa) > 0 ? vs : "") + '" value="' + fmt(kaynak.kasa) + '" onfocus="odakId=this.id" onblur="odakId=null" onchange="kaydet(\'' + u.id + '\')"></td><td><input type="number" step="any" inputmode="decimal" id="i_' + u.id + '_kg" class="' + (Number(kaynak.kg) > 0 ? vs : "") + '" value="' + fmt(kaynak.kg) + '" onfocus="odakId=this.id" onblur="odakId=null" onchange="kaydet(\'' + u.id + '\')"></td><td><input type="number" step="any" inputmode="decimal" id="i_' + u.id + '_adet" class="' + (Number(kaynak.adet) > 0 ? vs : "") + '" value="' + fmt(kaynak.adet) + '" onfocus="odakId=this.id" onblur="odakId=null" onchange="kaydet(\'' + u.id + '\')"></td></tr>';
       }
     });
     gridHtml += '</tbody></table>';
   }
-
   gridHtml += '</div>';
   kont.innerHTML = gridHtml;
 }
@@ -455,30 +492,14 @@ async function tumunuKaydetVeArsivle() {
   const saat = s.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
   const kisi = document.getElementById("kisi").value.trim() || "Depo";
   const paket = { tip: fireModu ? "FIRE" : "STOK", tarih: tLbl, saat: saat, arsivleyen: kisi, kalemler: dolular.map(u => ({ id: u.id, kategori: u.kategori, alt_baslik: u.alt_baslik || "", ad: u.ad, kasa: Number(u.kasa) || 0, kg: Number(u.kg) || 0, adet: Number(u.adet) || 0 })) };
-
   await fetch(FB_URL + "/stok_arsiv/" + tKey + ".json", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(paket) });
-
-  // Arsivledikten sonra giris ekranindaki miktarlari otomatik temizle
-  if (fireModu) {
-    await fetch(FB_URL + "/stok_fire.json", { method: "DELETE" });
-    fireMap = {};
-  } else {
+  if (fireModu) { await fetch(FB_URL + "/stok_fire.json", { method: "DELETE" }); fireMap = {}; }
+  else {
     const guncellemeler = {};
-    urunler.forEach(u => {
-      guncellemeler[u.id + "/kasa"] = 0;
-      guncellemeler[u.id + "/kg"] = 0;
-      guncellemeler[u.id + "/adet"] = 0;
-      guncellemeler[u.id + "/guncelleme_zamani"] = "";
-    });
-    await fetch(FB_URL + "/stok_urunler.json", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(guncellemeler)
-    });
+    urunler.forEach(u => { guncellemeler[u.id + "/kasa"] = 0; guncellemeler[u.id + "/kg"] = 0; guncellemeler[u.id + "/adet"] = 0; guncellemeler[u.id + "/guncelleme_zamani"] = ""; });
+    await fetch(FB_URL + "/stok_urunler.json", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(guncellemeler) });
   }
-
-  await arsivVerisiGuncelle();
-  await cek(true);
+  await arsivVerisiGuncelle(); await cek(true);
   toastGoster(fireModu ? "🔥 Fire Arşivlendi ve Ekran Temizlendi" : "✓ Arşivlendi ve Ekran Temizlendi");
 }
 
@@ -499,17 +520,12 @@ function pdfOnizleAc(arsivKey) {
     liste = isFire ? doluFireListesiGetir() : urunler.filter(u => Number(u.kasa) > 0 || Number(u.kg) > 0 || Number(u.adet) > 0);
   }
   if (liste.length === 0) return alert("Önizlenecek dolu kalem bulunamadı!");
-  sonTarihLabel = tarihStr;
-  sonDosyaOnEk = isFire ? "Tumbul_Fire" : "Tumbul_Stok";
+  sonTarihLabel = tarihStr; sonDosyaOnEk = isFire ? "Tumbul_Fire" : "Tumbul_Stok";
   let tKasa = 0, tKg = 0, tAdet = 0, sonKat = "", rows = "";
   const metinSatirlar = ["*" + baslik + "*", "Tarih: " + tarihStr, "Hazırlayan: " + kisiStr, "-------------------"];
   liste.forEach(u => {
     const kat = norm(u.kategori);
-    if (kat && kat !== sonKat) {
-      sonKat = kat;
-      rows += '<tr class="pdf-kat-row ' + (isFire ? 'fire-kat' : '') + '"><td colspan="4">' + kat + '</td></tr>';
-      metinSatirlar.push("\n[" + kat + "]");
-    }
+    if (kat && kat !== sonKat) { sonKat = kat; rows += '<tr class="pdf-kat-row ' + (isFire ? 'fire-kat' : '') + '"><td colspan="4">' + kat + '</td></tr>'; metinSatirlar.push("\n[" + kat + "]"); }
     const kasa = Number(u.kasa) || 0, kg = Number(u.kg) || 0, adet = Number(u.adet) || 0;
     tKasa += kasa; tKg += kg; tAdet += adet;
     rows += '<tr><td><b>' + u.ad + '</b></td><td class="sag">' + (kasa || "-") + '</td><td class="sag">' + (kg || "-") + '</td><td class="sag">' + (adet || "-") + '</td></tr>';
@@ -528,316 +544,133 @@ function tabloResmiOlustur() {
   const kagit = document.getElementById("pdfKagit");
   const baslik = kagit.querySelector("h2")?.innerText || "TUMBUL DEPO STOK LİSTESİ";
   const bilgiSatirlari = Array.from(kagit.querySelectorAll(".kagit-bilgi div")).map(d => d.innerText);
-  const trler = Array.from(kagit.querySelectorAll(".pdf-tablo tbody tr"));
-  const ozetler = Array.from(kagit.querySelectorAll(".pdf-ozet span")).map(s => s.innerText);
-
-  const isFire = sonDosyaOnEk.includes("Fire");
-  const doluSatirlar = [];
-  let bekleyenKat = null;
-  let doluKalemSay = 0;
-
-  trler.forEach(tr => {
-    if (tr.classList.contains("pdf-kat-row")) {
-      bekleyenKat = tr.innerText.trim();
-    } else {
-      const tdler = tr.querySelectorAll("td");
-      const ad = (tdler[0]?.innerText || "").trim();
-      const kasaTxt = (tdler[1]?.innerText || "").trim();
-      const kgTxt = (tdler[2]?.innerText || "").trim();
-      const adetTxt = (tdler[3]?.innerText || "").trim();
-
-      const kasaVar = kasaTxt && kasaTxt !== "-" && Number(kasaTxt) > 0;
-      const kgVar = kgTxt && kgTxt !== "-" && Number(kgTxt) > 0;
-      const adetVar = adetTxt && adetTxt !== "-" && Number(adetTxt) > 0;
-
-      if (kasaVar || kgVar || adetVar) {
-        if (bekleyenKat) {
-          doluSatirlar.push({ tip: "KAT", ad: bekleyenKat });
-          bekleyenKat = null;
-        }
-        doluKalemSay++;
-        doluSatirlar.push({
-          tip: "ITEM",
-          ad: ad,
-          kasa: kasaVar ? kasaTxt : "",
-          kg: kgVar ? kgTxt : "",
-          adet: adetVar ? adetTxt : ""
-        });
-      }
-    }
-  });
-
-  // Bilgisayardaki gibi 3 sutunlu bloklara bol
-  const sutunSayisi = 3;
-  const blokBoyutu = Math.max(1, Math.ceil(doluSatirlar.length / sutunSayisi));
-  const bloklar = [];
-  for (let i = 0; i < sutunSayisi; i++) {
-    bloklar.push(doluSatirlar.slice(i * blokBoyutu, (i + 1) * blokBoyutu));
-  }
-
-  // Her bir blogun genisligini o bloktaki en uzun urun ismine gore dinamik olc ve daralt
-  const olcumCanvas = document.createElement("canvas");
-  const oCtx = olcumCanvas.getContext("2d");
-  oCtx.font = "bold 12px sans-serif";
-
-  const cValW = 46;
-  const blokOlculeri = bloklar.map(blok => {
-    let maxTxtW = oCtx.measureText("CİNSİ").width;
-    blok.forEach(s => {
-      const tw = oCtx.measureText(s.ad).width;
-      if (tw > maxTxtW) maxTxtW = tw;
-    });
-    const adW = Math.max(105, Math.min(200, Math.ceil(maxTxtW + 16)));
-    return { adW: adW, blokW: adW + (cValW * 3) };
-  });
-
-  const kenarBosluk = 22;
-  const blokAra = 10;
-  const toplamBlokW = blokOlculeri.reduce((acc, b) => acc + b.blokW, 0) + ((sutunSayisi - 1) * blokAra);
-  const w = Math.max(720, (kenarBosluk * 2) + toplamBlokW);
-
-  const maxSatir = Math.max(...bloklar.map(b => b.length), 1);
-  const ustH = 82;
-  const thH = 28;
-  const satirH = 28;
-  const altH = 50;
-  const h = Math.max(380, ustH + thH + (maxSatir * satirH) + altH);
-
-  const canvas = document.createElement("canvas");
-  canvas.width = w;
-  canvas.height = h;
-  const ctx = canvas.getContext("2d");
-
-  // Beyaz Zemin
-  ctx.fillStyle = "#ffffff";
-  ctx.fillRect(0, 0, w, h);
-
-  // Ust Baslik ve Tarih Bilgisi
-  ctx.fillStyle = "#0f172a";
-  ctx.font = "bold 22px sans-serif";
-  ctx.fillText(baslik, kenarBosluk, 36);
-
-  ctx.font = "bold 12px sans-serif";
-  ctx.fillStyle = "#334155";
-  ctx.textAlign = "right";
-  bilgiSatirlari.forEach((b, i) => ctx.fillText(b, w - kenarBosluk, 26 + (i * 18)));
-  ctx.textAlign = "left";
-
-  ctx.strokeStyle = isFire ? "#dc2626" : "#0284c7";
-  ctx.lineWidth = 3.5;
-  ctx.beginPath();
-  ctx.moveTo(kenarBosluk, 64);
-  ctx.lineTo(w - kenarBosluk, 64);
-  ctx.stroke();
-
-  let bx = kenarBosluk;
-  bloklar.forEach((blok, bIdx) => {
-    const { adW, blokW } = blokOlculeri[bIdx];
-    const by = ustH;
-
-    const x0 = bx;
-    const x1 = bx + adW;
-    const x2 = x1 + cValW;
-    const x3 = x2 + cValW;
-    const x4 = bx + blokW;
-
-    // Siyah / Koyu Kirmizi Baslik Seridi (CINSI | KASA | KG | ADET)
-    ctx.fillStyle = isFire ? "#7f1d1d" : "#111827";
-    ctx.fillRect(bx, by, blokW, thH);
-    ctx.strokeStyle = "#000000";
-    ctx.lineWidth = 1.2;
-    ctx.strokeRect(bx, by, blokW, thH);
-
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "bold 11px sans-serif";
-    ctx.fillText("CİNSİ", x0 + 6, by + 18);
-    ctx.textAlign = "center";
-    ctx.fillText("KASA", x1 + cValW / 2, by + 18);
-    ctx.fillText("KG", x2 + cValW / 2, by + 18);
-    ctx.fillText("ADET", x3 + cValW / 2, by + 18);
-    ctx.textAlign = "left";
-
-    [x1, x2, x3].forEach(vx => {
-      ctx.beginPath();
-      ctx.moveTo(vx, by);
-      ctx.lineTo(vx, by + thH);
-      ctx.stroke();
-    });
-
-    let cy = by + thH;
-    blok.forEach(satir => {
-      if (satir.tip === "KAT") {
-        ctx.fillStyle = isFire ? "#fecaca" : "#cbd5e1";
-        ctx.fillRect(bx, cy, blokW, satirH);
-        ctx.strokeStyle = "#000000";
-        ctx.lineWidth = 1;
-        ctx.strokeRect(bx, cy, blokW, satirH);
-
-        ctx.fillStyle = isFire ? "#7f1d1d" : "#0f172a";
-        ctx.font = "bold 11px sans-serif";
-        ctx.fillText(satir.ad, bx + 6, cy + 18);
-      } else {
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(bx, cy, blokW, satirH);
-
-        const doluBg = isFire ? "#fee2e2" : "#dcfce7";
-        if (satir.kasa) {
-          ctx.fillStyle = doluBg;
-          ctx.fillRect(x1 + 1, cy + 1, cValW - 2, satirH - 2);
-        }
-        if (satir.kg) {
-          ctx.fillStyle = doluBg;
-          ctx.fillRect(x2 + 1, cy + 1, cValW - 2, satirH - 2);
-        }
-        if (satir.adet) {
-          ctx.fillStyle = doluBg;
-          ctx.fillRect(x3 + 1, cy + 1, cValW - 2, satirH - 2);
-        }
-
-        ctx.strokeStyle = "#000000";
-        ctx.lineWidth = 1;
-        ctx.strokeRect(bx, cy, blokW, satirH);
-
-        [x1, x2, x3].forEach(vx => {
-          ctx.beginPath();
-          ctx.moveTo(vx, cy);
-          ctx.lineTo(vx, cy + satirH);
-          ctx.stroke();
-        });
-
-        ctx.fillStyle = "#000000";
-        ctx.font = "bold 11px sans-serif";
-        let gosterAd = satir.ad;
-        while (gosterAd.length > 4 && ctx.measureText(gosterAd).width > (adW - 10)) {
-          gosterAd = gosterAd.slice(0, -1);
-        }
-        if (gosterAd !== satir.ad) gosterAd = gosterAd.slice(0, -1) + ".";
-        ctx.fillText(gosterAd, x0 + 6, cy + 18);
-
-        ctx.textAlign = "center";
-        if (satir.kasa) ctx.fillText(satir.kasa, x1 + cValW / 2, cy + 18);
-        if (satir.kg) ctx.fillText(satir.kg, x2 + cValW / 2, cy + 18);
-        if (satir.adet) ctx.fillText(satir.adet, x3 + cValW / 2, cy + 18);
-        ctx.textAlign = "left";
-      }
-      cy += satirH;
-    });
-
-    bx += blokW + blokAra;
-  });
-
-  // Alt Ozet Seridi
-  const ozetY = h - 20;
-  ctx.strokeStyle = "#0f172a";
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(kenarBosluk, ozetY - 20);
-  ctx.lineTo(w - kenarBosluk, ozetY - 20);
-  ctx.stroke();
-
-  ctx.fillStyle = "#0f172a";
-  ctx.font = "bold 13px sans-serif";
-  ctx.fillText(ozetler[0] || ("Toplam Dolu Kalem: " + doluKalemSay), kenarBosluk, ozetY);
-  ctx.textAlign = "right";
-  ctx.fillText(ozetler[1] || "", w - kenarBosluk, ozetY);
-  ctx.textAlign = "left";
-
-  return new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+const trler = Array.from(kagit.querySelectorAll(".pdf-tablo tbody tr"));
+const ozetler = Array.from(kagit.querySelectorAll(".pdf-ozet span")).map(s => s.innerText);
+const isFire = sonDosyaOnEk.includes("Fire");
+const doluSatirlar = [];
+let bekleyenKat = null, doluKalemSay = 0;
+trler.forEach(tr => {
+if (tr.classList.contains("pdf-kat-row")) { bekleyenKat = tr.innerText.trim(); }
+else {
+const tdler = tr.querySelectorAll("td");
+const ad = (tdler [0]?.innerText || "").trim(), kasaTxt = (tdler [1]?.innerText || "").trim(), kgTxt = (tdler [2]?.innerText || "").trim(), adetTxt = (tdler [3]?.innerText || "").trim();
+const kasaVar = kasaTxt && kasaTxt !== "-" && Number(kasaTxt) > 0, kgVar = kgTxt && kgTxt !== "-" && Number(kgTxt) > 0, adetVar = adetTxt && adetTxt !== "-" && Number(adetTxt) > 0;
+if (kasaVar || kgVar || adetVar) {
+if (bekleyenKat) { doluSatirlar.push({ tip: "KAT", ad: bekleyenKat }); bekleyenKat = null; }
+doluKalemSay++;
+doluSatirlar.push({ tip: "ITEM", ad: ad, kasa: kasaVar ? kasaTxt : "", kg: kgVar ? kgTxt : "", adet: adetVar ? adetTxt : "" });
 }
-
+}
+});
+const sutunSayisi = 3, blokBoyutu = Math.max(1, Math.ceil(doluSatirlar.length / sutunSayisi)), bloklar = [];
+for (let i = 0; i < sutunSayisi; i++) bloklar.push(doluSatirlar.slice(i * blokBoyutu, (i + 1) * blokBoyutu));
+const olcumCanvas = document.createElement("canvas"), oCtx = olcumCanvas.getContext("2d");
+oCtx.font = "bold 12px sans-serif";
+const cValW = 46;
+const blokOlculeri = bloklar.map(blok => {
+let maxTxtW = oCtx.measureText("CİNSİ").width;
+blok.forEach(s => { const tw = oCtx.measureText(s.ad).width; if (tw > maxTxtW) maxTxtW = tw; });
+const adW = Math.max(105, Math.min(200, Math.ceil(maxTxtW + 16)));
+return { adW: adW, blokW: adW + (cValW * 3) };
+});
+const kenarBosluk = 22, blokAra = 10, toplamBlokW = blokOlculeri.reduce((acc, b) => acc + b.blokW, 0) + ((sutunSayisi - 1) * blokAra);
+const w = Math.max(720, (kenarBosluk * 2) + toplamBlokW), maxSatir = Math.max(...bloklar.map(b => b.length), 1);
+const ustH = 82, thH = 28, satirH = 28, altH = 50, h = Math.max(380, ustH + thH + (maxSatir * satirH) + altH);
+const canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h;
+const ctx = canvas.getContext("2d");
+ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h);
+ctx.fillStyle = "#0f172a"; ctx.font = "bold 22px sans-serif"; ctx.fillText(baslik, kenarBosluk, 36);
+ctx.font = "bold 12px sans-serif"; ctx.fillStyle = "#334155"; ctx.textAlign = "right";
+bilgiSatirlari.forEach((b, i) => ctx.fillText(b, w - kenarBosluk, 26 + (i * 18)));
+ctx.textAlign = "left";
+ctx.strokeStyle = isFire ? "#dc2626" : "#0284c7"; ctx.lineWidth = 3.5;
+ctx.beginPath(); ctx.moveTo(kenarBosluk, 64); ctx.lineTo(w - kenarBosluk, 64); ctx.stroke();
+let bx = kenarBosluk;
+bloklar.forEach((blok, bIdx) => {
+const { adW, blokW } = blokOlculeri[bIdx], by = ustH, x0 = bx, x1 = bx + adW, x2 = x1 + cValW, x3 = x2 + cValW;
+ctx.fillStyle = isFire ? "#7f1d1d" : "#111827"; ctx.fillRect(bx, by, blokW, thH);
+ctx.strokeStyle = "#000000"; ctx.lineWidth = 1.2; ctx.strokeRect(bx, by, blokW, thH);
+ctx.fillStyle = "#ffffff"; ctx.font = "bold 11px sans-serif"; ctx.fillText("CİNSİ", x0 + 6, by + 18);
+ctx.textAlign = "center"; ctx.fillText("KASA", x1 + cValW / 2, by + 18); ctx.fillText("KG", x2 + cValW / 2, by + 18); ctx.fillText("ADET", x3 + cValW / 2, by + 18); ctx.textAlign = "left";
+[x1, x2, x3].forEach(vx => { ctx.beginPath(); ctx.moveTo(vx, by); ctx.lineTo(vx, by + thH); ctx.stroke(); });
+let cy = by + thH;
+blok.forEach(satir => {
+if (satir.tip === "KAT") {
+ctx.fillStyle = isFire ? "#fecaca" : "#cbd5e1"; ctx.fillRect(bx, cy, blokW, satirH);
+ctx.strokeStyle = "#000000"; ctx.lineWidth = 1; ctx.strokeRect(bx, cy, blokW, satirH);
+ctx.fillStyle = isFire ? "#7f1d1d" : "#0f172a"; ctx.font = "bold 11px sans-serif"; ctx.fillText(satir.ad, bx + 6, cy + 18);
+} else {
+ctx.fillStyle = "#ffffff"; ctx.fillRect(bx, cy, blokW, satirH);
+const doluBg = isFire ? "#fee2e2" : "#dcfce7";
+if (satir.kasa) { ctx.fillStyle = doluBg; ctx.fillRect(x1 + 1, cy + 1, cValW - 2, satirH - 2); }
+if (satir.kg) { ctx.fillStyle = doluBg; ctx.fillRect(x2 + 1, cy + 1, cValW - 2, satirH - 2); }
+if (satir.adet) { ctx.fillStyle = doluBg; ctx.fillRect(x3 + 1, cy + 1, cValW - 2, satirH - 2); }
+ctx.strokeStyle = "#000000"; ctx.lineWidth = 1; ctx.strokeRect(bx, cy, blokW, satirH);
+[x1, x2, x3].forEach(vx => { ctx.beginPath(); ctx.moveTo(vx, cy); ctx.lineTo(vx, cy + satirH); ctx.stroke(); });
+ctx.fillStyle = "#000000"; ctx.font = "bold 11px sans-serif";
+let gosterAd = satir.ad;
+while (gosterAd.length > 4 && ctx.measureText(gosterAd).width > (adW - 10)) gosterAd = gosterAd.slice(0, -1);
+if (gosterAd !== satir.ad) gosterAd = gosterAd.slice(0, -1) + ".";
+ctx.fillText(gosterAd, x0 + 6, cy + 18);
+ctx.textAlign = "center";
+if (satir.kasa) ctx.fillText(satir.kasa, x1 + cValW / 2, cy + 18);
+if (satir.kg) ctx.fillText(satir.kg, x2 + cValW / 2, cy + 18);
+if (satir.adet) ctx.fillText(satir.adet, x3 + cValW / 2, cy + 18);
+ctx.textAlign = "left";
+}
+cy += satirH;
+});
+bx += blokW + blokAra;
+});
+const ozetY = h - 20;
+ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
+ctx.beginPath(); ctx.moveTo(kenarBosluk, ozetY - 20); ctx.lineTo(w - kenarBosluk, ozetY - 20); ctx.stroke();
+ctx.fillStyle = "#0f172a"; ctx.font = "bold 13px sans-serif";
+ctx.fillText(ozetler [0] || ("Toplam Dolu Kalem: " + doluKalemSay), kenarBosluk, ozetY);
+ctx.textAlign = "right"; ctx.fillText(ozetler [1] || "", w - kenarBosluk, ozetY); ctx.textAlign = "left";
+return new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+}
 async function resimPaylas() {
-  const btn = document.getElementById("paylasBtn");
-  const eskiYazi = btn.innerText;
-  btn.innerText = "⏳ Hazırlanıyor...";
-  try {
-    const blob = await tabloResmiOlustur();
-    const dosyaAdi = sonDosyaOnEk + "_" + Date.now() + ".png";
-    const base64Data = await new Promise((resolve) => {
-      const reader = new FileReader();
-      reader.onloadend = () => resolve(reader.result.split(",")[1]);
-      reader.readAsDataURL(blob);
-    });
-    if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem && window.Capacitor.Plugins.Share) {
-      const { Filesystem, Share } = window.Capacitor.Plugins;
-      const kayit = await Filesystem.writeFile({ path: dosyaAdi, data: base64Data, directory: "CACHE" });
-      await Share.share({ title: sonDosyaOnEk, files: [kayit.uri] });
-      return;
-    }
-    const file = new File([blob], dosyaAdi, { type: "image/png" });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({ files: [file], title: sonDosyaOnEk });
-    } else {
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.download = dosyaAdi;
-      link.click();
-      toastGoster("✓ Resim İndirildi");
-    }
-  } catch (e) {
-    if (e.name !== "AbortError") alert("Paylaşım hatası: " + e.message);
-  } finally {
-    btn.innerText = eskiYazi;
-  }
+const btn = document.getElementById("paylasBtn"), eskiYazi = btn.innerText;
+btn.innerText = "⏳ Hazırlanıyor...";
+try {
+const blob = await tabloResmiOlustur(), dosyaAdi = sonDosyaOnEk + "_" + Date.now() + ".png";
+const base64Data = await new Promise((resolve) => { const reader = new FileReader(); reader.onloadend = () => resolve(reader.result.split(",") [1]); reader.readAsDataURL(blob); });
+if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem && window.Capacitor.Plugins.Share) {
+const { Filesystem, Share } = window.Capacitor.Plugins;
+const kayit = await Filesystem.writeFile({ path: dosyaAdi, data: base64Data, directory: "CACHE" });
+await Share.share({ title: sonDosyaOnEk, files: [kayit.uri] });
+return;
 }
-
+const file = new File([blob], dosyaAdi, { type: "image/png" });
+if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], title: sonDosyaOnEk });
+else { const link = document.createElement("a"); link.href = URL.createObjectURL(blob); link.download = dosyaAdi; link.click(); toastGoster("✓ Resim İndirildi"); }
+} catch (e) { if (e.name !== "AbortError") alert("Paylaşım hatası: " + e.message); }
+finally { btn.innerText = eskiYazi; }
+}
 async function pdfYazdir() {
-  const btn = document.getElementById("yazdirBtn");
-  const eskiYazi = btn.innerText;
-  btn.innerText = "⏳ Hazırlanıyor...";
-  try {
-    const blob = await tabloResmiOlustur();
-    const dosyaAdi = sonDosyaOnEk + "_Yazdir_" + Date.now() + ".png";
-    const base64Data = await new Promise((resolve) => {
-      const reader = new FileReader();
-      reader.onloadend = () => resolve(reader.result.split(",")[1]);
-      reader.readAsDataURL(blob);
-    });
-    if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem && window.Capacitor.Plugins.Share) {
-      const { Filesystem, Share } = window.Capacitor.Plugins;
-      const kayit = await Filesystem.writeFile({ path: dosyaAdi, data: base64Data, directory: "CACHE" });
-      await Share.share({
-        title: sonDosyaOnEk,
-        files: [kayit.uri],
-        dialogTitle: "Yazdır veya PDF/Resim Olarak Gönder"
-      });
-      return;
-    }
-    window.print();
-  } catch (e) {
-    if (e.name !== "AbortError") window.print();
-  } finally {
-    btn.innerText = eskiYazi;
-  }
+const btn = document.getElementById("yazdirBtn"), eskiYazi = btn.innerText;
+btn.innerText = "⏳ Hazırlanıyor...";
+try {
+const blob = await tabloResmiOlustur(), dosyaAdi = sonDosyaOnEk + "Yazdir" + Date.now() + ".png";
+const base64Data = await new Promise((resolve) => { const reader = new FileReader(); reader.onloadend = () => resolve(reader.result.split(",") [1]); reader.readAsDataURL(blob); });
+if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem && window.Capacitor.Plugins.Share) {
+const { Filesystem, Share } = window.Capacitor.Plugins;
+const kayit = await Filesystem.writeFile({ path: dosyaAdi, data: base64Data, directory: "CACHE" });
+await Share.share({ title: sonDosyaOnEk, files: [kayit.uri], dialogTitle: "Yazdır veya PDF/Resim Olarak Gönder" });
+return;
 }
-
-async function listeyiSifirla() {
-  const fireModu = (aktifKat === "FIRE");
-  if (!confirm(fireModu ? "Tüm FİRE girişleri sıfırlansın mı?" : "Tüm STOK girişleri sıfırlansın mı?")) return;
-  if (fireModu) {
-    await fetch(FB_URL + "/stok_fire.json", { method: "DELETE" });
-    fireMap = {};
-  } else {
-    const guncellemeler = {};
-    urunler.forEach(u => {
-      guncellemeler[u.id + "/kasa"] = 0;
-      guncellemeler[u.id + "/kg"] = 0;
-      guncellemeler[u.id + "/adet"] = 0;
-      guncellemeler[u.id + "/guncelleme_zamani"] = "";
-    });
-    await fetch(FB_URL + "/stok_urunler.json", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(guncellemeler)
-    });
-  }
-  pdfModalKapat();
-  toastGoster("🗑️ Liste Sıfırlandı");
-  cek(true);
+window.print();
+} catch (e) { if (e.name !== "AbortError") window.print(); }
+finally { btn.innerText = eskiYazi; }
 }
-
 cek();
 arsivVerisiGuncelle();
 setInterval(() => cek(true), 6000);
+
+
+
+
 </script>
 </body>
 </html>
